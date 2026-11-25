@@ -1,0 +1,69 @@
+{
+  "upstream_repository": "https://github.com/tejasvi/maximum-term-bound",
+  "upstream_tag": "v4",
+  "upstream_commit": "2c3f8bb7f3e16ef63625bc62760ec8ebd6191db1",
+  "author": "Tejasvi Singh Tomar",
+  "license": "Apache-2.0",
+  "local_license_path": "vendor/maximum-term-bound/LICENSE",
+  "created_utc": "2026-11-24T23:04:00.061475+00:00",
+  "ported_modules": [
+    {
+      "original_path": "lean/Mt51aCert/Arith.lean",
+      "original_sha256": "ebb32f2a3e44a1a4fa7a26307e9355124df2f551e805467b611d260460b80d96",
+      "local_path": "lean/Erdos513/Certificates/IntervalArith.lean",
+      "local_sha256": "1bf873e8bf581e65686a17e787067f5ac7677d4ea02f337a8ea2ed867f09c096",
+      "changes": [
+        "Added attribution/provenance header.",
+        "Changed namespace Mt51aCert to Erdos513.Certificates.IntervalKernel.",
+        "Changed imports to narrow local certificate modules; excluded original dataset/checker aggregate imports.",
+        "Extracted unchanged Dy.mid definition from upstream Mt51aCert/KTree.lean because Basic proves its semantics; omitted the rest of the KTree dependency."
+      ]
+    },
+    {
+      "original_path": "lean/Mt51aCert/Encl.lean",
+      "original_sha256": "fb01c3ab00ef87eaa4e5f9e769ffec33a90ea73108c9764dd2407090c94fc344",
+      "local_path": "lean/Erdos513/Certificates/IntervalEncl.lean",
+      "local_sha256": "82e9ba95b542008e526ae2f0ba3074f485232845667859f38ee6be7f1f729d33",
+      "changes": [
+        "Added attribution/provenance header.",
+        "Changed namespace Mt51aCert to Erdos513.Certificates.IntervalKernel.",
+        "Changed imports to narrow local certificate modules; excluded original dataset/checker aggregate imports."
+      ]
+    },
+    {
+      "original_path": "lean/Mt51a/Cert/Basic.lean",
+      "original_sha256": "12ade388bb3eff8609c59ee34edbf2bf8ee0c15b2e4ecfee18f834ce9df50b91",
+      "local_path": "lean/Erdos513/Certificates/IntervalBasic.lean",
+      "local_sha256": "5d200345557af3b67b88ea9c6da5037c9ea75c27eb2e7b3f285f5feca9426e62",
+      "changes": [
+        "Added attribution/provenance header.",
+        "Changed namespace Mt51aCert to Erdos513.Certificates.IntervalKernel.",
+        "Changed imports to narrow local certificate modules; excluded original dataset/checker aggregate imports."
+      ]
+    },
+    {
+      "original_path": "lean/Mt51a/Cert/EnclSound.lean",
+      "original_sha256": "a531f3c659e8b9d63dacf99a43b125d6bfdb37751cc3a52ba49a06a74d5f553a",
+      "local_path": "lean/Erdos513/Certificates/IntervalEnclSound.lean",
+      "local_sha256": "f97972aa26c4643845edc2dc7f82e29ffdb5d0b2d06f0205ed059cfca961ebef",
+      "changes": [
+        "Added attribution/provenance header.",
+        "Changed namespace Mt51aCert to Erdos513.Certificates.IntervalKernel.",
+        "Changed imports to narrow local certificate modules; excluded original dataset/checker aggregate imports."
+      ]
+    }
+  ],
+  "additional_extracted_source": {
+    "original_path": "lean/Mt51aCert/KTree.lean",
+    "original_sha256": "2ba38d8286f9febd3ea8683b9ebb96e40e7ad58596c0cdb2ff0932ac8c2ae18d",
+    "declaration": "Mt51aCert.Dy.mid",
+    "destination": "Erdos513.Certificates.IntervalKernel.Dy.mid"
+  },
+  "new_modules": [
+    "lean/Erdos513/Certificates/IntervalOps.lean",
+    "lean/Erdos513/Certificates/IntervalExpr.lean",
+    "lean/Erdos513/Certificates/IntervalDAG.lean",
+    "lean/Erdos513/Certificates/IntervalAnnotatedDAG.lean",
+    "lean/Erdos513/Certificates/IntervalBox.lean"
+  ]
+}

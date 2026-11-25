@@ -1,0 +1,31 @@
+{
+  "modules": [
+    "PlateauGram",
+    "PlateauFourier",
+    "PlateauAnalyticCompression",
+    "PlateauResidueProjection",
+    "PlateauEntireProjection",
+    "PlateauSchur",
+    "PlateauParameterBounds",
+    "PlateauFourierExpansion",
+    "PlateauWeightedTail",
+    "PlateauTailEnergy",
+    "PlateauRadialMonotonicity",
+    "PlateauScalarTransport"
+  ],
+  "theorem_count": 88,
+  "sha256": {
+    "lean/Erdos513/PlateauGram.lean": "6400b285f250f4e3950d3bf3ffee69e2ecb16b68dafe33dea86645d8ae39561c",
+    "lean/Erdos513/PlateauFourier.lean": "54311cb8286a690af566cff34b302ef637b34008407e70b213dc53606bba3f93",
+    "lean/Erdos513/PlateauAnalyticCompression.lean": "c4b408abeb508ab7c17b91c8efd0c8a763ca9b8788afe16e7ba708dd956c6d20",
+    "lean/Erdos513/PlateauResidueProjection.lean": "e57229dce450fab6c410ddf625dd5dbf1d8c6731e4e2b694018e63379e354956",
+    "lean/Erdos513/PlateauEntireProjection.lean": "cde2f6ce5b6f782853d8352b07ce3a7b2f384c0a82a85971bd6163deaff38f3d",
+    "lean/Erdos513/PlateauSchur.lean": "fe6f17e2eba9dfbdd02c953fab72bee7b4f8b89d18ce0f97015846bf76aae2c2",
+    "lean/Erdos513/PlateauParameterBounds.lean": "1f8d263cc7eb1e09d3d9fa5e9cdeb23162dcd989cf8f0f3a2ed41baea14cece8",
+    "lean/Erdos513/PlateauFourierExpansion.lean": "3c79486668243875cd71376740d5d8ee23ba66f50c3f243e4babf10ad2404d9e",
+    "lean/Erdos513/PlateauWeightedTail.lean": "af253d8f5a9965a8aa7a343123521b9c74fbbb0b2fbdeeac5f76b2e253275f5b",
+    "lean/Erdos513/PlateauTailEnergy.lean": "5e80c70ba3c0d96878fce7e206541b964332213ebd31bedc693a1a5343f00a4f",
+    "lean/Erdos513/PlateauRadialMonotonicity.lean": "f9390ca28320f9807bbd158670640458565f80c1af29cfa58989f24e3e16afbc",
+    "lean/Erdos513/PlateauScalarTransport.lean": "e196d67c64d1ace49db03f5d9f6231497a838d95a47b750afa64225e738b7cfc"
+  }
+}

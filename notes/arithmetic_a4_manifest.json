@@ -1,0 +1,32 @@
+{
+  "source_sha256": "eee92b9a4e19c0b6e88bbff01c77880ee6c970f10b7cb8b20f9b951d25fb347c",
+  "scale_exponent": 80,
+  "row_tables": 49,
+  "source_leaves": 171,
+  "leaves": 183,
+  "minimum_margin_lower_numerator": 208211635659151463227,
+  "minimum_margin_lower": "208211635659151463227/1208925819614629174706176",
+  "scope": "Complete A4 actual-moment sector-sensitive numerical exclusion; actual-profile analytic bridge is separate",
+  "main_theorem": "Erdos513.Certificates.ArithmeticA4.exists_rows_lower_gt",
+  "timestamp_utc": "2026-11-25T02:48:11.024306+00:00",
+  "axiom_audit": "arithmetic_a4_axioms.txt",
+  "sources": {
+    "data/arithmetic_a4/build_modules.json": "7b5f961e34307bb0c1e26cb539610df1990873252aae3cd85d2f28acbc39248e",
+    "data/arithmetic_a4/manifest.json": "90d6ebbcb119f0da1c33a9dc285b8f3a57dcfea3e39dd0b8480fe4728255ae1c",
+    "lean/Erdos513/ArithmeticA4.lean": "4e71754d114101151ce841d883e3844067ff157a74fc672aafa7c7b4a8a4266e",
+    "lean/Erdos513/Certificates/ArithmeticA4.lean": "abd840f6c2fb6704efab9a1dc5019b4973369239fabda7221c3a356c0a67df07",
+    "lean/Erdos513/Certificates/ArithmeticA4Axioms.lean": "da0181f7bc3668cfa74468504abb37748c26cd7c339338fb238574967b7f5fb8",
+    "lean/Erdos513/Certificates/ArithmeticA4Certificate.lean": "ee398d488e014db6d9617f763931aa5e369730d24db425c083d693e17668fe77",
+    "lean/Erdos513/Certificates/ArithmeticA4Checker.lean": "45cd22a5f785ad38ec7a13e4b8a5938d063559ba61361875665001f188a5552e",
+    "lean/Erdos513/Certificates/ArithmeticA4Data.lean": "2222bdd1de2db2463350b11a4e57bf011a71c45ef6c89d260d253452aa8382e7",
+    "lean/Erdos513/Certificates/ArithmeticA4Leaves00.lean": "115a14c1c2c8792f8514dbc2bf6df1625d13ddc1c5b082fbcbce617184737e4a",
+    "lean/Erdos513/Certificates/ArithmeticA4Leaves01.lean": "dd85768af68beaa9c72773e82bb7b61080e040dfa98eae0925dc988383b53d97",
+    "lean/Erdos513/Certificates/ArithmeticA4Leaves02.lean": "9f6bcd4eb6bbba48c79a197a6054a5010316658bde511b6c77319f04a8e9a26a",
+    "lean/Erdos513/Certificates/ArithmeticA4Moments00.lean": "903b132408d5b79c0ada75b5ab3615cdf3a285b043a55420a049c59a91884c8c",
+    "lean/Erdos513/Certificates/ArithmeticA4Moments01.lean": "c0aeba460cb1548911f46e5ba56948875b710624b2e5213d078f1ad83efcf903",
+    "lean/Erdos513/Certificates/ComplexCornerBound.lean": "7287b3c1b0ea2c9583f97bc22164e8debdb165e39784714d72cee1980706ea67",
+    "lean/Erdos513/Certificates/RationalComplex.lean": "07418031e7566881318bbf3630c4c1b8abb8657cbd2f4c0c87d1d00c8c746d33",
+    "scripts/certificates/build_arithmetic_a4.py": "24951cb7f67f01928e1f4581c06ea0d5cc373318f718e5019d8ecc09b0641214",
+    "scripts/certificates/generate_arithmetic_a4.py": "440d4ea46df88493785298e4535e8c8c41b9067cb63579f63812e9ba9cb44198"
+  }
+}

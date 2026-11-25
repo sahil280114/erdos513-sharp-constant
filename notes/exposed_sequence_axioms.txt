@@ -1,0 +1,16 @@
+'Erdos513.Analytic.isMax_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.isMax_unique_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.exists_last_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.noTripleMaxAt_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.exists_next_transition_of_lower_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.isMax_iff_eq_pair_of_noTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.nonempty_transitionState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.exists_successor_transitionState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.exposed_radii_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.exists_consecutive_exposed_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.exists_consecutive_exposed_sequence_of_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Analytic.exposed_index_gap_pos' depends on axioms: [propext]
+'Erdos513.Analytic.log_plateau_length_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Analytic.nonsummable_log_plateau_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]

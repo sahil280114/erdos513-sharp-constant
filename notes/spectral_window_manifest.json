@@ -1,0 +1,129 @@
+{
+  "timestamp_utc": "2026-11-25T00:28:34.949977+00:00",
+  "scope": "Actual infinite second-derivative window margins; application needs independent base amplitude cap",
+  "original_graph_unchanged": true,
+  "node_count": 2178,
+  "leaf_count": 11,
+  "files": [
+    {
+      "path": "data/spectral_windows/cover.json",
+      "bytes": 1626800,
+      "sha256": "4e0482615ae1922621a19016dc8064d74d77fecd933c093f2952c5b731eccca0"
+    },
+    {
+      "path": "data/spectral_windows/graph.json",
+      "bytes": 175397,
+      "sha256": "6496c99867fa5eac0eb2508c27ce21bac55436314b6ee0c986a2fc31ffd61d4a"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowAxioms.lean",
+      "bytes": 1145,
+      "sha256": "5b566ee372d8337c9195e6bdc893898a9fc0ae3b464748243ec367b54d545941"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowCover.lean",
+      "bytes": 3562,
+      "sha256": "dcbfe930cdeee2c2a870717bd2640238dbd72f7f616bc5081e00a62b1bee57a3"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowData.lean",
+      "bytes": 26840,
+      "sha256": "49e88dd2b7ae5587ba6ba7f7030ee2c2a4b3ad566efbae071062f1fc8a16d036"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowDomain.lean",
+      "bytes": 2747,
+      "sha256": "1efacae142845fab792a68685be2c20d4ad67c04e9f7227740b49ab786d0c6cd"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowIdentity.lean",
+      "bytes": 49083,
+      "sha256": "9c49c1c09774be37b915a4b31f90246c250ea8247bb6ed5cf805c1c1b970a75b"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowInfinite.lean",
+      "bytes": 6561,
+      "sha256": "1e38c2f33b7739563a9f852416c44c71bd3648743df741f2977b3fe1772b0409"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf00.lean",
+      "bytes": 220428,
+      "sha256": "8f1b47c0bd2252622cf2e747c72d48a5391ee327700bfcf7be281d853ccc8e44"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf01.lean",
+      "bytes": 220420,
+      "sha256": "d7006bb3ad235ab3d90babca87cb7d1f819c77501121dfed6b4736e4295965c7"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf02.lean",
+      "bytes": 220249,
+      "sha256": "eafc816997e851c5ce6da48cb4c0142ded12cb4cae75c561004412977fd98623"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf03.lean",
+      "bytes": 220282,
+      "sha256": "3f164b142a4d0f00beb5fb35b564b70aa959c14b9f56e8a9f2fe6cb8fe588f76"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf04.lean",
+      "bytes": 220298,
+      "sha256": "106ef21c1157be57b5787a9475710e136a13b537b86a7816d9970e7612581c50"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf05.lean",
+      "bytes": 220085,
+      "sha256": "4e26982ca190d51832d9c78c1200370be02353bfb67419fd730028059b436c38"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf06.lean",
+      "bytes": 220081,
+      "sha256": "b02cdf196fa8e210e18c94f5f76085f08d012af59a0d4960f8bc907e184c8c3b"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf07.lean",
+      "bytes": 220467,
+      "sha256": "d477c03c8a10a3e7abaaab612215045b71adbfd3ad009b744a614a390735c2da"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf08.lean",
+      "bytes": 220528,
+      "sha256": "5111948c2c818286b97c214e667586e9ee824a85f48a97a56f5ea7a2bfd932f9"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf09.lean",
+      "bytes": 220733,
+      "sha256": "b52924ebf7a19da2b36fc2998509d40319db9799dcf3d2aaa6eac97ef1caa700"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindowLeaf10.lean",
+      "bytes": 220995,
+      "sha256": "cfca05cb1f104cfbdbe6dbb1f355245472b7d2df56f5e44d81b9fc5e4f73bc32"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWindows.lean",
+      "bytes": 3127,
+      "sha256": "b20c50109b3dca471790b2f26480da0c2a366988dc9fbd72d3647427813042f0"
+    },
+    {
+      "path": "notes/spectral_window_certificates.md",
+      "bytes": 4765,
+      "sha256": "452ffe9d854a51a3f8686ed3647e7af0e450ccf93652682c7ac1f5fe8a5c1d61"
+    },
+    {
+      "path": "scripts/certificates/build_spectral_window_leaves.py",
+      "bytes": 2247,
+      "sha256": "e5d2c7b7286119c19529266036aaf43ce6210c884e43b3e2a17d44e5aefbe23e"
+    },
+    {
+      "path": "scripts/certificates/emit_spectral_windows.py",
+      "bytes": 7996,
+      "sha256": "f7f0f458c9b6af62354e64a8b7d7ea3ec008963d4b9604ce37350c6f8ffa3185"
+    },
+    {
+      "path": "scripts/certificates/generate_spectral_windows.py",
+      "bytes": 6469,
+      "sha256": "55372b9b4c077f7e2b44c03ef8839257813843d057beac0ed7e88409beb3f00a"
+    }
+  ]
+}

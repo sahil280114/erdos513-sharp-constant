@@ -1,0 +1,11 @@
+import Erdos513.PeriodicMeanComparison
+
+#print axioms Erdos513.PeriodicMeanComparison.mean_eq_realMean
+#print axioms Erdos513.PeriodicMeanComparison.activeWeight_unit_interval
+#print axioms Erdos513.PeriodicMeanComparison.weightedError_le_margin
+#print axioms Erdos513.PeriodicMeanComparison.weightedError_le_one
+#print axioms Erdos513.PeriodicMeanComparison.weighted_lower_aggregate
+#print axioms Erdos513.PeriodicMeanComparison.actual_mean_lower_at_active
+#print axioms Erdos513.PeriodicMeanComparison.actual_weighted_quadratic_le_budget
+#print axioms Erdos513.PeriodicMeanComparison.actual_weighted_quadratic_le_margin
+#print axioms Erdos513.PeriodicMeanComparison.actual_weighted_quadratic_le_rms_sq

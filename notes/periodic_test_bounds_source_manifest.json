@@ -1,0 +1,12 @@
+{
+  "scope": "Actual periodic quadratic upper bound with amplitude and radius side conditions discharged; global sharp theorem not proved",
+  "theorem_count": 5,
+  "files": [
+    {
+      "path": "lean/Erdos513/PeriodicTestBounds.lean",
+      "bytes": 4092,
+      "sha256": "e8e30f852cbaa6d37bf4bc31f7cfd7abdb27811ea297a844fe67cca10799737d",
+      "named_theorems": 5
+    }
+  ]
+}

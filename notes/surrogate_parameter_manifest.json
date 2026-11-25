@@ -1,0 +1,42 @@
+[
+  {
+    "module": "Erdos513.SurrogateNormsBoxInterpolation",
+    "sha256": "7e6daf6afdcb014d9fc30525c6a8cb12e32f771b49bb853c4a82629496df8f6a",
+    "theorem_count": 6
+  },
+  {
+    "module": "Erdos513.SurrogateNormsCoefficientMean",
+    "sha256": "4eae45de8334864c57de47570388216af2647a3600756e32fc54715fa35c14d9",
+    "theorem_count": 13
+  },
+  {
+    "module": "Erdos513.SurrogateNormsParameterCertificates",
+    "sha256": "e933bc892856ad97deb38f1493e4980f6a6bcfe05a321964a055b8a872dabc4d",
+    "theorem_count": 4
+  },
+  {
+    "module": "Erdos513.SurrogateNormsProductInterpolation",
+    "sha256": "57d13f9aeca285cb4f4a2b5226c55f999f120567a8a5dbd8360bcdf60ba085a1",
+    "theorem_count": 10
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSampleBounds",
+    "sha256": "30587fe0cb3e8617e50afdf4ca2b501e3e58650d65283dc75609f80fcb27fdf0",
+    "theorem_count": 8
+  },
+  {
+    "module": "Erdos513.SurrogateNormsRationalSamples",
+    "sha256": "04017d1580c63022e0749410cd1d90eccf4052c775dd84597c189061b5b2ca91",
+    "theorem_count": 7
+  },
+  {
+    "module": "Erdos513.SurrogateNormsPhaseCertificates",
+    "sha256": "7519b37b64d92a8d27a45652d7d6ddf27ecedca6a7da1cbb7e8b718d0dbdf592",
+    "theorem_count": 4
+  },
+  {
+    "module": "Erdos513.SurrogateNormsMeanCertificates",
+    "sha256": "628f92fc65c772997473d0afa315e2f2f4323a6d2954a6ec700ec6c5fd111a44",
+    "theorem_count": 5
+  }
+]

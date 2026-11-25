@@ -1,0 +1,25 @@
+import Erdos513.Certificates.PlateauMatrix
+
+#print axioms Erdos513.Certificates.EndpointInterval.Interval.mul_encl
+#print axioms Erdos513.Certificates.EndpointInterval.Interval.square_encl
+#print axioms Erdos513.Certificates.EndpointInterval.Interval.inv_encl
+#print axioms Erdos513.Certificates.CompactBoxChecker.check_sound
+#print axioms Erdos513.Certificates.PlateauMatrixIntervals.tests_encl
+#print axioms Erdos513.Certificates.PlateauMatrixChecker.reject_sound
+#print axioms Erdos513.Certificates.PlateauQuadraticIntervals.reject_sound
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.Rejection.check_sound
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.Tree.check_sound
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab00_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab01_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab02_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab03_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab04_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab05_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab06_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab07_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab08_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.slab09_checked
+#print axioms Erdos513.Certificates.PlateauMatrixChecker.domain_cover
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.all_slabs_checked
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.impossible
+#print axioms Erdos513.Certificates.PlateauMatrixCertificate.compression_impossible

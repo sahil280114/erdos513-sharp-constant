@@ -1,0 +1,17 @@
+{
+  "source_hashes": {
+    "Erdos513/SurrogateNorms.lean": "379f2b7714e65afeec439f457171e3937c90bb373962cdb47b0b9700046f4e7b",
+    "Erdos513/SurrogateNormsAPAlgebra.lean": "29274cfec1ac6ef26b1148b61056d0809552809cedaa452448d0b6b50e2af370",
+    "Erdos513/SurrogateNormsAPCalculus.lean": "c50d9dd5f466570739437855c32da94eed31d238da4743f153dd23acb9551c23",
+    "Erdos513/SurrogateNormsAPConvex.lean": "ad587b4fd0f8f391a30c192ac072e799c1b170083bd74548dcd89e332ab449d1",
+    "Erdos513/SurrogateNormsAlgebra.lean": "8f246bd4969c73d8fab7981c0e38eb5b929bf5b1af4f87b4a62e35065ab05d61",
+    "Erdos513/SurrogateNormsCalculus.lean": "e3d8946f220e8d03c9d3a871c9c3e3f14361f1db275fa7c495d39349a50f0d97",
+    "Erdos513/SurrogateNormsComplex.lean": "c522d4f49bbe0cf55b4358556837bd92137d353c12be435f507d11e7531b9ae5",
+    "Erdos513/SurrogateNormsConvex.lean": "a57499614ece81cbcde35b6bc1f61ef1aeeef9770a3bce31900aaa91a89439ff",
+    "Erdos513/SurrogateNormsExtra.lean": "498fea27639f5a4b50d593263bd092ef77a2ed03dcd032e6ff5e8a4eb37a9970",
+    "Erdos513/SurrogateNormsExtraConvex.lean": "c6f3e3f0f5708fb5354931a879c81e09dd0e229fbffffa405a617561adc86ac3",
+    "Erdos513/SurrogateNormsLift.lean": "a5ed670f2b4e5d22aff7c85cd347aceb0309c004ee3716cf834a9fc8da914e3a"
+  },
+  "theorems": 143,
+  "top_module": "Erdos513.SurrogateNorms"
+}

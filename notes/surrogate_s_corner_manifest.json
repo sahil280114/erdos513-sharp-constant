@@ -1,0 +1,416 @@
+[
+  {
+    "module": "Erdos513.SurrogateNormsSCornerData",
+    "sha256": "ec8e32ae0338ef80526a2ba485a9936f7f75a166d9e302307fc9399f1870c81a",
+    "theorem_count": 0,
+    "bytes": 400950
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerCore",
+    "sha256": "0aa143813e01b33730c46027972639214b413f60452408481075338e144a7d0b",
+    "theorem_count": 5,
+    "bytes": 802
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerUpper",
+    "sha256": "a4b070b4afbef34089a241bbb05343bb67e2b627a8a7d775a0809659ded1d97e",
+    "theorem_count": 3,
+    "bytes": 484
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots00",
+    "sha256": "116fb6ed08016cceaf5b3e7ada6b5171dcc635cd873ba08ec74d2702215693dd",
+    "theorem_count": 2,
+    "bytes": 541
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots01",
+    "sha256": "dcf7e889d0c6cc682d98ea1e1de9966bbc35f10330e35bb71282e759c7fb79d9",
+    "theorem_count": 2,
+    "bytes": 544
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots02",
+    "sha256": "ecb11c282a7c44d35d286c496af90134476979c8b14d22023f761c1bfef99069",
+    "theorem_count": 2,
+    "bytes": 544
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots03",
+    "sha256": "25655e1133a7c21c96b8439785b08c75eab4c47dfa51b13f3efb3ed87f7c99b5",
+    "theorem_count": 2,
+    "bytes": 544
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots04",
+    "sha256": "14151588efb8798631458a730e92215ad4189e2991dd9a8c42dc18bbd769b41f",
+    "theorem_count": 2,
+    "bytes": 544
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots05",
+    "sha256": "2a2305b50504fc69b542978fd217e0845677b486d597c243d8172680dd1b173f",
+    "theorem_count": 2,
+    "bytes": 544
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots06",
+    "sha256": "017c26cb68634439979acdc66e3b38dd5087d5f4a0021d7902e032647c5843ca",
+    "theorem_count": 2,
+    "bytes": 544
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots07",
+    "sha256": "3307b622dbb584800165ff0f76e5d55cbf4e3b88890d4cc3dfb1c34534230095",
+    "theorem_count": 2,
+    "bytes": 547
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots08",
+    "sha256": "7bce04577e902288cca7eb91407084d59fc4f592a2d3611861c7c0aac1acb99e",
+    "theorem_count": 2,
+    "bytes": 547
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots09",
+    "sha256": "0aac6bcffe7586b1ab8e821eadcf14b8e2627f9dfe8b99b5ecdadcd784c21ee1",
+    "theorem_count": 2,
+    "bytes": 547
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots10",
+    "sha256": "1c1d6589415d25cf54be4390cfd95bc41db00889478be3cc20354e88b14c31ef",
+    "theorem_count": 2,
+    "bytes": 547
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots11",
+    "sha256": "25071b8fe1355c31d424d3cadaf88e6f94af94d910b2115970f4966b1224b0ad",
+    "theorem_count": 2,
+    "bytes": 547
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots12",
+    "sha256": "ad705f5ef2b5fd907a1acd1c59273cf31eb8ce4ab06778ae55468881dd6287a7",
+    "theorem_count": 2,
+    "bytes": 547
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots13",
+    "sha256": "ab1f2ca024e911663d732e4f38c3dde6628644623fb9eb7b14789c3ab231e62a",
+    "theorem_count": 2,
+    "bytes": 547
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots14",
+    "sha256": "f1cc307289462ff836792a20f18c0823047d8280411742fda5df67c63243d95b",
+    "theorem_count": 2,
+    "bytes": 547
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerRoots15",
+    "sha256": "d08cbf280df9598be295fcdeeba891c4f70683853e6a9e3fc497d23d5431aedb",
+    "theorem_count": 2,
+    "bytes": 547
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples000",
+    "sha256": "dc9c0c4b5ecc59a26ef5a2b4057e0b39061635a739a8eeba35f6312656134d11",
+    "theorem_count": 2,
+    "bytes": 672
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples001",
+    "sha256": "11c65d945b6241494a1377f461c377e4bde5d426a0b9368268e361c55c2c70f8",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples002",
+    "sha256": "1447176854aac6b4e12cdcec19b9ed347b6b47546529613ba17b37df9c4e2244",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples003",
+    "sha256": "0ecea84f0d22dc9351acc56b2dcc8410ba28102d4e718a6707fd0ca83b9af3ac",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples004",
+    "sha256": "81d95b2e91cc891f84a2c78f855bbccfba76f5b6a061b3d8730d4990faad88c3",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples005",
+    "sha256": "29f5b4d276191d3fcb0397ab5dd22cee8452c647d1f055a0c3d0d3ba2f743b65",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples006",
+    "sha256": "bef0e3e4905224e1a4b87e94714fc840edd396f955a3af799a1b547fb32c5a5e",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples007",
+    "sha256": "e1d97f4a3975dbd84c9404f0d8c5a72ad3b6f3c44173ee68cdc15adbdc7850e7",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples008",
+    "sha256": "fd747b8f45d023ba256f5b5ac6ab54c42e76a36b5038ef2a26c8f74dda886d7e",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples009",
+    "sha256": "0da892bbff9b51139497c153abf9150fe74bf16b753490a6022f2c31dc644e5b",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples010",
+    "sha256": "0f2aec8499d49a974b133dc0f79758a711d9f003264a021afee909954ff3b40c",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples011",
+    "sha256": "3bcd966bb78a7e46e4cfeb8922db53e3bafcf10068907aba0a37fe10fd1b57da",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples012",
+    "sha256": "75293a17b1a3eac65a2c9d2811b98bfe46b46159b3a8e8dbbf506171f27212d1",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples013",
+    "sha256": "77c7d1a74fb354f1aa3fb5f14b215785ed66fcbfe5718508ed4d895497d8343f",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples014",
+    "sha256": "012379388d1d159c5026c488f50edaafc2c6f3f454a7bec69f0a003392ccc6d2",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples015",
+    "sha256": "a0e4a0d29b39b674fbffd678d27e436ab7057b049ab2c9a369e8449ed8ddeb4e",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples100",
+    "sha256": "8a08837f5e23285baafe32b5ea1fe6d67cb53698b117959e8b7f5dcf7b3400da",
+    "theorem_count": 2,
+    "bytes": 672
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples101",
+    "sha256": "695a778de3f4a1aa81b0509a19334add15dcc7fd525ae26c590387ce2a27d17c",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples102",
+    "sha256": "1760a00f8aed3c9cdc17b2edf4f820704776979475c9cbf9faf941d315603a77",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples103",
+    "sha256": "873b899e5578aaf68c2f0be9f02edd1e775e99868e964e49d594e9c458f1de5e",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples104",
+    "sha256": "6f9a2c8bc793dc9e2c34e63c613de25215dba505f8dc6c2ef5fba0ad8f7be617",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples105",
+    "sha256": "1556276a9d912b09ed5b46b2b54bc7016dea835cf0f4f7a72dfd122d5cd32ac6",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples106",
+    "sha256": "83e6f26d8d26889c5eaba33d02af50ce5f304d1ca2e14e54205ceca8d334bd32",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples107",
+    "sha256": "93d22b6d1510a14224e6512f28444a92c0604dcfca485a6d927f0372302cbb19",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples108",
+    "sha256": "0cc0742bd97bc8e64165b952b13eebdcb05e230147e5cdd29b266ed4f1046a5f",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples109",
+    "sha256": "8fef947b36ff43e58ed9332c577681941c691c6ffb76aec0fb479484e808d8c3",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples110",
+    "sha256": "02f4513ee27c5debb2fa562e99edc063733d4ffeb6ac3ae9fb282a6a7a175444",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples111",
+    "sha256": "cfd2bbef808bdd79440716d714e0747b319ba9832d49e064bbb1f50da4402f1a",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples112",
+    "sha256": "695b6e18e209cb3ef11e2b1cc5416f4ad1c158c7dbbfe2161d3dc9622040cd26",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples113",
+    "sha256": "fdd3b6e56c6ba05b9197c04d69b91b7efd201d4a268b6bd34b0659599057e3fe",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples114",
+    "sha256": "d61a03366c52ccb54475b6437f1aef236d89ca04c84cfa13c06f191cb6468624",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples115",
+    "sha256": "bbc28769ccf52000d44ec5cf88981f9aa98ac2b8da0aa3ad0fc4dae48777b3f8",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples200",
+    "sha256": "71b75325ff448d6f8c9954e094719f653585d925afc4557949c718043f6fa367",
+    "theorem_count": 2,
+    "bytes": 672
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples201",
+    "sha256": "0597fa9fc098def69e7c95ce2a0ac75187100f5e838d783571d0a3db0563ac27",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples202",
+    "sha256": "30d23134603a591736d5f7ba4b91916614f69cff0ce441c3251bbb4406d7d760",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples203",
+    "sha256": "585950d2b8f7648ac44768bc5528af33ccdf6f23238c14ec6315534392da5d2e",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples204",
+    "sha256": "f1fc4d125cbeb74648ee5bc808c20da1601fbee02f3347a70e23415ea5ce9ca0",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples205",
+    "sha256": "a5b8dbf81187d72e712acb33c59adf9aff754637d950d99c3c8dca96f414c3c4",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples206",
+    "sha256": "25d57ae1af7d05276e8b53f96dfb9cfef8ef091905212fa492ad76d8e5440c6c",
+    "theorem_count": 2,
+    "bytes": 675
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples207",
+    "sha256": "7cff9062aa949d9dadd682b514031096654252ef81187d2413c8f0a6450683f6",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples208",
+    "sha256": "fadcdaaa0fb09c36ff401725bc4ccacd30b4e4818f5ceda7099dad60ae6f6c76",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples209",
+    "sha256": "b316bce47bd48c7e439d9bbae4a940f3667a4c4ea48bc8b4232eaf87aef42df7",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples210",
+    "sha256": "50d6a84820c3b2c803825b23fe3fb3e4d6d78ede21bfffb6f4ab1dc72a85404e",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples211",
+    "sha256": "d0d192d2873bd5abffe4da7aa51be6496e771d9fd32cd5f7e1cd64dc389f4cff",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples212",
+    "sha256": "73e47898e1f510813c74cc9fc6fb229a12ed31ecf65f981a37203f86e2597838",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples213",
+    "sha256": "c074447641436c1459bc79f03b95f25ac83129db01b77012a623bb07fd5a7ad0",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples214",
+    "sha256": "dd4ff8f5d62ef162e12502bed4b56d99015019db355532e3dd3c686e2ecfaf91",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCornerSamples215",
+    "sha256": "132827417083af7bfb9b45502ab43798ce129d858b341b301bd3a8b3d67cde34",
+    "theorem_count": 2,
+    "bytes": 678
+  },
+  {
+    "module": "Erdos513.SurrogateNormsSCorner",
+    "sha256": "211059decf28ae5e19850d9bd7358a6997087679ce3d4ebb5c34c9dec70e5780",
+    "theorem_count": 8,
+    "bytes": 10662
+  },
+  {
+    "module": "Erdos513.SurrogateNormsCyclicCaps",
+    "sha256": "c2c85a1d8d725e4359bd1429846cc2bad39346e343f27babbf691e2c0bef0084",
+    "theorem_count": 7,
+    "bytes": 4538
+  }
+]

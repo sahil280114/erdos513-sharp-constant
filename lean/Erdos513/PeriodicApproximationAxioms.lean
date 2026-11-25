@@ -1,0 +1,7 @@
+import Erdos513.PeriodicApproximation
+
+#print axioms Erdos513.Periodic.exists_periodic_of_quantization
+#print axioms Erdos513.Periodic.exists_periodic_of_compact_energy
+#print axioms Erdos513.Periodic.exists_periodic_in_compact_set
+#print axioms Erdos513.Periodic.exists_periodic_of_uniform_window_approximation
+#print axioms Erdos513.Periodic.exists_periodic_in_compact_set_of_uniform_window_approximation

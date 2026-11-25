@@ -1,0 +1,8 @@
+'Erdos513.ThetaCriticalAttainer.bilateralNorm_eq_activeNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaCriticalAttainer.lowerRatio_eq_inv_activeNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaCriticalAttainer.liminf_ratio_eq_inv_activeNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaCriticalAttainer.entire_isTranscendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaCriticalAttainer.inv_activeNorm_le_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaCriticalAttainer.critical_entire_consequences' depends on axioms: [propext, Classical.choice, Quot.sound]

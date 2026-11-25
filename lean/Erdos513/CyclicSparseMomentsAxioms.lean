@@ -1,0 +1,18 @@
+import Erdos513.CyclicSparseMoments
+
+#print axioms Erdos513.CyclicSparseMoments.conj_eq_inv_of_normSq_eq_one
+#print axioms Erdos513.CyclicSparseMoments.three_harmonic_square
+#print axioms Erdos513.CyclicSparseMoments.three_harmonic_cube
+#print axioms Erdos513.CyclicSparseMoments.weighted_harmonic_eq_zero
+#print axioms Erdos513.CyclicSparseMoments.weighted_three_harmonic_moments
+#print axioms Erdos513.CyclicSparseMoments.normSq_sparse_test
+#print axioms Erdos513.CyclicSparseMoments.sparse_cubic_coefficient_bound
+#print axioms Erdos513.CyclicSparseMoments.sparse_cubic_real_bound
+#print axioms Erdos513.CyclicSparseMoments.weighted_sparse_mean_bound
+#print axioms Erdos513.CyclicSparseMoments.uniform_sparse_moments
+#print axioms Erdos513.CyclicSparseMoments.cyclic_sparse_mean_bound
+#print axioms Erdos513.CyclicSparseMoments.cyclic_sparse_mean_bound_homogeneous
+#print axioms Erdos513.CyclicSparseMoments.stdAddChar_three
+#print axioms Erdos513.CyclicSparseMoments.cyclic_sparse_residue_bound
+#print axioms Erdos513.CyclicSparseMoments.norm_corrected_reflected_test
+#print axioms Erdos513.CyclicSparseMoments.corrected_same_sign_residue_bound

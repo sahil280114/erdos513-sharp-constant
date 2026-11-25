@@ -1,0 +1,9 @@
+'Erdos513.Certificates.ArithmeticA2Checker.factor_box_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA2Checker.tail_box_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA2Checker.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA2Certificate.MomentData.read_encl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.ArithmeticA2Certificate.Leaf.lower_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA2Data.cover_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA2.exists_rows_lower_gt' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+{
+  "scope": "Two-branch local minimax first-order conditions from actual derivatives and local minimum; branch construction and minimizer existence remain separate",
+  "theorem_count": 11,
+  "files": [
+    {
+      "path": "lean/Erdos513/ThetaMinimaxFirstOrder.lean",
+      "bytes": 9269,
+      "sha256": "ab265e5676f713988220cabaef247299a69a1ee896c8b63f1257a3508a19de1b",
+      "named_theorems": 11
+    }
+  ]
+}

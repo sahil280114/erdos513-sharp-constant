@@ -1,0 +1,8 @@
+import Erdos513.ThetaCriticalAttainer
+
+#print axioms Erdos513.ThetaCriticalAttainer.bilateralNorm_eq_activeNorm
+#print axioms Erdos513.ThetaCriticalAttainer.lowerRatio_eq_inv_activeNorm
+#print axioms Erdos513.ThetaCriticalAttainer.liminf_ratio_eq_inv_activeNorm
+#print axioms Erdos513.ThetaCriticalAttainer.entire_isTranscendental
+#print axioms Erdos513.ThetaCriticalAttainer.inv_activeNorm_le_B
+#print axioms Erdos513.ThetaCriticalAttainer.critical_entire_consequences

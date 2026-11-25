@@ -1,0 +1,17 @@
+import Erdos513.CyclicTwoBounds
+
+#print axioms Erdos513.CyclicTwoBounds.weighted_low_moments
+#print axioms Erdos513.CyclicTwoBounds.weighted_cubic_real_bound
+#print axioms Erdos513.CyclicTwoBounds.pair_product_norm_le_half
+#print axioms Erdos513.CyclicTwoBounds.lossFactor_half_ge
+#print axioms Erdos513.CyclicTwoBounds.weighted_two_character_euclidean_bound
+#print axioms Erdos513.CyclicTwoBounds.weighted_two_character_fifth_bound
+#print axioms Erdos513.CyclicTwoBounds.weighted_two_character_quarter_bound
+#print axioms Erdos513.CyclicTwoBounds.uniform_moments_below_order
+#print axioms Erdos513.CyclicTwoBounds.cyclic_two_bound_homogenize
+#print axioms Erdos513.CyclicTwoBounds.cyclic_two_character_fifth_bound
+#print axioms Erdos513.CyclicTwoBounds.cyclic_two_character_quarter_bound
+#print axioms Erdos513.CyclicTwoBounds.cyclic_two_character_euclidean_bound
+#print axioms Erdos513.CyclicTwoBounds.cyclic_two_residue_euclidean_bound
+#print axioms Erdos513.CyclicTwoBounds.cyclic_two_residue_fifth_bound
+#print axioms Erdos513.CyclicTwoBounds.cyclic_two_residue_quarter_bound

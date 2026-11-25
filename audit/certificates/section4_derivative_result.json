@@ -1,0 +1,202 @@
+{
+  "source": "hexagon:2611.00583v1 Section 4",
+  "arithmetic": "outward-rounded fixed-point intervals at scale2^60",
+  "status": "PASS",
+  "derivative_tail_geometric_check_exact": true,
+  "tail_twice_first_display": 6.538670956921496e-10,
+  "q_interval": [
+    ".28010",
+    ".28040"
+  ],
+  "t_interval": [
+    ".43450",
+    ".43472"
+  ],
+  "angular_rows": [
+    {
+      "y": [
+        "0",
+        ".62"
+      ],
+      "quantity": "y",
+      "leaves": 8,
+      "printed_leaves": 8,
+      "same_leaf_count": true,
+      "max_depth": 6,
+      "minimum_lower_numerator": 1115224334090783,
+      "denominator": 1152921504606846976,
+      "minimum_lower_display": 0.0009673029166639415,
+      "printed_lower_bound": ".00032",
+      "printed_lower_bound_reproduced": true,
+      "positive_exactly_verified": true
+    },
+    {
+      "y": [
+        ".62",
+        ".66"
+      ],
+      "quantity": "-yy",
+      "leaves": 1,
+      "printed_leaves": 1,
+      "same_leaf_count": true,
+      "max_depth": 0,
+      "minimum_lower_numerator": 4542151871486717853,
+      "denominator": 1152921504606846976,
+      "minimum_lower_display": 3.9396887414599995,
+      "printed_lower_bound": "3.93",
+      "printed_lower_bound_reproduced": true,
+      "positive_exactly_verified": true
+    },
+    {
+      "y": [
+        ".66",
+        ".86"
+      ],
+      "quantity": "-y",
+      "leaves": 16,
+      "printed_leaves": 16,
+      "same_leaf_count": true,
+      "max_depth": 5,
+      "minimum_lower_numerator": 18817523057575291,
+      "denominator": 1152921504606846976,
+      "minimum_lower_display": 0.016321599503855363,
+      "printed_lower_bound": ".0152",
+      "printed_lower_bound_reproduced": true,
+      "positive_exactly_verified": true
+    },
+    {
+      "y": [
+        ".86",
+        ".90"
+      ],
+      "quantity": "yy",
+      "leaves": 1,
+      "printed_leaves": 1,
+      "same_leaf_count": true,
+      "max_depth": 0,
+      "minimum_lower_numerator": 4661100001533842252,
+      "denominator": 1152921504606846976,
+      "minimum_lower_display": 4.042859798268144,
+      "printed_lower_bound": "4.03",
+      "printed_lower_bound_reproduced": true,
+      "positive_exactly_verified": true
+    },
+    {
+      "y": [
+        ".90",
+        "1"
+      ],
+      "quantity": "y",
+      "leaves": 5,
+      "printed_leaves": 5,
+      "same_leaf_count": true,
+      "max_depth": 4,
+      "minimum_lower_numerator": 47461362219699952,
+      "denominator": 1152921504606846976,
+      "minimum_lower_display": 0.041166169622176105,
+      "printed_lower_bound": ".0389",
+      "printed_lower_bound_reproduced": true,
+      "positive_exactly_verified": true
+    },
+    {
+      "y": [
+        ".633",
+        ".633"
+      ],
+      "quantity": "y",
+      "leaves": 1,
+      "printed_leaves": 1,
+      "same_leaf_count": true,
+      "max_depth": 0,
+      "minimum_lower_numerator": 24455431186857006,
+      "denominator": 1152921504606846976,
+      "minimum_lower_display": 0.0212117052974881,
+      "printed_lower_bound": ".0205",
+      "printed_lower_bound_reproduced": true,
+      "positive_exactly_verified": true
+    },
+    {
+      "y": [
+        ".643",
+        ".643"
+      ],
+      "quantity": "-y",
+      "leaves": 1,
+      "printed_leaves": 1,
+      "same_leaf_count": true,
+      "max_depth": 0,
+      "minimum_lower_numerator": 22486565907286498,
+      "denominator": 1152921504606846976,
+      "minimum_lower_display": 0.019503986886734798,
+      "printed_lower_bound": ".0188",
+      "printed_lower_bound_reproduced": true,
+      "positive_exactly_verified": true
+    }
+  ],
+  "F0_t": {
+    "lower_numerator": 3662596123298666656,
+    "upper_numerator": 3676007735032393136,
+    "denominator": 1152921504606846976,
+    "display": [
+      3.1767957390539205,
+      3.1884284579165114
+    ]
+  },
+  "F1_t": {
+    "lower_numerator": -1579721013848025294,
+    "upper_numerator": -1418240082639531915,
+    "denominator": 1152921504606846976,
+    "display": [
+      -1.3701895641080262,
+      -1.2301271829630416
+    ]
+  },
+  "D_q": {
+    "lower_numerator": -2958790663354681904,
+    "upper_numerator": -2647504770394660832,
+    "denominator": 1152921504606846976,
+    "display": [
+      -2.5663418121111783,
+      -2.2963443389821023
+    ]
+  },
+  "D_t": {
+    "lower_numerator": 5080836205938198571,
+    "upper_numerator": 5255728748880418430,
+    "denominator": 1152921504606846976,
+    "display": [
+      4.406922922016962,
+      4.558618022024538
+    ]
+  },
+  "s": {
+    "lower_numerator": 580769162409196963,
+    "upper_numerator": 671396054733015725,
+    "denominator": 1152921504606846976,
+    "display": [
+      0.5037369500773105,
+      0.5823432489117858
+    ]
+  },
+  "lambda": {
+    "lower_numerator": 311111849202419972,
+    "upper_numerator": 358463499771177751,
+    "denominator": 1152921504606846976,
+    "display": [
+      0.2698465142329971,
+      0.3109175241669344
+    ]
+  },
+  "restricted_hessian": {
+    "lower_numerator": 21783704519419137669,
+    "upper_numerator": 43583881479151149861,
+    "denominator": 1152921504606846976,
+    "display": [
+      18.894351811789225,
+      37.80299118803713
+    ]
+  },
+  "restricted_hessian_gt_18_75": true,
+  "printed_18_7552_lower_reproduced": true,
+  "limitations": "Assumes the analytic derivative formulas and tail comparison justified as described; not the full minimax cover or entire-function theorem."
+}

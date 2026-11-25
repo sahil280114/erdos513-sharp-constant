@@ -1,0 +1,21 @@
+'Erdos513.CyclicTwoBounds.weighted_low_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.weighted_cubic_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.pair_product_norm_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.lossFactor_half_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.weighted_two_character_euclidean_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CyclicTwoBounds.weighted_two_character_fifth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.weighted_two_character_quarter_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CyclicTwoBounds.uniform_moments_below_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.cyclic_two_bound_homogenize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.cyclic_two_character_fifth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.cyclic_two_character_quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.cyclic_two_character_euclidean_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CyclicTwoBounds.cyclic_two_residue_euclidean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.cyclic_two_residue_fifth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicTwoBounds.cyclic_two_residue_quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,47 @@
+'Erdos513.CurvatureTestCap.pairing_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.abs_pairing_perturbation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.normSq_deficit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.baseProfile_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.baseProfile_deriv_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.fullProfile_eq_base_add_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.fullProfile_deriv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.fullProfile_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.deviation_deriv_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.fullProfile_deriv_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.profileValue_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.profileValue_deriv_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.profileValue_deriv_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.actual_derivative_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.actual_deficit_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.fullProfile_second_deriv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.profileValue_second_deriv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.abs_pairing_le_of_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.second_derivative_perturbation_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CurvatureTestCap.actual_second_derivative_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureTestCap.actual_test_cap_of_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureWindowCaps.baseProfile_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureWindowCaps.baseProfile_eq_raw_cos_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureWindowCaps.norm_baseProfile_deriv_cos_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureWindowCaps.normSq_baseProfile_deriv_cos_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CurvatureWindowCaps.baseProfile_second_deriv_cos_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CurvatureWindowCaps.actual_second_derivative_lower_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CurvatureWindowCaps.actual_zero_window_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureWindowCaps.signed_interior_window_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureWindowCaps.actual_interior_window_curvature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CurvatureWindowCaps.actual_zero_test_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureWindowCaps.actual_signed_interior_test_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CurvatureWindowCaps.actual_interior_test_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureWindowCaps.actual_three_mean_test_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureWindowCaps.actual_weighted_mean_test_cap' depends on axioms: [propext, Classical.choice, Quot.sound]

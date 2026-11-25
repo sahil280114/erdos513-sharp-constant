@@ -1,0 +1,11 @@
+'Erdos513.ThetaNewtonParameterJets.curvature_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaNewtonParameterJets.angular_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaNewtonParameterJets.parameterPoint_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaNewtonParameterJets.cfull_parameter_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaNewtonParameterJets.S_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaNewtonParameterJets.Sw_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaNewtonParameterJets.Sy_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]

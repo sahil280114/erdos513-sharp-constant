@@ -1,0 +1,52 @@
+/- Audit of the frozen actual theta differential modules. -/
+import Erdos513.ThetaNewtonParameterJets
+import Erdos513.ThetaNewtonJetCalculus
+import Erdos513.ThetaNewtonResidualCalculus
+import Erdos513.ThetaNewtonAnalytic
+
+#print axioms Erdos513.ThetaNewtonDifferential.row_apply
+#print axioms Erdos513.ThetaNewtonDifferential.crow_apply
+#print axioms Erdos513.ThetaNewtonDifferential.arc_hasDerivAt
+#print axioms Erdos513.ThetaNewtonDifferential.arcFirst_hasDerivAt
+#print axioms Erdos513.ThetaNewtonDifferential.coord_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonDifferential.radd
+#print axioms Erdos513.ThetaNewtonDifferential.rsub
+#print axioms Erdos513.ThetaNewtonDifferential.rmul
+#print axioms Erdos513.ThetaNewtonDifferential.rconstmul
+#print axioms Erdos513.ThetaNewtonDifferential.cadd
+#print axioms Erdos513.ThetaNewtonDifferential.cmul
+#print axioms Erdos513.ThetaNewtonDifferential.cstar
+#print axioms Erdos513.ThetaNewtonDifferential.cre
+#print axioms Erdos513.ThetaNewtonDifferential.cpair
+#print axioms Erdos513.ThetaNewtonDifferential.cnormSq
+#print axioms Erdos513.ThetaNewtonDifferential.q_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonDifferential.t_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonDifferential.y_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonDifferential.cq_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonDifferential.e_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonDifferential.ep_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonParameterJets.curvature_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonParameterJets.angular_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonParameterJets.parameterPoint_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonParameterJets.cfull_parameter_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonParameterJets.S_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonParameterJets.Sw_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonParameterJets.Sy_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonJetCalculus.realJet_differentials
+#print axioms Erdos513.ThetaNewtonResidualCalculus.freezeDerivative_apply
+#print axioms Erdos513.ThetaNewtonResidualCalculus.freezeY_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonResidualCalculus.freeze_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonResidualCalculus.residual_hasFDerivAt
+#print axioms Erdos513.ThetaNewtonAnalytic.valueJet_differentials
+#print axioms Erdos513.ThetaNewtonAnalytic.hasFDerivAt_actualResidual
+#print axioms Erdos513.ThetaNewtonAnalytic.inBox_domain
+#print axioms Erdos513.ThetaNewtonAnalytic.hasFDerivAt_actualResidual_inBox
+#print axioms Erdos513.ThetaNewtonAnalytic.valueJet_R_eq_squaredValue
+#print axioms Erdos513.ThetaNewtonAnalytic.row_q_hasDerivAt
+#print axioms Erdos513.ThetaNewtonAnalytic.row_t_hasDerivAt
+#print axioms Erdos513.ThetaNewtonAnalytic.row_y_hasDerivAt
+#print axioms Erdos513.ThetaNewtonAnalytic.squaredValue_q_hasDerivAt
+#print axioms Erdos513.ThetaNewtonAnalytic.squaredValue_t_hasDerivAt
+#print axioms Erdos513.ThetaNewtonAnalytic.squaredValue_y_hasDerivAt
+#print axioms Erdos513.ThetaNewtonAnalytic.actualResidual_eq_zero_iff
+#print axioms Erdos513.ThetaNewtonAnalytic.actualResidual_eq_zero_iff_inBox

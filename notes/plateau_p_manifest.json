@@ -1,0 +1,29 @@
+{
+  "scope": "Section6 radial Schur test P; not the complete sharp theorem",
+  "timestamp_utc": "2026-11-25T01:47:45.292032+00:00",
+  "complete_rectangle": [
+    "-1 <= c <= 0",
+    "-1 <= u <= 1"
+  ],
+  "leaf_count": 80,
+  "graph_node_count": 83,
+  "reciprocal_witness_count": 13,
+  "scale_exponent": 60,
+  "minimum_positive_lower_numerator": 20974806206060,
+  "main_theorem": "Erdos513.Certificates.PlateauP.necessary_impossible",
+  "axiom_audit": "plateau_p_axioms.txt",
+  "sources": {
+    "data/plateau_p/cover.json": "59f5cd6fb81a5a4c5a0d86c63c2de886f13061708ec480b1b64e30436aaa76b2",
+    "data/plateau_p/graph.json": "0ff144146140f836073357f7b0a408efcae2b3741ebf9a8e1dcbb556205da604",
+    "lean/Erdos513/Certificates/PlateauP.lean": "0a7286146b320e25123f487c1f211d37b8d742d9be28df76ff975cad49d2b3d3",
+    "lean/Erdos513/Certificates/PlateauPAxioms.lean": "30795c77ffb1f468f54bb58e813cd9bdb63c2ef76477859cd098a45fb51a1e87",
+    "lean/Erdos513/Certificates/PlateauPChecks.lean": "8c081686b9c662071f0e9cdf1490b32127d0593310cd8536a68b44d6574225ce",
+    "lean/Erdos513/Certificates/PlateauPCover.lean": "3ecf4a0481fffcee27513e1ddcca430a5a67d5b7b2cb40e8a77c15d11848314d",
+    "lean/Erdos513/Certificates/PlateauPData.lean": "06d1021e2f6c11842dfe9ffcf9be76ca5be5ad209eba4b4424dde2721418491c",
+    "lean/Erdos513/Certificates/PlateauPIdentity.lean": "a133fc1cf0642cced0f5d072806457b546563f707176aae795ddee1311a07e29",
+    "lean/Erdos513/Certificates/PlateauPNodes.lean": "b372f33af1d00020f463086309c016c4b673b18b39ff8b62230a45c74042ad6c",
+    "lean/Erdos513/PlateauPFormulas.lean": "4b5d62377d38a10a004bc24ffe84a7655046fc180fbd4d336cdb4f0e2021b5e8",
+    "scripts/certificates/emit_plateau_p.py": "2cc8936f4a46b1e2cb71ee08bd0ad1bef3e789c90b8346456bb0b6aa64badf47",
+    "scripts/certificates/generate_plateau_p.py": "7bba0bcd8e7d99ee8b287cf39e9ef591683a0b583f64eee62f0d352bef09e709"
+  }
+}

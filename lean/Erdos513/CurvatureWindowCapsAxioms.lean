@@ -1,0 +1,37 @@
+import Erdos513.CurvatureWindowCaps
+
+#print axioms Erdos513.CurvatureTestCap.pairing_perturbation
+#print axioms Erdos513.CurvatureTestCap.abs_pairing_perturbation_le
+#print axioms Erdos513.CurvatureTestCap.normSq_deficit_le
+#print axioms Erdos513.CurvatureTestCap.baseProfile_differentiable
+#print axioms Erdos513.CurvatureTestCap.baseProfile_deriv_differentiable
+#print axioms Erdos513.CurvatureTestCap.fullProfile_eq_base_add_deviation
+#print axioms Erdos513.CurvatureTestCap.fullProfile_deriv_eq
+#print axioms Erdos513.CurvatureTestCap.fullProfile_differentiable
+#print axioms Erdos513.CurvatureTestCap.deviation_deriv_differentiable
+#print axioms Erdos513.CurvatureTestCap.fullProfile_deriv_differentiable
+#print axioms Erdos513.CurvatureTestCap.profileValue_differentiable
+#print axioms Erdos513.CurvatureTestCap.profileValue_deriv_pairing
+#print axioms Erdos513.CurvatureTestCap.profileValue_deriv_differentiable
+#print axioms Erdos513.CurvatureTestCap.actual_derivative_cap
+#print axioms Erdos513.CurvatureTestCap.actual_deficit_cap
+#print axioms Erdos513.CurvatureTestCap.fullProfile_second_deriv_eq
+#print axioms Erdos513.CurvatureTestCap.profileValue_second_deriv_eq
+#print axioms Erdos513.CurvatureTestCap.abs_pairing_le_of_norm_le
+#print axioms Erdos513.CurvatureTestCap.second_derivative_perturbation_lower
+#print axioms Erdos513.CurvatureTestCap.actual_second_derivative_lower
+#print axioms Erdos513.CurvatureTestCap.actual_test_cap_of_curvature
+#print axioms Erdos513.CurvatureWindowCaps.baseProfile_abs
+#print axioms Erdos513.CurvatureWindowCaps.baseProfile_eq_raw_cos_sq
+#print axioms Erdos513.CurvatureWindowCaps.norm_baseProfile_deriv_cos_sq
+#print axioms Erdos513.CurvatureWindowCaps.normSq_baseProfile_deriv_cos_sq
+#print axioms Erdos513.CurvatureWindowCaps.baseProfile_second_deriv_cos_sq
+#print axioms Erdos513.CurvatureWindowCaps.actual_second_derivative_lower_raw
+#print axioms Erdos513.CurvatureWindowCaps.actual_zero_window_curvature
+#print axioms Erdos513.CurvatureWindowCaps.signed_interior_window_central
+#print axioms Erdos513.CurvatureWindowCaps.actual_interior_window_curvature
+#print axioms Erdos513.CurvatureWindowCaps.actual_zero_test_cap
+#print axioms Erdos513.CurvatureWindowCaps.actual_signed_interior_test_cap
+#print axioms Erdos513.CurvatureWindowCaps.actual_interior_test_caps
+#print axioms Erdos513.CurvatureWindowCaps.actual_three_mean_test_caps
+#print axioms Erdos513.CurvatureWindowCaps.actual_weighted_mean_test_cap

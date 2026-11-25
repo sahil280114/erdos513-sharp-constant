@@ -1,0 +1,9 @@
+'Erdos513.Periodic.exists_periodic_of_quantization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Periodic.exists_periodic_of_compact_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Periodic.exists_periodic_in_compact_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Periodic.exists_periodic_of_uniform_window_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Periodic.exists_periodic_in_compact_set_of_uniform_window_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

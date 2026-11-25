@@ -1,0 +1,859 @@
+{
+  "A1": [
+    {
+      "part": 0,
+      "leaves": 15,
+      "exact_geometry": true,
+      "min_float_margin": 0.0038094351206749977,
+      "worst_leaf": 11,
+      "worst_record": [
+        "17/25",
+        "5581/8000",
+        "1/2",
+        "5/8",
+        9
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 1,
+      "leaves": 12,
+      "exact_geometry": true,
+      "min_float_margin": 0.0012544090193162827,
+      "worst_leaf": 2,
+      "worst_record": [
+        "5863/8000",
+        "1501/2000",
+        "3/4",
+        "7/8",
+        3
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 2,
+      "leaves": 10,
+      "exact_geometry": true,
+      "min_float_margin": 0.0025468972656235156,
+      "worst_leaf": 0,
+      "worst_record": [
+        "1229/1600",
+        "3143/4000",
+        "7/8",
+        "1",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 3,
+      "leaves": 8,
+      "exact_geometry": true,
+      "min_float_margin": 0.0002908639975085503,
+      "worst_leaf": 1,
+      "worst_record": [
+        "3143/4000",
+        "6427/8000",
+        "7/8",
+        "1",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 4,
+      "leaves": 7,
+      "exact_geometry": true,
+      "min_float_margin": 0.005231586601829541,
+      "worst_leaf": 0,
+      "worst_record": [
+        "821/1000",
+        "137/160",
+        "7/8",
+        "1",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 5,
+      "leaves": 6,
+      "exact_geometry": true,
+      "min_float_margin": 0.016657009904331277,
+      "worst_leaf": 4,
+      "worst_record": [
+        "137/160",
+        "1783/2000",
+        "1/4",
+        "1/2",
+        3
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 6,
+      "leaves": 6,
+      "exact_geometry": true,
+      "min_float_margin": 0.0036174267769397694,
+      "worst_leaf": 0,
+      "worst_record": [
+        "1783/2000",
+        "3707/4000",
+        "7/8",
+        "1",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 7,
+      "leaves": 5,
+      "exact_geometry": true,
+      "min_float_margin": 0.004543112476480093,
+      "worst_leaf": 0,
+      "worst_record": [
+        "3707/4000",
+        "481/500",
+        "3/4",
+        "1",
+        1
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A2": [
+    {
+      "part": 0,
+      "leaves": 1036,
+      "exact_geometry": true,
+      "min_float_margin": 1.0986358311981803e-07,
+      "worst_leaf": 834,
+      "worst_record": [
+        "8/25",
+        "2049/6400",
+        "349/512",
+        "699/1024",
+        267
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 1,
+      "leaves": 182,
+      "exact_geometry": true,
+      "min_float_margin": 9.324117747455674e-06,
+      "worst_leaf": 152,
+      "worst_record": [
+        "137/400",
+        "11/32",
+        "87/128",
+        "11/16",
+        65
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 2,
+      "leaves": 141,
+      "exact_geometry": true,
+      "min_float_margin": 6.889527454312372e-06,
+      "worst_leaf": 78,
+      "worst_record": [
+        "37/100",
+        "149/400",
+        "45/64",
+        "23/32",
+        55
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 3,
+      "leaves": 64,
+      "exact_geometry": true,
+      "min_float_margin": 1.599705676258445e-05,
+      "worst_leaf": 20,
+      "worst_record": [
+        "2/5",
+        "41/100",
+        "13/16",
+        "27/32",
+        11
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 4,
+      "leaves": 40,
+      "exact_geometry": true,
+      "min_float_margin": 1.1738302271746548e-05,
+      "worst_leaf": 31,
+      "worst_record": [
+        "11/25",
+        "9/20",
+        "5/8",
+        "11/16",
+        21
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 5,
+      "leaves": 30,
+      "exact_geometry": true,
+      "min_float_margin": 0.00041693889319338595,
+      "worst_leaf": 16,
+      "worst_record": [
+        "12/25",
+        "49/100",
+        "3/4",
+        "13/16",
+        10
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 6,
+      "leaves": 24,
+      "exact_geometry": true,
+      "min_float_margin": 0.0007085281404561883,
+      "worst_leaf": 8,
+      "worst_record": [
+        "27/50",
+        "14/25",
+        "13/16",
+        "7/8",
+        4
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 7,
+      "leaves": 18,
+      "exact_geometry": true,
+      "min_float_margin": 0.003953349836181452,
+      "worst_leaf": 0,
+      "worst_record": [
+        "29/50",
+        "3/5",
+        "7/8",
+        "1",
+        2
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 8,
+      "leaves": 15,
+      "exact_geometry": true,
+      "min_float_margin": 0.0006244820737182355,
+      "worst_leaf": 5,
+      "worst_record": [
+        "3/5",
+        "31/50",
+        "3/4",
+        "13/16",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 9,
+      "leaves": 14,
+      "exact_geometry": true,
+      "min_float_margin": 0.0003657685603182248,
+      "worst_leaf": 1,
+      "worst_record": [
+        "16/25",
+        "33/50",
+        "7/8",
+        "1",
+        1
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A3": [
+    {
+      "part": 0,
+      "leaves": 48,
+      "exact_geometry": true,
+      "min_float_margin": 0.0014142273448931597,
+      "worst_leaf": 45,
+      "worst_record": [
+        "1/50",
+        "1/25",
+        "0",
+        "3/20",
+        14
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 1,
+      "leaves": 40,
+      "exact_geometry": true,
+      "min_float_margin": 6.424493561274502e-05,
+      "worst_leaf": 0,
+      "worst_record": [
+        "7/100",
+        "2/25",
+        "9/16",
+        "3/5",
+        3
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 2,
+      "leaves": 54,
+      "exact_geometry": true,
+      "min_float_margin": 0.00022939324373916214,
+      "worst_leaf": 30,
+      "worst_record": [
+        "2/25",
+        "9/100",
+        "21/40",
+        "9/16",
+        8
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 3,
+      "leaves": 57,
+      "exact_geometry": true,
+      "min_float_margin": 6.653831159830759e-06,
+      "worst_leaf": 4,
+      "worst_record": [
+        "3/20",
+        "31/200",
+        "93/160",
+        "3/5",
+        5
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 4,
+      "leaves": 74,
+      "exact_geometry": true,
+      "min_float_margin": 0.0010610787338494188,
+      "worst_leaf": 66,
+      "worst_record": [
+        "17/100",
+        "9/50",
+        "3/8",
+        "9/20",
+        23
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 5,
+      "leaves": 65,
+      "exact_geometry": true,
+      "min_float_margin": 0.00040503224796162307,
+      "worst_leaf": 22,
+      "worst_record": [
+        "11/50",
+        "9/40",
+        "21/40",
+        "9/16",
+        9
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 6,
+      "leaves": 35,
+      "exact_geometry": true,
+      "min_float_margin": 0.00014550493028941958,
+      "worst_leaf": 10,
+      "worst_record": [
+        "13/50",
+        "7/25",
+        "9/20",
+        "21/40",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 7,
+      "leaves": 21,
+      "exact_geometry": true,
+      "min_float_margin": 0.0006028104284065972,
+      "worst_leaf": 14,
+      "worst_record": [
+        "7/25",
+        "3/10",
+        "9/20",
+        "21/40",
+        3
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A4": [
+    {
+      "part": 0,
+      "leaves": 15,
+      "exact_geometry": true,
+      "min_float_margin": 0.0008524939509808593,
+      "worst_leaf": 4,
+      "worst_record": [
+        "0",
+        "1/80",
+        "19/20",
+        "1",
+        0
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 1,
+      "leaves": 14,
+      "exact_geometry": true,
+      "min_float_margin": 5.2495434063937196e-05,
+      "worst_leaf": 13,
+      "worst_record": [
+        "1/40",
+        "3/80",
+        "3/5",
+        "13/20",
+        5
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 2,
+      "leaves": 38,
+      "exact_geometry": true,
+      "min_float_margin": 9.575694444730054e-05,
+      "worst_leaf": 17,
+      "worst_record": [
+        "9/160",
+        "1/16",
+        "3/4",
+        "4/5",
+        7
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 3,
+      "leaves": 57,
+      "exact_geometry": true,
+      "min_float_margin": 8.132961861662125e-05,
+      "worst_leaf": 10,
+      "worst_record": [
+        "7/80",
+        "29/320",
+        "31/40",
+        "4/5",
+        3
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 4,
+      "leaves": 32,
+      "exact_geometry": true,
+      "min_float_margin": 1.7888607728444583e-06,
+      "worst_leaf": 9,
+      "worst_record": [
+        "7/80",
+        "3/32",
+        "17/20",
+        "7/8",
+        2
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 5,
+      "leaves": 15,
+      "exact_geometry": true,
+      "min_float_margin": 0.00021105982826630232,
+      "worst_leaf": 8,
+      "worst_record": [
+        "3/32",
+        "31/320",
+        "9/10",
+        "37/40",
+        3
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A5": [
+    {
+      "part": 0,
+      "leaves": 65,
+      "exact_geometry": true,
+      "min_float_margin": 7.694098787203174e-05,
+      "worst_leaf": 5,
+      "worst_record": [
+        "1/10",
+        "11/100",
+        "17/20",
+        "9/10",
+        3
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 1,
+      "leaves": 126,
+      "exact_geometry": true,
+      "min_float_margin": 1.5566526090360355e-06,
+      "worst_leaf": 109,
+      "worst_record": [
+        "11/80",
+        "7/50",
+        "51/80",
+        "13/20",
+        31
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 2,
+      "leaves": 27,
+      "exact_geometry": true,
+      "min_float_margin": 4.4036683585435554e-05,
+      "worst_leaf": 5,
+      "worst_record": [
+        "29/200",
+        "59/400",
+        "261/400",
+        "33/50",
+        3
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 3,
+      "leaves": 128,
+      "exact_geometry": true,
+      "min_float_margin": 1.0216785370609216e-05,
+      "worst_leaf": 69,
+      "worst_record": [
+        "59/400",
+        "237/1600",
+        "17/25",
+        "137/200",
+        12
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 4,
+      "leaves": 29,
+      "exact_geometry": true,
+      "min_float_margin": 7.330579409203786e-05,
+      "worst_leaf": 9,
+      "worst_record": [
+        "59/400",
+        "3/20",
+        "309/400",
+        "631/800",
+        8
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 5,
+      "leaves": 89,
+      "exact_geometry": true,
+      "min_float_margin": 2.1410703178625923e-05,
+      "worst_leaf": 67,
+      "worst_record": [
+        "13/80",
+        "33/200",
+        "31/40",
+        "79/100",
+        26
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 6,
+      "leaves": 84,
+      "exact_geometry": true,
+      "min_float_margin": 1.9068502083996464e-05,
+      "worst_leaf": 36,
+      "worst_record": [
+        "21/100",
+        "17/80",
+        "19/25",
+        "307/400",
+        18
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 7,
+      "leaves": 33,
+      "exact_geometry": true,
+      "min_float_margin": 5.4553768562337623e-05,
+      "worst_leaf": 12,
+      "worst_record": [
+        "6/25",
+        "1/4",
+        "41/50",
+        "22/25",
+        8
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 8,
+      "leaves": 12,
+      "exact_geometry": true,
+      "min_float_margin": 0.00030881074059996294,
+      "worst_leaf": 2,
+      "worst_record": [
+        "123/400",
+        "8/25",
+        "19/25",
+        "41/50",
+        1
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A6": [
+    {
+      "part": 0,
+      "leaves": 43,
+      "exact_geometry": true,
+      "min_float_margin": 2.2417080132841605e-05,
+      "worst_leaf": 4,
+      "worst_record": [
+        "33/200",
+        "17/100",
+        "7/10",
+        "18/25",
+        1
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A7": [
+    {
+      "part": 0,
+      "leaves": 54,
+      "exact_geometry": true,
+      "min_float_margin": 1.759987572391708e-05,
+      "worst_leaf": 34,
+      "worst_record": [
+        "1036/1600",
+        "1040/1600",
+        1
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A8": [
+    {
+      "part": 0,
+      "leaves": 186,
+      "exact_geometry": true,
+      "min_float_margin": 2.1761255487806608e-05,
+      "worst_leaf": 80,
+      "worst_record": [
+        "18125/80000",
+        "18450/80000",
+        "300/500",
+        "305/500",
+        0
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 1,
+      "leaves": 421,
+      "exact_geometry": true,
+      "min_float_margin": 1.1370645136121738e-05,
+      "worst_leaf": 18,
+      "worst_record": [
+        "23650/80000",
+        "23975/80000",
+        "1800/2500",
+        "1825/2500",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 2,
+      "leaves": 1139,
+      "exact_geometry": true,
+      "min_float_margin": 1.1629228650056334e-05,
+      "worst_leaf": 807,
+      "worst_record": [
+        "24850/80000",
+        "24875/80000",
+        "52100/80000",
+        "52225/80000",
+        105
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A9": [
+    {
+      "part": 0,
+      "leaves": 53,
+      "exact_geometry": true,
+      "min_float_margin": 8.476438754678739e-06,
+      "worst_leaf": 25,
+      "worst_record": [
+        "105075/160000",
+        "105200/160000",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 1,
+      "leaves": 331,
+      "exact_geometry": true,
+      "min_float_margin": 1.6062814707229478e-06,
+      "worst_leaf": 194,
+      "worst_record": [
+        "588400/2560000",
+        "590300/2560000",
+        "31525/50000",
+        "31600/50000",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 2,
+      "leaves": 591,
+      "exact_geometry": true,
+      "min_float_margin": 1.5713705696640545e-06,
+      "worst_leaf": 572,
+      "worst_record": [
+        "558000/2560000",
+        "559900/2560000",
+        "1400/2000",
+        "1405/2000",
+        0
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A10": [
+    {
+      "part": 0,
+      "leaves": 63,
+      "exact_geometry": true,
+      "min_float_margin": 9.742844526483552e-06,
+      "worst_leaf": 54,
+      "worst_record": [
+        "25620/40000",
+        "25705/40000",
+        2
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 1,
+      "leaves": 90,
+      "exact_geometry": true,
+      "min_float_margin": 1.2427072795251348e-06,
+      "worst_leaf": 56,
+      "worst_record": [
+        "3340700/12800000",
+        "3342750/12800000",
+        "79000/125000",
+        "79125/125000",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 2,
+      "leaves": 501,
+      "exact_geometry": true,
+      "min_float_margin": 6.232564531138962e-07,
+      "worst_leaf": 111,
+      "worst_record": [
+        "1758500/6400000",
+        "1760550/6400000",
+        "1745/2500",
+        "1750/2500",
+        3
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "A11": [
+    {
+      "part": 0,
+      "leaves": 132,
+      "exact_geometry": true,
+      "min_float_margin": 5.659859116935451e-07,
+      "worst_leaf": 7,
+      "worst_record": [
+        "308250/1000000",
+        "308500/1000000",
+        "5465625/8000000",
+        "5473500/8000000",
+        1
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 1,
+      "leaves": 124,
+      "exact_geometry": true,
+      "min_float_margin": 2.34702705403933e-06,
+      "worst_leaf": 81,
+      "worst_record": [
+        "2468000/8000000",
+        "2469000/8000000",
+        "5174250/8000000",
+        "5182125/8000000",
+        0
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 2,
+      "leaves": 121,
+      "exact_geometry": true,
+      "min_float_margin": 1.877248010373478e-07,
+      "worst_leaf": 42,
+      "worst_record": [
+        "1236000/4000000",
+        "1237000/4000000",
+        "2642250/4000000",
+        "2650125/4000000",
+        0
+      ],
+      "nonpositive_count": 0
+    },
+    {
+      "part": 3,
+      "leaves": 112,
+      "exact_geometry": true,
+      "min_float_margin": 4.031316559238718e-06,
+      "worst_leaf": 33,
+      "worst_record": [
+        "61900/200000",
+        "62000/200000",
+        "2681625/4000000",
+        "2689500/4000000",
+        0
+      ],
+      "nonpositive_count": 0
+    }
+  ],
+  "_elapsed_seconds": 0.4567906856536865
+}

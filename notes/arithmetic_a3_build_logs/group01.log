@@ -1,0 +1,18 @@
+⚠ [3107/3121] Replayed Erdos513.Certificates.IntervalEnclSound
+warning: Erdos513/Certificates/IntervalEnclSound.lean:293:63: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos513/Certificates/IntervalEnclSound.lean:356:63: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3118/3121] Built Erdos513.Certificates.ArithmeticA3Leaves00 (5.7s)
+✔ [3119/3121] Built Erdos513.Certificates.ArithmeticA3Leaves01 (5.8s)
+✔ [3120/3121] Built Erdos513.Certificates.ArithmeticA3Leaves03 (5.7s)
+✔ [3121/3121] Built Erdos513.Certificates.ArithmeticA3Leaves02 (5.8s)
+Build completed successfully (3121 jobs).

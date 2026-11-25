@@ -1,0 +1,54 @@
+{
+  "scope": "Actual cyclic curvature-product remainder bounds; full sharp theorem is not proved",
+  "theorem_count": 108,
+  "files": [
+    {
+      "path": "lean/Erdos513/ProductExpansion.lean",
+      "bytes": 6241,
+      "sha256": "795aae33d7c10e38b5ab832e0f9179e4fc76ab31aefcbb2eca3b32b1b301b6a7",
+      "named_theorems": 13
+    },
+    {
+      "path": "lean/Erdos513/ProductAverages.lean",
+      "bytes": 12277,
+      "sha256": "ee23c577dfa9bc715aa928782ac08a35b3ec849b84e713b880e76083f6c3507c",
+      "named_theorems": 27
+    },
+    {
+      "path": "lean/Erdos513/FiniteAverageSeries.lean",
+      "bytes": 4258,
+      "sha256": "a5e456b5f5c13a6500d6fbfdd854c8e6e929f108c1f11fa1ca4ff739c02dc104",
+      "named_theorems": 13
+    },
+    {
+      "path": "lean/Erdos513/CyclicProducts.lean",
+      "bytes": 5837,
+      "sha256": "267e5f549bd0dfc9f252e28ed81149afe7c6d8c370b977fa97126e24da222e35",
+      "named_theorems": 11
+    },
+    {
+      "path": "lean/Erdos513/ProductCoefficients.lean",
+      "bytes": 2696,
+      "sha256": "5cb20b1eb95db659582675e3b30263eef539f912a9f6608ddca3a4c9999d79cf",
+      "named_theorems": 6
+    },
+    {
+      "path": "lean/Erdos513/VariationSeries.lean",
+      "bytes": 14216,
+      "sha256": "0347c7b5dd49794aa2c907edd650661a2bb1ca89f67d1968ed3bf5615a5ab190",
+      "named_theorems": 15
+    },
+    {
+      "path": "lean/Erdos513/VariationDerivatives.lean",
+      "bytes": 4453,
+      "sha256": "2ef25ff81bd7a0b67e118966d7c941f55faa73df323890fc1523de785ea40ebb",
+      "named_theorems": 8
+    },
+    {
+      "path": "lean/Erdos513/CurvatureVariations.lean",
+      "bytes": 12937,
+      "sha256": "dc8bc26726449312449fe1d709271e4339c933b2c6d512ccd9cbbf14e341980f",
+      "named_theorems": 15
+    }
+  ]
+}

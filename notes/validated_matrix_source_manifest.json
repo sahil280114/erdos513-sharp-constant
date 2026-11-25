@@ -1,0 +1,12 @@
+{
+  "scope": "Real finite-coordinate matrix/CLM sup-norm and validated-root interfaces; numerical theta certificate not asserted",
+  "theorem_count": 9,
+  "files": [
+    {
+      "path": "lean/Erdos513/ValidatedMatrix.lean",
+      "bytes": 4420,
+      "sha256": "41594b6897a3acf00a412057566b67b4978ba6509ab9aa61f8e54556349b3abb",
+      "named_theorems": 9
+    }
+  ]
+}

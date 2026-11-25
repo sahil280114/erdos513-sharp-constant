@@ -1,0 +1,95 @@
+⚠ [3095/3127] Replayed Erdos513.ArithmeticSectorSupportBasic
+warning: Erdos513/ArithmeticSectorSupportBasic.lean:22:29: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cross, Complex.mul_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/ArithmeticSectorSupportBasic.lean:26:27: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dot, Complex.mul_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3106/3127] Replayed Erdos513.Certificates.RationalComplex
+warning: Erdos513/Certificates/RationalComplex.lean:41:39: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [conj, val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/RationalComplex.lean:76:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Erdos513/Certificates/RationalComplex.lean:77:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Erdos513/Certificates/RationalComplex.lean:83:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Erdos513/Certificates/RationalComplex.lean:84:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Erdos513/Certificates/RationalComplex.lean:90:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Erdos513/Certificates/RationalComplex.lean:95:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Erdos513/Certificates/RationalComplex.lean:97:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Erdos513/Certificates/RationalComplex.lean:102:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+⚠ [3107/3127] Replayed Erdos513.Certificates.ComplexCornerBound
+warning: Erdos513/Certificates/ComplexCornerBound.lean:20:6: Unused tactic linter: `change a * xx + b * xx = xx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos513/Certificates/ComplexCornerBound.lean:38:6: Unused tactic linter: `change a * y + b * y = y` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3112/3127] Replayed Erdos513.Certificates.IntervalEnclSound
+warning: Erdos513/Certificates/IntervalEnclSound.lean:293:63: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos513/Certificates/IntervalEnclSound.lean:356:63: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3119/3127] Replayed Erdos513.ArithmeticSectorGeometry
+warning: Erdos513/ArithmeticSectorGeometry.lean:112:28: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hl, hr, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs, abs_of_nonneg ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/ArithmeticSectorGeometry.lean:130:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Erdos513/ArithmeticSectorGeometry.lean:132:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Erdos513/ArithmeticSectorGeometry.lean:135:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Erdos513/ArithmeticSectorGeometry.lean:139:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+⚠ [3120/3127] Replayed Erdos513.ArithmeticSectorSupport
+warning: Erdos513/ArithmeticSectorSupport.lean:21:36: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz, abs_of_nonneg ha0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/ArithmeticSectorSupport.lean:33:10: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abs_of_nonneg (inv_nonneg.mpr hn.le), hn.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/ArithmeticSectorSupport.lean:33:19: This simp argument is unused:
+  abs_of_nonneg (inv_nonneg.mpr hn.le)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_mul, hn.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/ArithmeticSectorSupport.lean:48:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Erdos513/ArithmeticSectorSupport.lean:46:20: This simp argument is unused:
+  hin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [support, hu, dot_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3127/3127] Built Erdos513.Certificates.ArithmeticA4Data (2.3s)
+Build completed successfully (3127 jobs).

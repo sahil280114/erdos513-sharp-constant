@@ -1,0 +1,20 @@
+import Erdos513.SurrogateNormsTransport
+import Erdos513.SurrogateNormsRationalGrid
+
+#print axioms Erdos513.SurrogateTransport.cancelColumn_sum
+#print axioms Erdos513.SurrogateTransport.cancelColumn_pairing
+#print axioms Erdos513.SurrogateTransport.knownColumn_pairing
+#print axioms Erdos513.SurrogateTransport.testColumn_pairing
+#print axioms Erdos513.SurrogateTransport.testRows_pairing
+#print axioms Erdos513.SurrogateTransport.transported_margin_nonpos
+#print axioms Erdos513.SurrogateSamples.pointValue_mul
+#print axioms Erdos513.SurrogateSamples.pointValue_sum
+#print axioms Erdos513.SurrogateSamples.pointL1_cast
+#print axioms Erdos513.SurrogateSamples.pointValue_norm_le
+#print axioms Erdos513.SurrogateSamples.stdAddChar_eq_phase
+#print axioms Erdos513.SurrogateSamples.gridRoot_error
+#print axioms Erdos513.SurrogateSamples.rationalSample_value
+#print axioms Erdos513.SurrogateSamples.evaluate_on_grid
+#print axioms Erdos513.SurrogateSamples.rationalSample_error
+#print axioms Erdos513.SurrogateSamples.rational_mean_bound
+#print axioms Erdos513.SurrogateSamples.rational_mean_bound_from_roots

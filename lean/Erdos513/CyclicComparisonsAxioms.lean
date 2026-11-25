@@ -1,0 +1,9 @@
+import Erdos513.CyclicComparisons
+
+#print axioms Erdos513.CyclicComparisons.sparse_quartic_nonneg
+#print axioms Erdos513.CyclicComparisons.sparse_single_ratio_le
+#print axioms Erdos513.CyclicComparisons.sparse_ratio_le_single
+#print axioms Erdos513.CyclicComparisons.sparse_ratio_le_seventeen_sixteenths
+#print axioms Erdos513.CyclicComparisons.lossFactor_seventeen_sixteenths_ge
+#print axioms Erdos513.CyclicComparisons.lossFactor_ge_of_le_seventeen_sixteenths
+#print axioms Erdos513.CyclicComparisons.weighted_loss_of_sparse_moment_bound

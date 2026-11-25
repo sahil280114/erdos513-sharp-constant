@@ -1,0 +1,12 @@
+[
+  {
+    "module": "Erdos513.SurrogateNormsTransport",
+    "sha256": "f48c553c36bae38b76321510cb86080648fb62c1337ef448a42f7fb120114e9c",
+    "theorem_count": 6
+  },
+  {
+    "module": "Erdos513.SurrogateNormsRationalGrid",
+    "sha256": "d9bad76c31ffcf0df4704dde025882aaba80dd95abbc050a6c00e6512483ac25",
+    "theorem_count": 11
+  }
+]

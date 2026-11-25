@@ -1,0 +1,19 @@
+'Erdos513.ThetaMinimaxFirstOrder.hasDerivAt_max_of_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.active_values_eq_of_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.common_direction_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.linear_pair_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.determinant_eq_zero_of_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.active_and_determinant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.hasDerivAt_q_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.hasDerivAt_t_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.active_and_partial_determinant_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.active_and_partial_determinant_zero_of_localMinOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaMinimaxFirstOrder.active_and_partial_determinant_zero_of_isMinOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

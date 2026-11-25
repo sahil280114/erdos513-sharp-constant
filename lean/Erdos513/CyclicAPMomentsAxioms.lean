@@ -1,0 +1,15 @@
+import Erdos513.CyclicAPMoments
+
+#print axioms Erdos513.CyclicAPMoments.weighted_two_harmonic_moments
+#print axioms Erdos513.CyclicAPMoments.normSq_ap_test
+#print axioms Erdos513.CyclicAPMoments.normSq_first_harmonic_lower
+#print axioms Erdos513.CyclicAPMoments.norm_last_harmonic_le_half
+#print axioms Erdos513.CyclicAPMoments.ap_tangent_correction
+#print axioms Erdos513.CyclicAPMoments.weighted_ap_mean_bound
+#print axioms Erdos513.CyclicAPMoments.uniform_ap_moments
+#print axioms Erdos513.CyclicAPMoments.cyclic_ap_mean_bound
+#print axioms Erdos513.CyclicAPMoments.cyclic_ap_mean_bound_homogeneous
+#print axioms Erdos513.CyclicAPMoments.stdAddChar_two
+#print axioms Erdos513.CyclicAPMoments.cyclic_ap_residue_bound
+#print axioms Erdos513.CyclicAPMoments.norm_translated_ap_test
+#print axioms Erdos513.CyclicAPMoments.cyclic_translated_ap_residue_bound

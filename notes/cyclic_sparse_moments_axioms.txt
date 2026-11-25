@@ -1,0 +1,22 @@
+'Erdos513.CyclicSparseMoments.conj_eq_inv_of_normSq_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.three_harmonic_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.three_harmonic_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.weighted_harmonic_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.weighted_three_harmonic_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CyclicSparseMoments.normSq_sparse_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.sparse_cubic_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.sparse_cubic_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.weighted_sparse_mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.uniform_sparse_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.cyclic_sparse_mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.cyclic_sparse_mean_bound_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CyclicSparseMoments.stdAddChar_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.cyclic_sparse_residue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.norm_corrected_reflected_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CyclicSparseMoments.corrected_same_sign_residue_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

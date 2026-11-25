@@ -1,0 +1,28 @@
+{
+  "problem": "Erdos 513",
+  "prize_catalog_id": "JSP-000411",
+  "state": "incomplete_formalization_do_not_submit",
+  "external_submission_sent": false,
+  "mathematical_source": {
+    "title": "The sharp constant in the Erdos maximum-term problem",
+    "authors": ["Will Howe", "Grant Huffman", "Jensen Kohlmeyer", "Liam Kruer"],
+    "url": "https://hexagonmath.org/2611.00583v1",
+    "version": "v1",
+    "license": "CC-BY-4.0",
+    "requires_local_correction": true
+  },
+  "new_contribution": [
+    "Section 9.2 sparse-case correction",
+    "Independent exact-arithmetic audit",
+    "Partial Lean formalization with explicitly identified reused infrastructure"
+  ],
+  "formalization": {
+    "lean": "leanprover/lean4:v4.34.0",
+    "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+    "target_proposition": "Erdos513.Target.SharpMaximumTermTheorem",
+    "complete_target_theorem": null,
+    "formalizer_identity": null,
+    "owned_public_repository": null,
+    "verified_commit_sha": null
+  }
+}

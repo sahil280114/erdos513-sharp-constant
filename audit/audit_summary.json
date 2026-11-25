@@ -1,0 +1,33 @@
+{
+  "audit_date": "2026-11-24",
+  "manuscript": "hexagon:2611.00583v1",
+  "verdict": "corrected proof passes this independent mathematical and exact-arithmetic audit",
+  "original_version_error": "Section 9.2 misclassifies u0+2v0=0 as an arithmetic progression.",
+  "repair": "The reflection r -> v0-r converts it to {0,v0,3v0}; the existing order>=10 sparse all-pairs model applies unchanged.",
+  "formalized_in_lean_by_this_audit": false,
+  "external_submission_made": false,
+  "section3_bernstein_inequalities": 216,
+  "section6_matrix_nodes": 1147740,
+  "S_total_boxes": 3023,
+  "S_angular_boxes": 2289,
+  "S_other_prunes": 734,
+  "D_total_boxes": 5806,
+  "D_vertex_rows": 8329,
+  "D_comparison_boxes": 5247,
+  "D_other_prunes": 559,
+  "A_leaves": 6752,
+  "K_total_leaves": 1107,
+  "K_comparisons": 935,
+  "K_disk_leaves": 103,
+  "K_order_leaves": 69,
+  "section12_spectral_leaves": 36,
+  "numerical_B": "0.585078819674513593",
+  "certified_B_bounds": [
+    "100000000/170917143",
+    "50000000/85458571"
+  ],
+  "unreproduced_individual_S_floors": 26,
+  "unreproduced_S_floor_qualification": "All 26 boxes still have rigorous positive independent lower margins; the larger published individual floors are neither reproduced nor refuted.",
+  "report": "README.md",
+  "proposed_patch": "section9_correction.patch"
+}

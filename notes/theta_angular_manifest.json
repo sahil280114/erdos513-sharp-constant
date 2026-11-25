@@ -1,0 +1,221 @@
+{
+  "status": "compiled actual infinite derivative inequalities; selected axiom audit passed",
+  "scope": "Section4 angular signs, plus actual radial lower bounds; not the complete target",
+  "graph_nodes": 595,
+  "leaves": 35,
+  "leaf_counts": [
+    10,
+    1,
+    16,
+    1,
+    5,
+    1,
+    1
+  ],
+  "files": [
+    {
+      "path": "lean/Erdos513/ThetaAngularJets.lean",
+      "sha256": "205fe9f91fffc6d9237c86f0affd264510a4de977d612cd3668c5ef8759776c5"
+    },
+    {
+      "path": "lean/Erdos513/ThetaGlobalBounds.lean",
+      "sha256": "c0cc80071ad64c39080959b47f8860100bd9718d6457e66dc3fd1eaff0754118"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularAxioms.lean",
+      "sha256": "f231f83c9abd50c1ae2ec61989b9b6674a4ff805b277bc4df01b0aa0e89a304a"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularCover.lean",
+      "sha256": "0b440e137b26e01bcaf41c99b8734ec2bcd5e7e3e790525240d93ecf7f772d60"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularData.lean",
+      "sha256": "4d95ba31f8e74b1e608a837063e23c06c56465efd549b327ecce130ed0f2475f"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularDomain.lean",
+      "sha256": "18181ca827bd62cb0fb879bfe3602f8c7337893cfd1a8cba84ee3eda15e5c846"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularFinite.lean",
+      "sha256": "a50fe367c47ec41e020e46fc3fd981ec4bd252cd7135cf1169e129bec0f0a86e"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularIdentity.lean",
+      "sha256": "d7d56160b52c1a851799ada77ae8aacb65c697bcfd0fb8af4af1eebec5e922b6"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularInfinite.lean",
+      "sha256": "63e9f972c8ad69de66eb6e574ef6f228b3798bd73f54e97a2fb22620c6b671a4"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf00.lean",
+      "sha256": "8f64f6be7b59707ba1636f16ae9eb0785f0d6e7aeabac7046c1a9d287df85651"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf01.lean",
+      "sha256": "c47e4e3cf06ffe9d7e6e1ecf6da832985501764c1e20d827cac42bef6d85a04f"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf02.lean",
+      "sha256": "8cc1bf77fae3a403fb11642a1db09bb062286933bb15bf86c147489c8bc88028"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf03.lean",
+      "sha256": "fa5f959b6e15473c54dfb230d2684c428c8037023b473e53f86d30ac90d933b7"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf04.lean",
+      "sha256": "130cda0eb6b5fff24adae448690d5a5d0f10c4c523b57e27240033e1c29e703e"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf05.lean",
+      "sha256": "9eacc5db5d7c92b7e38b0b9b589eb90d0c808c62fca9cef316f25c9b87465b1c"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf06.lean",
+      "sha256": "e2e47c00c387eb4de33b9bda68f7b08d93e6f66d8f594be2e1456fe01da6bb9b"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf07.lean",
+      "sha256": "3e95177401069869f22830f48a80b15391212b39aa6b6bb099327574d2cb2775"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf08.lean",
+      "sha256": "f00b15454e39feb10bae9d5524df74fd190aed051a5d0f22375e6782cef00d2b"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf09.lean",
+      "sha256": "34413fe25e11adf35e24718ee39e888f81a26abc197675a28fbd89551f0cc812"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf10.lean",
+      "sha256": "58a682ace469941a529fef2c789c59b09d567ece422ef2843997158c5ed3ca0d"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf11.lean",
+      "sha256": "6f0b6fb7e015ecfd2e85dab0b28d455e0e27e029cbd7a9eea0822d49b4021499"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf12.lean",
+      "sha256": "b88fe06086d590c7250c8938d98d654f58a59b6e4576bbc7badcd5415880e8ef"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf13.lean",
+      "sha256": "2589455507db10150e977e5c00082ac007c3a1a3b6100f49bc4307919e1a38e3"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf14.lean",
+      "sha256": "837ec1772314b405a5e30c1375878cf6c711e0117e81fc556f783d0216cdc6c8"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf15.lean",
+      "sha256": "ea17cad4c69a697f1a21f0fd065f4beb283ec0f1a3cf2768271b236cb9ea3f07"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf16.lean",
+      "sha256": "33d9e66c0ff6b5e87d0156842ba3df23732c1c447a446c551c1ae3f6cf116f07"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf17.lean",
+      "sha256": "a55a8404f664d630b7dcc10858a990351fabebd1548131ffdfef8cf658992613"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf18.lean",
+      "sha256": "0d631fc7fac8cdeadf781d107460076115936b4dce343b19b00aa4a1deb502b8"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf19.lean",
+      "sha256": "ef8b905519072bed7f1d9792ed0d02db7d445e40d7fd20c9cd28d4fbee73bac4"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf20.lean",
+      "sha256": "0aeca3d5ff7a8311fd8089477529dbe271456a407084c1b8247d5e1f2e9eee4d"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf21.lean",
+      "sha256": "0e1895a53214505dfa36962109cf42294dc3f1c9d78ad6a5a933740c778f5a52"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf22.lean",
+      "sha256": "f50b1cb1ded8a4b32eb0dc7279b2be0d0b0cf46a710e18a9ca61fa460c09a16f"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf23.lean",
+      "sha256": "c2543f716896ba103676814b139b3bd7f88af4bc7ff7a51bb09d34f374501b1a"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf24.lean",
+      "sha256": "c17c94b3c53312594cd68a05ede5dd8fbbc7d0a384f6f1f1ed98bb9fee9b2b03"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf25.lean",
+      "sha256": "bc2347b4c133cf3776fdabb2ee4ab9531e6679eb4b01d8eaffc4fd184dc8de9c"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf26.lean",
+      "sha256": "c45cbc176510f19d079671711e02da73ab98772744dd6b6872d6cff87a8bed1f"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf27.lean",
+      "sha256": "856b24d10dc963e8c5812d789e3290058a3f9bdfcdc0d95cd6bb40dd514a9b95"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf28.lean",
+      "sha256": "fc2dd3eb3932f4827d0c4e0cf1c13b908c0b729b6c62be93a83eed88c7a8adc0"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf29.lean",
+      "sha256": "58262c3c2380897f8ac18584934b86320ac79e14b79e38e93534729a2b6ff727"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf30.lean",
+      "sha256": "8fabd63820dfc4db1230c37f76d60c11ade6eba8d6b02076bdbdf151ac0fc1fc"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf31.lean",
+      "sha256": "cfa01f131a811d1ffbafc67f1a194b42452e987384eeff8a5b9a786d8c481b7a"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf32.lean",
+      "sha256": "dd00565b93eab01471919d53f42cf5b12d500813cdf0141f0ddbd9947c5b7e77"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf33.lean",
+      "sha256": "d1b462330f87c46d12845a4c26b81edc8767199e048342ccda3f0af7bf2320e4"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularLeaf34.lean",
+      "sha256": "8e6ddda3f7e9bf458b6c6b3f9713fe0caf0e58db3d72eef3b7a4bf37e306ec95"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaAngularNodes.lean",
+      "sha256": "3925f7d74318f20f9cd602e93d551e21c5434f3ff503b41198ff115b27a5c711"
+    },
+    {
+      "path": "data/theta_angular/cover.json",
+      "sha256": "4d9fb8ebc4bfa0dc72d528063ee6b07715ce930677215f1451ba3ac7a5e4991c"
+    },
+    {
+      "path": "data/theta_angular/graph.json",
+      "sha256": "3d784f8f285f394270643aa69376bfaac24495d0aee504d61ae305a67a25b660"
+    },
+    {
+      "path": "scripts/certificates/generate_theta_angular.py",
+      "sha256": "55dd8db981a141e53e12cbc62498aefc06bb0b19896d156064327d151e75267a"
+    },
+    {
+      "path": "scripts/certificates/emit_theta_angular.py",
+      "sha256": "948a30b746e2844422963e19908f416598ca6843d05518ac4933a4ae1988981c"
+    },
+    {
+      "path": "scripts/certificates/build_theta_angular_leaves.py",
+      "sha256": "8a89f5918d40fb9c81f984181abc5095b78e0df1ec314dc04564cc4d6f5bd1ab"
+    },
+    {
+      "path": "notes/theta_angular_certificates.md",
+      "sha256": "0b4281be18a3a98f37eccf105a6313718dd747fd25087c2439e518e9f6c59e9d"
+    }
+  ]
+}

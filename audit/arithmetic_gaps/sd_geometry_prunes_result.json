@@ -1,0 +1,299 @@
+{
+  "S": {
+    "Euclidean": {
+      "boxes": 143,
+      "exact_geometry": true,
+      "counts": {
+        "energy": 1,
+        "fixed": 97,
+        "reflection": 45
+      },
+      "used_rows": 61,
+      "used_vertex_occurrences": 0,
+      "reported_comparison_minimum_floor_1e9": "49174",
+      "prunes_recomputed": {
+        "energy": {
+          "lower_margin_rational_floor56": "8409542713084961/72057594037927936",
+          "approx": 0.1167058493329454
+        },
+        "reflection": {
+          "lower_margin_rational_floor56": "720575940379279/36028797018963968",
+          "approx": 0.02
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "AP-middle-F": {
+      "boxes": 144,
+      "exact_geometry": true,
+      "counts": {
+        "energy": 8,
+        "reflection": 53,
+        "fixed": 83
+      },
+      "used_rows": 34,
+      "used_vertex_occurrences": 0,
+      "reported_comparison_minimum_floor_1e9": "738",
+      "prunes_recomputed": {
+        "energy": {
+          "lower_margin_rational_floor56": "720575940379279/72057594037927936",
+          "approx": 0.01
+        },
+        "reflection": {
+          "lower_margin_rational_floor56": "2882303761517117/72057594037927936",
+          "approx": 0.04
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "AP-middle-H": {
+      "boxes": 83,
+      "exact_geometry": true,
+      "counts": {
+        "energy": 6,
+        "fixed": 77
+      },
+      "used_rows": 37,
+      "used_vertex_occurrences": 0,
+      "reported_comparison_minimum_floor_1e9": "207092",
+      "prunes_recomputed": {
+        "energy": {
+          "lower_margin_rational_floor56": "4028019506720171/72057594037927936",
+          "approx": 0.0559
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "All-pairs": {
+      "boxes": 81,
+      "exact_geometry": true,
+      "counts": {
+        "energy": 6,
+        "reflection": 27,
+        "fixed": 48
+      },
+      "used_rows": 23,
+      "used_vertex_occurrences": 0,
+      "reported_comparison_minimum_floor_1e9": "1776421",
+      "prunes_recomputed": {
+        "energy": {
+          "lower_margin_rational_floor56": "4028019506720171/72057594037927936",
+          "approx": 0.0559
+        },
+        "reflection": {
+          "lower_margin_rational_floor56": "1080863910568919/18014398509481984",
+          "approx": 0.06
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "Two-edges-F": {
+      "boxes": 81,
+      "exact_geometry": true,
+      "counts": {
+        "energy": 6,
+        "reflection": 27,
+        "fixed": 48
+      },
+      "used_rows": 23,
+      "used_vertex_occurrences": 0,
+      "reported_comparison_minimum_floor_1e9": "4485532",
+      "prunes_recomputed": {
+        "energy": {
+          "lower_margin_rational_floor56": "4028019506720171/72057594037927936",
+          "approx": 0.0559
+        },
+        "reflection": {
+          "lower_margin_rational_floor56": "1080863910568919/18014398509481984",
+          "approx": 0.06
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "Two-edges-G": {
+      "boxes": 81,
+      "exact_geometry": true,
+      "counts": {
+        "energy": 2,
+        "fixed": 79
+      },
+      "used_rows": 45,
+      "used_vertex_occurrences": 0,
+      "reported_comparison_minimum_floor_1e9": "971842",
+      "prunes_recomputed": {
+        "energy": {
+          "lower_margin_rational_floor56": "1220727700596537/72057594037927936",
+          "approx": 0.016941
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "Coincident-2": {
+      "boxes": 446,
+      "exact_geometry": true,
+      "counts": {
+        "energy": 44,
+        "reflection": 73,
+        "fixed": 329
+      },
+      "used_rows": 230,
+      "used_vertex_occurrences": 0,
+      "reported_comparison_minimum_floor_1e9": "48684",
+      "prunes_recomputed": {
+        "energy": {
+          "lower_margin_rational_floor56": "357585810413217/36028797018963968",
+          "approx": 0.009925
+        },
+        "reflection": {
+          "lower_margin_rational_floor56": "5044031582654955/72057594037927936",
+          "approx": 0.07
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "Coincident-3": {
+      "boxes": 336,
+      "exact_geometry": true,
+      "counts": {
+        "energy": 24,
+        "fixed": 312
+      },
+      "used_rows": 207,
+      "used_vertex_occurrences": 0,
+      "reported_comparison_minimum_floor_1e9": "201452",
+      "prunes_recomputed": {
+        "energy": {
+          "lower_margin_rational_floor56": "756182524933177/72057594037927936",
+          "approx": 0.010494140625
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "Coincident-4": {
+      "boxes": 1628,
+      "exact_geometry": true,
+      "counts": {
+        "radial": 180,
+        "central-energy": 196,
+        "fixed": 1216,
+        "two-point": 32,
+        "weighted-two-point": 4
+      },
+      "used_rows": 613,
+      "used_vertex_occurrences": 0,
+      "reported_comparison_minimum_floor_1e9": "24754",
+      "prunes_recomputed": {
+        "radial": {
+          "lower_margin_rational_floor56": "145165213221279/36028797018963968",
+          "approx": 0.004029144052322116
+        },
+        "central-energy": {
+          "lower_margin_rational_floor56": "135921501763941/36028797018963968",
+          "approx": 0.003772579519998908
+        },
+        "two-point": {
+          "lower_margin_rational_floor56": "288668142973821/72057594037927936",
+          "approx": 0.004006075235066543
+        },
+        "weighted-two-point": {
+          "lower_margin_rational_floor56": "176675747438497/18014398509481984",
+          "approx": 0.009807474134953927
+        }
+      },
+      "row_comparisons_recomputed": false
+    }
+  },
+  "D": {
+    "Order-6-and-higher": {
+      "boxes": 2345,
+      "exact_geometry": true,
+      "counts": {
+        "energy": 87,
+        "interpolated": 2154,
+        "known-test": 83,
+        "fixed": 21
+      },
+      "used_rows": 3674,
+      "used_vertex_occurrences": 17232,
+      "reported_comparison_minimum_floor_1e9": "229",
+      "prunes_recomputed": {
+        "energy": {
+          "lower_margin_rational_floor56": "1318922572781617/72057594037927936",
+          "approx": 0.0183037276
+        },
+        "known-test": {
+          "lower_margin_rational_floor56": "20007270934445/18014398509481984",
+          "approx": 0.0011106266425667366
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "Orders-3-to-5": {
+      "boxes": 2084,
+      "exact_geometry": true,
+      "counts": {
+        "known-test": 132,
+        "energy": 93,
+        "interpolated": 1859
+      },
+      "used_rows": 2823,
+      "used_vertex_occurrences": 14872,
+      "reported_comparison_minimum_floor_1e9": "11901",
+      "prunes_recomputed": {
+        "known-test": {
+          "lower_margin_rational_floor56": "13104759039885/72057594037927936",
+          "approx": 0.00018186506522806448
+        },
+        "energy": {
+          "lower_margin_rational_floor56": "6475487447129/72057594037927936",
+          "approx": 8.9865440743436e-05
+        }
+      },
+      "row_comparisons_recomputed": false
+    },
+    "Order-2": {
+      "boxes": 1377,
+      "exact_geometry": true,
+      "counts": {
+        "known-test": 83,
+        "energy": 81,
+        "interpolated": 1213
+      },
+      "used_rows": 1853,
+      "used_vertex_occurrences": 9704,
+      "reported_comparison_minimum_floor_1e9": "9863",
+      "prunes_recomputed": {
+        "known-test": {
+          "lower_margin_rational_floor56": "7563987453481/36028797018963968",
+          "approx": 0.00020994282572077305
+        },
+        "energy": {
+          "lower_margin_rational_floor56": "127624360923193/36028797018963968",
+          "approx": 0.0035422876
+        }
+      },
+      "row_comparisons_recomputed": false
+    }
+  },
+  "bootstrap": [
+    {
+      "excess_rational": "8178471467970009889/50440315826549555200000",
+      "excess_approx": 0.0001621415594639323,
+      "paper_floor_1e9": 162141
+    },
+    {
+      "excess_rational": "2230392289977709127/7205759403792793600000",
+      "excess_approx": 0.00030952910928496016,
+      "paper_floor_1e9": 309529
+    },
+    {
+      "excess_rational": "2131965988304626941/12610078956637388800000",
+      "excess_approx": 0.00016906840913810886,
+      "paper_floor_1e9": 169068
+    }
+  ],
+  "_metadata": {
+    "seconds": 1.6460436230008781,
+    "scope": "Exact cover geometry, row/vertex references, and all non-row prunes. Angular row comparisons NOT replayed."
+  }
+}

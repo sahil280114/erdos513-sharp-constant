@@ -1,0 +1,24 @@
+{
+  "scope": "Actual pointwise Taylor cap and mean nonlinear test; full spectral Fourier lower bound and sharp theorem not proved",
+  "theorem_count": 48,
+  "files": [
+    {
+      "path": "lean/Erdos513/TaylorCap.lean",
+      "bytes": 5354,
+      "sha256": "9a49ef631fb58e30c0ddefd25c5da94818103e867f1b139e49d5ee3a2c87cc42",
+      "named_theorems": 5
+    },
+    {
+      "path": "lean/Erdos513/MeanTest.lean",
+      "bytes": 13952,
+      "sha256": "bbf29ff352dc392926fbe3450dfab7711cb97883cc8a300058ce7472c90adc2a",
+      "named_theorems": 27
+    },
+    {
+      "path": "lean/Erdos513/CurvatureMeanTest.lean",
+      "bytes": 14655,
+      "sha256": "e4ff966608667e5a8608b18f0c289c2fe2f7e8fedd89fcf07ef27dfa429b1227",
+      "named_theorems": 16
+    }
+  ]
+}

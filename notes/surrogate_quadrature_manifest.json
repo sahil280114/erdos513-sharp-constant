@@ -1,0 +1,12 @@
+{
+  "theorems": 61,
+  "top_module": "Erdos513.SurrogateNormsDirectedQuadrature",
+  "source_hashes": {
+    "Erdos513/SurrogateNormsInterpolation.lean": "92f22b42075cee1031337b986f899fd19e3aae37a067fce9dbbe4ce0083c1697",
+    "Erdos513/SurrogateNormsQuadratureCore.lean": "d45beb2a7a5762f7b021626bfb30446c9d64a071e87a5b5467c8132a09d7f768",
+    "Erdos513/SurrogateNormsFiniteGrid.lean": "3157576a95105b77be69fba0f39f3fdcd451fb62664e05d35ab1dd8bc937b372",
+    "Erdos513/SurrogateNormsGridFourier.lean": "a22728cb9139cd292271208a833d860e16ebcbe7e68a001ba4c367b22ea7a000",
+    "Erdos513/SurrogateNormsAngularQuadrature.lean": "1d077bdda12c31fcdbb6e9621a04dfcd28dfbb2cd273dd9f540a529adedea284",
+    "Erdos513/SurrogateNormsDirectedQuadrature.lean": "9f37df68004505e2c1887586ef290c516b089adcdcfccf7ac730dbeec39fd795"
+  }
+}

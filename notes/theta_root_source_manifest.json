@@ -1,0 +1,18 @@
+{
+  "scope": "Unconditional actual theta critical root, strict norm enclosure, full source-box uniqueness, and actual entire-function attainment of the reciprocal; global B upper bound separate",
+  "theorem_count": 21,
+  "files": [
+    {
+      "path": "lean/Erdos513/ThetaRootGeometry.lean",
+      "bytes": 2477,
+      "sha256": "333a8ec637740137dea46ab8d8af004c135b936ac33a002cafad51bedd57f496",
+      "named_theorems": 8
+    },
+    {
+      "path": "lean/Erdos513/ThetaRoot.lean",
+      "bytes": 5465,
+      "sha256": "8b41aab821b9dceef4fb40e735e6ea375147bd3c042d0e9e1611b9e58cda2c8e",
+      "named_theorems": 13
+    }
+  ]
+}

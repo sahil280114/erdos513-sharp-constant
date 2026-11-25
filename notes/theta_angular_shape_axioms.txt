@@ -1,0 +1,57 @@
+'Erdos513.ThetaAngularShape.SignPattern.derivative_strictAnti_central' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.derivative_strictMono_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.derivative_injective_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.existsUnique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.derivative_positive_before_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.derivative_negative_after_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.strictMono_before_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.strictAnti_after_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.strictMono_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.le_max_endpoints_of_derivative_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.le_root_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.lt_root_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.root_unique_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.le_max_endpoint_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.le_endpoint_of_root_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.exists_unique_peak_and_global_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.existsUnique_valley_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.strictAnti_peak_to_valley' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.strictMono_after_valley' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.critical_points_exactly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.SignPattern.complete_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.actual_signPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.actual_derivative_injective_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThetaAngularShape.actual_existsUnique_peak_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.actual_complete_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.actual_angularMaximumAtOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThetaAngularShape.actual_critical_triples_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+{
+  "comparison_boxes": 312,
+  "distinct_row_corners": 2078,
+  "all_directed_bounds_positive": true,
+  "minimum_lower_bound": "3303661927435958775731/2259726149029420072960000",
+  "minimum_lower_decimal": 0.001461974464850496,
+  "worst_box": 317,
+  "below_author_floor_but_still_positive": 0
+}

@@ -1,0 +1,26 @@
+import Erdos513.Correction
+import Erdos513.GapSequence
+
+#print axioms Erdos513.sameSignRelation_eq_neg_double
+#print axioms Erdos513.sameSignRelation_reflect
+#print axioms Erdos513.sameSignRelation_reflection_image
+#print axioms Erdos513.affineReflection_involutive
+#print axioms Erdos513.sameSignRelation_order_dvd
+#print axioms Erdos513.sameSignRelation_order_max
+#print axioms Erdos513.sameSignRelation_step_order_at_least
+#print axioms Erdos513.sameSignRelation_finite_step_order_at_least
+#print axioms Erdos513.mod13_same_sign_relation
+#print axioms Erdos513.mod13_no_midpoint
+#print axioms Erdos513.mod13_distinct
+#print axioms Erdos513.mod13_not_affine_AP
+#print axioms Erdos513.mod13_orders
+#print axioms Erdos513.mod13_sparse_reflection
+#print axioms Erdos513.descent_propagates_backwards
+#print axioms Erdos513.descent_chain_bound
+#print axioms Erdos513.eventually_nondecreasing_of_forbidden_patterns
+#print axioms Erdos513.increase_propagates_forward
+#print axioms Erdos513.eventually_constant_or_strictlyIncreasing
+#print axioms Erdos513.nonsummable_reciprocal_of_plateau_bound
+#print axioms Erdos513.nonsummable_reciprocal_nearEqual_blocks
+#print axioms Erdos513.nonsummable_reciprocal_nearEqual_blocks_epsilon
+#print axioms Erdos513.nonsummable_reciprocal_nearEqual_blocks_of_monotone_tail

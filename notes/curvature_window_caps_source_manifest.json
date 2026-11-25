@@ -1,0 +1,18 @@
+{
+  "scope": "Actual nonlinear Taylor caps at zero and both signed interior angles; global minimizer facts and sharp theorem not proved",
+  "theorem_count": 35,
+  "files": [
+    {
+      "path": "lean/Erdos513/CurvatureTestCap.lean",
+      "bytes": 15852,
+      "sha256": "ee53d89d32f6f08f804a3bda2ce283c41e76636bb3b8e9b707947618f67e2b7c",
+      "named_theorems": 21
+    },
+    {
+      "path": "lean/Erdos513/CurvatureWindowCaps.lean",
+      "bytes": 16171,
+      "sha256": "e6a465583518ae3a10eb9e19c4f1d5b2aa9265ac883d5388aced1bcfb6fe8b64",
+      "named_theorems": 14
+    }
+  ]
+}

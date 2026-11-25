@@ -1,0 +1,25 @@
+{
+  "main_tex_sha256": "65f69f0830ba826306858504f0871579be3af2a21347020a9ba3ca438e6e358b",
+  "table_P_sha256": "f079ebb21cf2117c65e3b92e63c61bed073173e30a660dde35f54541191fbe39",
+  "table_S_sha256": "fd3222295be0e6d623ba4e65d7bc82ed835c6f13f923d6ecc11ca0792fe7a504",
+  "own_files": {
+    "ANALYTIC_AUDIT.md": "5b8fc293e14da72f67e14a96ef3685862666ba6a4f3ad5787034aa8b6b02b770",
+    "check_plateau_matrices.cpp": "938de21d5eec7225e735c5a17b3f7923942da4378b9b40f94d130a3c862977eb",
+    "check_s_peaks.py": "ec148654b5de6755f016f5404307ceac5fc2d8018c61af919f258f04fdfb2637",
+    "check_s_peaks_exact.py": "afc9955140950e7b32aec09c302d7d68f54f39ab30eff27d179079ca8f710ddb",
+    "check_small_certificates.py": "b33ed01fa9cc3235e8780e47441bae22d59ff25e86a7579835b16bd2dccb0f1a",
+    "plateau_matrix_results.json": "4dfdd7c9e9dd6f4cce480bcc6af7a53f3778c00517c2910029357653eaee2fba",
+    "s_exact_all_pairs.json": "7ab61c42c61c8fc7560bfbb34be2bf3fcd331c841d42a1d6a5e372ad8f04de64",
+    "s_exact_ap_middle_f.json": "4e0e2df508af5c2cee7e59e0abd4807413a89f85191a868a09f2a6070fafa8f5",
+    "s_exact_ap_middle_h.json": "f8fda3f7ba0327f7a067b79c409aaa2f07afd073e60a1b1902bfa18d4683cdce",
+    "s_exact_coincident_2.json": "55856934edc6ae694a059ab4d949bfcc06c8be49fed08ee883bfb9ce5418f796",
+    "s_exact_coincident_3.json": "277df924d25cd62eb505f6f2254908c8876ab32614a5ccf34a747b53b9f7e468",
+    "s_exact_coincident_4.json": "00a810a68b5ef0d6c918b80422dbe3b769d8eedec39cc23470b06642fdec7e1a",
+    "s_exact_euclidean.json": "1b4d5a7f6a7b2da796fe930bbc38e6caf9381fd603f91a777e854486694b3402",
+    "s_exact_two_edges_f.json": "99a29fadb409cdbbbf6e12c42e3ac06de321b53f2ba3ee039c1036fcceb37175",
+    "s_exact_two_edges_g.json": "1452459864ec25bf1267690939a4f0a5926d150ee1d42f02311fc7d60e388f2a",
+    "s_peaks_exact_results.json": "2150fd8001d84d4d0f4e860f85f0597bf681879590efa2b347ac24e66bee5f19",
+    "s_peaks_floating_results.json": "de4a5622acd0f3c8a055f2b3368ef0084da4e369f2136173bc4e25a28a09273c",
+    "small_certificate_results.json": "ad2bf29b9560b545f58fa3a1e46fc53965bd1455b394244da6ab0162f9bfe016"
+  }
+}

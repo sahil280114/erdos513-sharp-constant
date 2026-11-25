@@ -1,0 +1,18 @@
+import Erdos513.ValidatedRoot
+
+#print axioms Erdos513.ValidatedRoot.newtonMap_hasFDerivAt
+#print axioms Erdos513.ValidatedRoot.newtonMap_norm_sub_le
+#print axioms Erdos513.ValidatedRoot.newtonMap_center_norm
+#print axioms Erdos513.ValidatedRoot.newtonMap_mapsTo_closedBall
+#print axioms Erdos513.ValidatedRoot.newtonMap_eq_self_of_root
+#print axioms Erdos513.ValidatedRoot.root_of_newtonMap_eq_self
+#print axioms Erdos513.ValidatedRoot.root_unique_in_closedBall
+#print axioms Erdos513.ValidatedRoot.existsUnique_root_closedBall
+#print axioms Erdos513.ValidatedRoot.existsUnique_root_closedBall_equiv
+#print axioms Erdos513.ValidatedRoot.root_distance_le_residual
+#print axioms Erdos513.ValidatedRoot.injective_of_norm_id_sub_le
+#print axioms Erdos513.ValidatedRoot.preconditioner_injective
+#print axioms Erdos513.ValidatedRoot.existsUnique_root_closedBall_finiteDimensional
+#print axioms Erdos513.ValidatedRoot.exists_root_with_enclosure
+#print axioms Erdos513.ValidatedRoot.mem_closedBall_pi_iff
+#print axioms Erdos513.ValidatedRoot.existsUnique_root_fin_box

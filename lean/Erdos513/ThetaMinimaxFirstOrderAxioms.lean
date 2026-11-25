@@ -1,0 +1,13 @@
+import Erdos513.ThetaMinimaxFirstOrder
+
+#print axioms Erdos513.ThetaMinimaxFirstOrder.hasDerivAt_max_of_common
+#print axioms Erdos513.ThetaMinimaxFirstOrder.active_values_eq_of_nonzero
+#print axioms Erdos513.ThetaMinimaxFirstOrder.common_direction_eq_zero
+#print axioms Erdos513.ThetaMinimaxFirstOrder.linear_pair_apply
+#print axioms Erdos513.ThetaMinimaxFirstOrder.determinant_eq_zero_of_active
+#print axioms Erdos513.ThetaMinimaxFirstOrder.active_and_determinant_zero
+#print axioms Erdos513.ThetaMinimaxFirstOrder.hasDerivAt_q_coordinate
+#print axioms Erdos513.ThetaMinimaxFirstOrder.hasDerivAt_t_coordinate
+#print axioms Erdos513.ThetaMinimaxFirstOrder.active_and_partial_determinant_zero
+#print axioms Erdos513.ThetaMinimaxFirstOrder.active_and_partial_determinant_zero_of_localMinOn
+#print axioms Erdos513.ThetaMinimaxFirstOrder.active_and_partial_determinant_zero_of_isMinOn

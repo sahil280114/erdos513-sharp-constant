@@ -1,0 +1,114 @@
+{
+  "status": "actual infinite residual/Jacobian/value bounds compiled; selected axiom audit passed",
+  "scope": "numerical side of local Newton root argument; actual differentiation and Banach assembly are separate modules",
+  "nodes": 2524,
+  "leaves": 2,
+  "input_count": 27,
+  "witness_count_per_leaf": 11,
+  "positive_outputs": [
+    6,
+    20
+  ],
+  "constants": {
+    "center": [
+      "280254492427389197/1000000000000000000",
+      "86920350939993147/200000000000000000",
+      "638040014212835629/1000000000000000000"
+    ],
+    "radius": "1/10000000000",
+    "eta": "1/100000000000000000",
+    "kappa": "1/10000",
+    "tail": "1/1000000000000000000000000",
+    "J": [
+      [
+        "-17829705493/250000000000",
+        "48725731863/500000000000",
+        "-2023530327/250000000000"
+      ],
+      [
+        "-38656117231/1000000000000",
+        "275936830247/1000000000000",
+        "-4387163073/1000000000000"
+      ],
+      [
+        "835173041/125000000000",
+        "-36843213117/1000000000000",
+        "5602096937/250000000000"
+      ]
+    ]
+  },
+  "files": [
+    {
+      "path": "lean/Erdos513/ThetaJointTail.lean",
+      "sha256": "71ef07ecea02dec76ff22b88cb8d86e5bb6355a42a507f79181a3b023d51fd64"
+    },
+    {
+      "path": "lean/Erdos513/ThetaNewtonFormulas.lean",
+      "sha256": "52776c69f0994339131e7f466f26e3bf4402d01d8f94087205e3937c8bbca43f"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonAxioms.lean",
+      "sha256": "dbd017f19edad918ba49e2d2e1af3379ade90d70ccbc087837610a44339e587e"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonBounds.lean",
+      "sha256": "eb4fb4167712e7e476aec62a65e7016deaa96418fa5df1904419dd2117199c61"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonConstants.lean",
+      "sha256": "76749e535af65b2ce65f30ce517f252bcae12d56ff6cb196c9c7a62041759786"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonData.lean",
+      "sha256": "86fca7a1f5307dd1f26742c79e310e19482656f7e2c954d2f7c0f5a9cab5127c"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonDomain.lean",
+      "sha256": "5faa44d766ed3832382c9f83a6c60eaa77c764fc3d4bc252f4673ce874c7c363"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonFinite.lean",
+      "sha256": "72f427f2c0723621aa1383a5044d49a1c8c2c01ac62eaae92ebcb7b8bc5d3340"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonIdentity.lean",
+      "sha256": "e202d2933077ded610170e16216eaa72a92a3e9c02d2fddad36c986c74c69d48"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonInfinite.lean",
+      "sha256": "c141629de517ea57eb8093bd6ed2be99e5871ebdd4fab214bd2a88e465dab178"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonLeaf00.lean",
+      "sha256": "18769c6cec7c8b5a3fbeae3c7ad79507ea35cd55d787ecd1f9b35a9a69e4056b"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonLeaf01.lean",
+      "sha256": "e5722d0b9e5342f91d3533ad96295da9f683538e7c0f7d080d718f264061bebe"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ThetaNewtonNodes.lean",
+      "sha256": "0d16c6ae6e706372d537fdcd5d80f6bdb67567c9e3f0b72fc3bf62d2bc7e302b"
+    },
+    {
+      "path": "data/theta_newton/cover.json",
+      "sha256": "4c0b31ea02a6e953265248e7965ae735b33305454700ec904928a7389fc2411d"
+    },
+    {
+      "path": "data/theta_newton/graph.json",
+      "sha256": "8e202eaa820385a71da364adb8e5b064ec7b29c283eeb25454e5888c8443b834"
+    },
+    {
+      "path": "scripts/certificates/generate_theta_newton.py",
+      "sha256": "99e3391771ffa25c84a9fcf753c275b78ad28d45f00dd201899dfaf224abaa5f"
+    },
+    {
+      "path": "scripts/certificates/emit_theta_newton.py",
+      "sha256": "e29df4689a8470de3b0da45b0967a9d0f9c489bd4ac40322f4dee1e7284966c7"
+    },
+    {
+      "path": "notes/theta_newton_certificate.md",
+      "sha256": "cd6fd26d2e1f82c78e589755ee4d64ad0ce7075d6ee13023e03d3b120ecaba4e"
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+⚠ [3106/3208] Replayed Erdos513.Theta
+warning: Erdos513/Theta.lean:45:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos513/Theta.lean:71:21: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coefficient, norm_pow, Complex.norm_real, abs_of_nonneg hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3487/3519] Replayed Erdos513.Tomar.Corollaries
+warning: Erdos513/Tomar/Corollaries.lean:39:20: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cc, term, norm_pow, Complex.norm_real, abs_of_pos hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3500/3519] Replayed Erdos513.ThetaAngularJets
+warning: Erdos513/ThetaAngularJets.lean:97:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos513/ThetaAngularJets.lean:112:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos513/ThetaAngularJets.lean:219:62: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [firstSquared, Complex.normSq_apply, Complex.mul_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3506/3519] Replayed Erdos513.Certificates.IntervalEnclSound
+warning: Erdos513/Certificates/IntervalEnclSound.lean:293:63: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos513/Certificates/IntervalEnclSound.lean:356:63: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3521/3538] Replayed Erdos513.Certificates.SpectralMatrixIdentity
+warning: Erdos513/Certificates/SpectralMatrixIdentity.lean:48:45: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3579/3594] Replayed Erdos513.Certificates.SpectralFormulaIdentity
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:43:360: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:43:379: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:51:360: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:51:379: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:59:360: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:59:379: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:67:360: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:67:379: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:75:360: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:75:379: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:83:360: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralFormulaIdentity.lean:83:379: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [excessForm, zeroForm, interiorForm, spectralForm, centralForm, energy, quadraticPairing, valueForm,
+    derivativeForm, rowMatrix, rowOuter, SymmetricForm.add, SymmetricForm.scale, graphZeroRaw, graphInteriorRaw,
+    Complex.normSq_apply, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3582/3594] Replayed Erdos513.Certificates.SpectralWeightIdentity
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:130:50: This simp argument is unused:
+  Spectral.graphInteriorRaw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Complex.normSq_apply, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:131:4: This simp argument is unused:
+  Complex.normSq_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:131:60: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply,
+    Complex.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:139:27: This simp argument is unused:
+  Spectral.graphZeroRaw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphInteriorRaw, Complex.normSq_apply, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:140:4: This simp argument is unused:
+  Complex.normSq_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:140:60: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply,
+    Complex.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:149:4: This simp argument is unused:
+  Complex.normSq_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:149:60: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply,
+    Complex.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:158:4: This simp argument is unused:
+  Complex.normSq_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:158:60: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply,
+    Complex.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:166:13: This simp argument is unused:
+  realGradient
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply, Complex.star_def,
+    Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:166:27: This simp argument is unused:
+  Spectral.graphZeroRaw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphInteriorRaw, Complex.normSq_apply, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:167:26: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply,
+    Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:167:44: This simp argument is unused:
+  Complex.mul_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply,
+    Complex.star_def, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:167:60: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply,
+    Complex.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:168:4: This simp argument is unused:
+  Complex.conj_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply,
+    Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.conj_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/Certificates/SpectralWeightIdentity.lean:168:21: This simp argument is unused:
+  Complex.conj_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [realGradient, Spectral.graphZeroRaw, Spectral.graphInteriorRaw, Complex.normSq_apply,
+    Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.conj_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3589/3594] Replayed Erdos513.ActiveGradients
+warning: Erdos513/ActiveGradients.lean:29:41: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arcTangent, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, add_zero, sub_zero, mul_one, zero_add, Pi.pow_apply, id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3593/3594] Replayed Erdos513.ThetaNewtonDifferential
+warning: Erdos513/ThetaNewtonDifferential.lean:51:41: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arcSecond, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, add_zero, sub_zero, mul_one, zero_add, Pi.pow_apply, id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/ThetaNewtonDifferential.lean:64:23: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Erdos513/ThetaNewtonDifferential.lean:72:23: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Erdos513/ThetaNewtonDifferential.lean:97:24: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+⚠ [3594/3594] Built Erdos513.ThetaNewtonJetCalculus (4.7s)
+warning: Erdos513/ThetaNewtonJetCalculus.lean:37:26: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [crow_apply, mul_zero, add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/ThetaNewtonJetCalculus.lean:37:53: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [crow_apply, zero_mul, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/ThetaNewtonJetCalculus.lean:46:26: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [crow_apply, mul_zero, add_zero, zero_add, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos513/ThetaNewtonJetCalculus.lean:46:53: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [crow_apply, zero_mul, mul_zero, add_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (3594 jobs).

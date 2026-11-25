@@ -1,0 +1,87 @@
+{
+  "timestamp_utc": "2026-11-25T00:11:07.076976+00:00",
+  "scope": "Actual active-weight and first-angular-derivative bounds; no complete sharp target theorem",
+  "original_graph_unchanged": true,
+  "files": [
+    {
+      "path": "data/spectral_weight/cover.json",
+      "bytes": 694573,
+      "sha256": "24975540e8acb7c5f3aa728cb09f2337f6cd9b3f8e6f34f0567ea22549ecbfc1"
+    },
+    {
+      "path": "data/spectral_weight/graph.json",
+      "bytes": 166087,
+      "sha256": "ffcf2065629a485d7735a401bd6c241111f51e9092c1975f8a1a7a57df4f84b9"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeight.lean",
+      "bytes": 3151,
+      "sha256": "df39de9747c72715a6d072ad66a571a92ca2c468de843f86dc5a746228885d95"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightAxioms.lean",
+      "bytes": 847,
+      "sha256": "debe446d166263259331270b0c7defe276cb2d99a996805d927137658680f3fc"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightCover.lean",
+      "bytes": 4739,
+      "sha256": "48cfe62872f0e71b986a3bf91a44a7651ddeb5aea72cfe5e6e86c74f3ced5d5e"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightData.lean",
+      "bytes": 5226,
+      "sha256": "36206e33432630a5f9d608022486a439534c8b87fe07a622491ea45c29eb96ca"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightIdentity.lean",
+      "bytes": 10611,
+      "sha256": "420de90f93b086e1cca1a6b74b7a2d2131819bafe394c34bf888b961ebde6d5a"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightInfinite.lean",
+      "bytes": 4267,
+      "sha256": "9a27b0bbe51cf1cf154dd3ca1a284e65066210721cd502092e5e86d9f2384c5e"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightLeaf00.lean",
+      "bytes": 207510,
+      "sha256": "b9ee0e6939e6fd884bf0092f06817238cc1629b493cb751247697d7c18992eae"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightLeaf01.lean",
+      "bytes": 207488,
+      "sha256": "68ebdea55b593e8761dd8e5f42af36178c8800130fd79a47290fbf19bc953b61"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightLeaf02.lean",
+      "bytes": 207520,
+      "sha256": "1ba8f19e04c1b77145f0376b44f06ecc7a3263d32256dfd5b6b16a6f2f78f903"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightLeaf03.lean",
+      "bytes": 207387,
+      "sha256": "76321a516d42fada8c943926adbc5bbc9d3e012fc171f8e941c322ca25b86b01"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralWeightLeaf04.lean",
+      "bytes": 207389,
+      "sha256": "e77953687e10bd8a4a12cf7c1fd58ae17097f0202ab4a799681544e9a14421b1"
+    },
+    {
+      "path": "notes/spectral_weight_certificate.md",
+      "bytes": 3290,
+      "sha256": "1a44aca47d2d9f73bfd158a5b5e47db956a4e0ffef7cbbf27f1dd36ef71836f6"
+    },
+    {
+      "path": "scripts/certificates/build_spectral_weight_leaves.py",
+      "bytes": 2246,
+      "sha256": "ac01905992af763361ab01d771fe4f67274335e8a49589831d930db051abecf4"
+    },
+    {
+      "path": "scripts/certificates/generate_spectral_weight.py",
+      "bytes": 6119,
+      "sha256": "af5fa7c1ca21076bab8ef91f5164be7754a3f1052be28837a17af8484db2a99b"
+    }
+  ]
+}

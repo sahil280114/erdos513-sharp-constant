@@ -1,0 +1,310 @@
+{
+  "created_utc": "2026-11-24T23:37:19.768503+00:00",
+  "manuscript": {
+    "authors": [
+      "Will Howe",
+      "Grant Huffman",
+      "Jensen Kohlmeyer",
+      "Liam Kruer"
+    ],
+    "title": "The sharp constant in the Erd\u0151s maximum-term problem",
+    "identifier": "Hexagon 2611.00583v1",
+    "source": "references/original/source/main.tex"
+  },
+  "formal_scope": "Complete finite graph positivity on the covered real parameter domain; full analytic formula/tail identification remains unfinished.",
+  "counts": {
+    "nodes": 2050,
+    "leaves": 42,
+    "node_checks": 86100,
+    "witness_uses": 546,
+    "output_tests": 252,
+    "kernel_chunks": 714
+  },
+  "files": [
+    {
+      "path": "data/spectral/graph.json",
+      "sha256": "904446c24c24701542c5332f895338ee27a5768bcb4f302bfa12416b6046948b",
+      "bytes": 62072
+    },
+    {
+      "path": "data/spectral/cover.json",
+      "sha256": "b7e5043bbe42b3bff62a12e3f601d567453f44fa3ac5c00f04ddf7445411bc11",
+      "bytes": 2479010
+    },
+    {
+      "path": "scripts/certificates/generate_spectral_dag.py",
+      "sha256": "3308f53b63fc55a557b31d9abe8689b828197cf4584bc3b0ee86e4578c21b119",
+      "bytes": 10776
+    },
+    {
+      "path": "scripts/certificates/emit_spectral_lean.py",
+      "sha256": "36226c16395ea40ff5507abd6cc6ad8d6e59eeea84ff6dca0f9d50224efa2321",
+      "bytes": 13777
+    },
+    {
+      "path": "scripts/certificates/build_spectral_leaves.py",
+      "sha256": "ca4020ea0d7238c883ca140c0726db7518a09ded426073fd02d489a9adfa348f",
+      "bytes": 2220
+    },
+    {
+      "path": "lean/Erdos513/Certificates/Spectral.lean",
+      "sha256": "19da3d762e272a1f52632cfc52e066001e0fea11e1b37769c191cb573ed9abb6",
+      "bytes": 7989
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralAxiomAudit.lean",
+      "sha256": "1073d66a149693aa60100a1e3086034766543adceefa5210d660207f3d16dd7a",
+      "bytes": 850
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralCover.lean",
+      "sha256": "38da30543e331487ecda3460b95f73a943372d77089d0b34d66b81c0e00d95ea",
+      "bytes": 17017
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralData.lean",
+      "sha256": "17a040999d8a1c43af3e0e10fc4a99d827948663014edb43be354a09a23ef29d",
+      "bytes": 205063
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralEnvironment.lean",
+      "sha256": "fb824a158a3884111b47b3c56b68827f355ba7a5bab39ce4bd964f6a4c9db352",
+      "bytes": 1721
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf00.lean",
+      "sha256": "0ee824fa97cea8b67df2c627f9637acc143ca7b03d0fa5cc9c0b9ce15d6fc534",
+      "bytes": 211174
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf01.lean",
+      "sha256": "5abebf2b01220b81c37835a24e3f97e3cf69bd42ce8f8203664ed109b801d214",
+      "bytes": 211088
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf02.lean",
+      "sha256": "49b42d84e04aae11f455536ebaea4ee58b76beb319e9c246e406cb038260f3ea",
+      "bytes": 211200
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf03.lean",
+      "sha256": "442bd77d08b3d60bc8b28fa42c8fea9dbc1a0fa84e36cf64397a33ab798649f4",
+      "bytes": 211325
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf04.lean",
+      "sha256": "8bb0113e34512122aec7fc9400fb97858e55970c9763dcabb835f6ab38e7fe06",
+      "bytes": 211183
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf05.lean",
+      "sha256": "56b4c08896d2cbb2a5cde5cb61749b5a5b679b7c81dbc0296c885d1b84abf92e",
+      "bytes": 211135
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf06.lean",
+      "sha256": "65eac7e668fa1f855624fbe0cf28f2cb8b2af760f9c46bcc516cff4d9c5e022e",
+      "bytes": 210970
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf07.lean",
+      "sha256": "461da2148b59dab2e0d27ab82b570c18793a500d6d4e433a826b2c7cd113f3bb",
+      "bytes": 211082
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf08.lean",
+      "sha256": "c699a8c00fc1811a73d04f3db5d4100a2ac781d7fbbb388a1cc0aed6f39b8e42",
+      "bytes": 211109
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf09.lean",
+      "sha256": "7c055bc6f3fc85c87f742addd42f56282c0723afcb93a25d47db568d9163bb53",
+      "bytes": 210971
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf10.lean",
+      "sha256": "4fb56e49d144abbd733b92cab893fc8f60e299d4d534852a71270b0f1faad698",
+      "bytes": 211077
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf11.lean",
+      "sha256": "fc7215d9f2c58e96b2ccf6e4f2cdf60e70d024ead2534fa81668703eb7b4d832",
+      "bytes": 211103
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf12.lean",
+      "sha256": "01d7e8e1260ed2421cbcaa03db0de423fa6476ae3d542dfb7cc7da113a5b4d88",
+      "bytes": 211194
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf13.lean",
+      "sha256": "5cd23725b79f5637f3b7fcf829e873f8bf52691ccb9d9dd21fa34e6c97cdaf1d",
+      "bytes": 211250
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf14.lean",
+      "sha256": "ac9556031aa8fe982d4ac4abef054ebde981c8ede6c504280cf0768cb88e2d1a",
+      "bytes": 211102
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf15.lean",
+      "sha256": "ea84bdbad57bbe8d9f743e8223d45f5c303f4bb7fd4882f2c4a44de1be185397",
+      "bytes": 211154
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf16.lean",
+      "sha256": "f6c59bffbff676f1460bc7dad61b396d763a7f078a39cee1e38b306d29c75e55",
+      "bytes": 211215
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf17.lean",
+      "sha256": "065f055caac936a428d1655080a9e02f41c1cb89972c96450f5f634482cc638c",
+      "bytes": 211100
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf18.lean",
+      "sha256": "14117d14ac52cf9716a07f734051c0f287fcf2351fcae43b262afe1c189d263d",
+      "bytes": 211142
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf19.lean",
+      "sha256": "66748019ee0996fe1faac076cdd80ee901267d4ae58f1360f059346e9f7a94c4",
+      "bytes": 211156
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf20.lean",
+      "sha256": "5a5f297546a11098a7d989778a2ff5b63bf0586225adbef23d66db771626c25d",
+      "bytes": 211182
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf21.lean",
+      "sha256": "441ea5a63e8018323175b1987afa9bb34991d4b3fe1ca8fb071e4a0345cf7c48",
+      "bytes": 211211
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf22.lean",
+      "sha256": "47a2cb418a939fce71e35772d4cc858ce53770c6ffd5eb7e5fa966d877871f4b",
+      "bytes": 211221
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf23.lean",
+      "sha256": "f2b26c7632598c5c3903942920a42ea138ea700bafbd99868c75508c39d7e634",
+      "bytes": 211089
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf24.lean",
+      "sha256": "9986b1b835ec8f3938125d9b5759c3a05b81aa246b343ab65967fe5ba4ff6347",
+      "bytes": 211114
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf25.lean",
+      "sha256": "4e8b7bbb12317c577e18e0408ee62920194c97e34c5a52060308181b4d97b66e",
+      "bytes": 211102
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf26.lean",
+      "sha256": "34d82e6481181717e5685dc88817e4450611257ce5297dc6baa56e601b715d96",
+      "bytes": 211124
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf27.lean",
+      "sha256": "3f1d56c23f6128cfb266caccbd9fc4c9fb15b326f77ef15fbe2a1f36094a9354",
+      "bytes": 211104
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf28.lean",
+      "sha256": "07e73fcabbbb039621ea23f955cad54e038bc7f1e91137bd6bc73ac3a0c14f6c",
+      "bytes": 211120
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf29.lean",
+      "sha256": "22337408bcbc52819acfe70aea80b0d55483e85a421aadc194502bbb0fe511cc",
+      "bytes": 211121
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf30.lean",
+      "sha256": "262928562836b805469851024d13395d0a3424c0950455fc8b4789e2b674f534",
+      "bytes": 211135
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf31.lean",
+      "sha256": "ba782b8892d1c7aefcea7525c5d3f919e79e56fe2e1fe0cacd4f80835fe70960",
+      "bytes": 211132
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf32.lean",
+      "sha256": "7691334d0ed8ee62ed8806155cb91a9d4e995e16eddfab5cfc61d76b5067965b",
+      "bytes": 211148
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf33.lean",
+      "sha256": "2e6313c3f65869a8a5829535a889a1c7783987bb9d66445c4de170a7a07e7598",
+      "bytes": 211141
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf34.lean",
+      "sha256": "23c3dadd783c8f67c2d49b643a206d782ea4644c7ff582dc7ff34da3ce1d4af0",
+      "bytes": 211005
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf35.lean",
+      "sha256": "384c71f4604390e085cebe3542f48bff9885217668ebeb4c2e06d06b9d180f69",
+      "bytes": 211012
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf36.lean",
+      "sha256": "1e42c884057e99410130d710139da75e7d57c06ce66f3a30cb238fac565e424a",
+      "bytes": 211145
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf37.lean",
+      "sha256": "1e0f803ad95d76a51ef8d74680ef85fb1b507571e1b186a9c3fce7619da451fa",
+      "bytes": 211003
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf38.lean",
+      "sha256": "c15cc500b2628bd5267253ab66076429493436313c4254c5a1c1d4af4ad363af",
+      "bytes": 211021
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf39.lean",
+      "sha256": "0c2ac97f2dcb7c2e25b784a0c0cb307b809b75049945c19f3de025155613df43",
+      "bytes": 211179
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf40.lean",
+      "sha256": "89c7566fb3503e6a259f47b16f99e8cc28b11f0a3206922b6c2bbed316a585d3",
+      "bytes": 211043
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLeaf41.lean",
+      "sha256": "9622ba4dde9c27b7c826a761a7b87097894f98f546ab707be2d0bd2e422f8b7c",
+      "bytes": 211054
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralMatrices.lean",
+      "sha256": "625245660f0309a7a760dfc00ce5994b7e029ba6d89c0b9ce13e23519755d012",
+      "bytes": 2017
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralMatrixIdentity.lean",
+      "sha256": "b8aabd092adcd12c3731773977cf389f6b46c0221791cd937bad712314a9b96e",
+      "bytes": 2676
+    },
+    {
+      "path": "lean/Erdos513/Certificates/IntervalDAG.lean",
+      "sha256": "20d27915dd4677cdae95414567843239a7435daa96ec592df1371878db4cc9c5",
+      "bytes": 7231
+    },
+    {
+      "path": "lean/Erdos513/Certificates/IntervalAnnotatedDAG.lean",
+      "sha256": "7d1831efe1795d5f2a1479a29da78740a717ea21f3c1e59c66960e2ac31cd110",
+      "bytes": 8302
+    },
+    {
+      "path": "lean/Erdos513/Certificates/IntervalBox.lean",
+      "sha256": "e7caefcf29f18be7e2143320a311cd16e83b69004b45e1b6a37bb26772c13941",
+      "bytes": 1030
+    }
+  ]
+}

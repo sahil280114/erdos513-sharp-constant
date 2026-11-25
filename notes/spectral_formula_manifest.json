@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "2026-11-24T23:59:24.418594+00:00",
+  "scope": "Actual infinite spectral matrix positivity; not the full sharp maximum-term theorem",
+  "main_theorem": "Erdos513.Certificates.Spectral.actual_spectral_matrix_positive",
+  "files": [
+    {
+      "path": "lean/Erdos513/Certificates/SpectralFormulas.lean",
+      "bytes": 2388,
+      "sha256": "107561637c600b96b374de4d9d332de693021ad289a0f16980ca5cc6619b852c"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralNodeEquations.lean",
+      "bytes": 561677,
+      "sha256": "3b8d82232bf5a0cb21432b4a154e320d92df93899a4c09d74e654db20d9375de"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralLandmarks.lean",
+      "bytes": 68396,
+      "sha256": "4e5a94d3833be3ede1f567a2bfc45cf6f2f20e28cad32a11f5cb36ed70a2880d"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralFormulaIdentity.lean",
+      "bytes": 30430,
+      "sha256": "8f55330dfd3082a47297104237609364ad6935497517a5b19d6f40ce7d60c148"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralFiniteIdentity.lean",
+      "bytes": 87011,
+      "sha256": "2c3c4305a880c2ca6ecf087aa9e355cea1a15ac2c99de5872529f96c0a8b7559"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralInfinite.lean",
+      "bytes": 13086,
+      "sha256": "9ed98ef77bcfa1741c59238cc6037a3adea77dd902d0edfdfe14babeae6e34c2"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/SpectralFormulaAxioms.lean",
+      "bytes": 2197,
+      "sha256": "37f17682ba58af15328c51bb91685bb8cc026517e8059c7c5275d13281170d03"
+    },
+    {
+      "path": "data/spectral/formula_landmarks.json",
+      "bytes": 3608,
+      "sha256": "7aef72693f784cd84a3b9afeba75383772f00ca0ca540d7dcc2d3e71b9bbdd31"
+    },
+    {
+      "path": "notes/spectral_formula_bridge.md",
+      "bytes": 5124,
+      "sha256": "1a614c1b7aeaadfdca90e42e5444a6e9496bdb88222ed9cdb8136672bfb1ab14"
+    }
+  ]
+}

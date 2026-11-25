@@ -1,0 +1,28 @@
+{
+  "source_sha256": "eee92b9a4e19c0b6e88bbff01c77880ee6c970f10b7cb8b20f9b951d25fb347c",
+  "scale_exponent": 80,
+  "row_tables": 49,
+  "leaves": 69,
+  "minimum_margin_lower_numerator": 351632996584491850885,
+  "minimum_margin_lower": "351632996584491850885/1208925819614629174706176",
+  "scope": "Complete A1 actual-moment numerical exclusion; original entire-function reduction is separate",
+  "main_theorem": "Erdos513.Certificates.ArithmeticA1.exists_rows_lower_gt",
+  "timestamp_utc": "2026-11-25T02:24:02.496657+00:00",
+  "axiom_audit": "arithmetic_a1_axioms.txt",
+  "sources": {
+    "data/arithmetic_a1/manifest.json": "d5557c687261b3b8cb073804a5c9410a50856dc20ffe32f1f53c6c0ccfcd8906",
+    "lean/Erdos513/ArithmeticA1.lean": "3e813f5c97c05b5f6c681a6c8f2b84d14ffb27ac6aaa3a05bc1457e0ba8fc768",
+    "lean/Erdos513/ArithmeticRows.lean": "2ad08124fa206f63f69ec67765861c27c961726fa3ca334763fbbe66dde6ccf7",
+    "lean/Erdos513/Certificates/ArithmeticA1.lean": "95309e02b186e96b3e5496052fb3ad00ec449217a331d3e2181c25a75cd8fd2c",
+    "lean/Erdos513/Certificates/ArithmeticA1Axioms.lean": "da78d51682e5087970eda062763f66bcc937e885e105763a4897b363e1de3e27",
+    "lean/Erdos513/Certificates/ArithmeticA1Checker.lean": "254725e8dea39a5977738ff8a860965a3f38a7315fba7126288742ff1844f88b",
+    "lean/Erdos513/Certificates/ArithmeticA1Checks.lean": "9cba1ebf09b4e762b590258aeb893f7ab72c9f841f17492ca46d152f3a7886b6",
+    "lean/Erdos513/Certificates/ArithmeticA1Data.lean": "c96d6ffd985f6ebbda6c82f1b79abc3b1806429b76afe6b0a7955a92b2784e9e",
+    "lean/Erdos513/Certificates/ArithmeticA1MomentChecks.lean": "847ca587877293c063e00ae61874b6ae11183df05314b946a10b8a1cedb305b5",
+    "lean/Erdos513/Certificates/ArithmeticPhaseIntervals.lean": "bb0d979bcdc4fa79b55661eb5c718f3026bdff2462a531de18ad0f730e533e1d",
+    "lean/Erdos513/Certificates/ArithmeticRectangleCover.lean": "d73c3128a4d07d710d18c32fd2fc9ee92064a35282ddad6a9c9116dc9e5da167",
+    "lean/Erdos513/Certificates/ArithmeticRowsIntervals.lean": "9b43bc1d77dee287cd359898491cc0640a633fddf85b44bb68bf3666f7452951",
+    "lean/Erdos513/Certificates/ComplexEndpoint.lean": "f3004853ea34d407dd884e04050aad9b7345ba3df062cd942eddd329615eeff3",
+    "scripts/certificates/generate_arithmetic_a1.py": "4ec1324c581da41c017f8e12a43e44b7a1bfddbd99a86952cc1f81b69784ee2c"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "source": "hexagon:2611.00583v1, Section 3",
+  "method": "integer polynomial arithmetic; exact rational comparisons",
+  "status": "PASS",
+  "q": "200000000000000/713637088446737",
+  "t": "4346017547/10000000000",
+  "U": "17091714299/10000000000",
+  "interval_count": 12,
+  "coefficients_verified": 216,
+  "intervals_partition_unit_interval": true,
+  "all_bernstein_inequalities_verified": true,
+  "gaussian_polynomial_degree": 8,
+  "squared_polynomial_degree": 17,
+  "integer_coefficients_sha256": "57ca88ca4cc2bd0e83666c8e7d78a1e4bb89a2a5d81215945726be706bf0ac85",
+  "minimum_slack_decimal_for_display": "8.4105227146620240496015650742540789E-9",
+  "minimum_slack_at": {
+    "depth": 11,
+    "index": 1306,
+    "coefficient": 12
+  },
+  "tail_decimal_for_display": "2.7599265732573565784410695205001167E-25",
+  "tail_lt_1e_minus_20_exact": true,
+  "U_plus_1e_minus_20_lt_1_70917143_exact": true,
+  "rows": [
+    {
+      "depth": 1,
+      "index": 0,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 17,
+      "minimum_slack_decimal_for_display": "0.068409061123485950807718786364690292",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 2,
+      "index": 3,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 17,
+      "minimum_slack_decimal_for_display": "1.6518443871408166793529736866404325E-8",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 3,
+      "index": 4,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 17,
+      "minimum_slack_decimal_for_display": "0.00046131853140952188903959917729368773",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 4,
+      "index": 11,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 0,
+      "minimum_slack_decimal_for_display": "0.0055576113601020526612693628047876708",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 5,
+      "index": 21,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 0,
+      "minimum_slack_decimal_for_display": "0.00082659411408690299812792281762441650",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 6,
+      "index": 41,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 0,
+      "minimum_slack_decimal_for_display": "0.000017409081873274020915145813346296313",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 7,
+      "index": 80,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 17,
+      "minimum_slack_decimal_for_display": "0.000072647917789810972671146691369992409",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 8,
+      "index": 162,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 17,
+      "minimum_slack_decimal_for_display": "0.0000046084397327765858719621771159459845",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 9,
+      "index": 327,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 0,
+      "minimum_slack_decimal_for_display": "0.0000010611911039151468327017875334866045",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 10,
+      "index": 652,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 17,
+      "minimum_slack_decimal_for_display": "3.2823857555532197065798747296004083E-7",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 11,
+      "index": 1306,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 12,
+      "minimum_slack_decimal_for_display": "8.4105227146620240496015650742540789E-9",
+      "all_inequalities_exactly_verified": true
+    },
+    {
+      "depth": 11,
+      "index": 1307,
+      "coefficients_checked": 18,
+      "minimum_slack_coefficient": 0,
+      "minimum_slack_decimal_for_display": "7.0530943530386646445265181695870633E-8",
+      "all_inequalities_exactly_verified": true
+    }
+  ],
+  "limitations": "Does not validate the paper's analytic reductions or global sharpness."
+}

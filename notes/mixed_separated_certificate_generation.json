@@ -1,0 +1,14 @@
+{
+  "angular_samples": 64,
+  "parameter_bins": 256,
+  "least_rational_margin": "11065962260293097551/2648116580893851648000",
+  "least_rational_margin_decimal": 0.004178804792860692,
+  "checked_margin_lower_bound": "1/250",
+  "coefficient_fourth_moment": "26/9",
+  "fourth_moment_root_bound": "17/10",
+  "phase_Taylor_degree": 48,
+  "phase_dyadic_bits": 30,
+  "norm_dyadic_bits": 32,
+  "root_error": "1/134217728",
+  "trusted_generator": false
+}

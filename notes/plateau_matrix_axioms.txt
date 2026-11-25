@@ -1,0 +1,33 @@
+'Erdos513.Certificates.EndpointInterval.Interval.mul_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.EndpointInterval.Interval.square_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.EndpointInterval.Interval.inv_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.CompactBoxChecker.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauMatrixIntervals.tests_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauMatrixChecker.reject_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauQuadraticIntervals.reject_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.PlateauMatrixCertificate.Rejection.check_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.PlateauMatrixCertificate.Tree.check_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab00_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab01_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab02_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab03_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab04_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab05_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab06_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab07_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab08_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixCertificate.slab09_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauMatrixChecker.domain_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauMatrixCertificate.all_slabs_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.PlateauMatrixCertificate.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauMatrixCertificate.compression_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

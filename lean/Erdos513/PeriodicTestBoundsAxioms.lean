@@ -1,0 +1,7 @@
+import Erdos513.PeriodicTestBounds
+
+#print axioms Erdos513.PeriodicTestBounds.perturbed_norm_le_radius
+#print axioms Erdos513.PeriodicTestBounds.actual_weighted_quadratic_le_budget
+#print axioms Erdos513.PeriodicTestBounds.actual_weighted_quadratic_le_margin
+#print axioms Erdos513.PeriodicTestBounds.actual_weighted_quadratic_le_rms_sq
+#print axioms Erdos513.PeriodicTestBounds.actual_weighted_quadratic_le_rms_sq_of_norm_cap

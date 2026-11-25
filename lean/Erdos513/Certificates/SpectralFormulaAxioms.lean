@@ -1,0 +1,34 @@
+import Erdos513.Certificates.SpectralInfinite
+
+#print axioms Erdos513.Certificates.Spectral.graph_node_2049
+#print axioms Erdos513.Certificates.Spectral.graph_power_36_re
+#print axioms Erdos513.Certificates.Spectral.graph_power_36_im
+#print axioms Erdos513.Certificates.Spectral.graph_interior_co_8
+#print axioms Erdos513.Certificates.Spectral.graph_interior_si_8
+#print axioms Erdos513.Certificates.Spectral.graph_k_8
+#print axioms Erdos513.Certificates.Spectral.graph_finite_zero_H_re
+#print axioms Erdos513.Certificates.Spectral.graph_finite_zero_Hp_im
+#print axioms Erdos513.Certificates.Spectral.graph_finite_zero_U_re
+#print axioms Erdos513.Certificates.Spectral.graph_finite_zero_V_im
+#print axioms Erdos513.Certificates.Spectral.graph_finite_zero_Up_re
+#print axioms Erdos513.Certificates.Spectral.graph_finite_zero_Vp_im
+#print axioms Erdos513.Certificates.Spectral.graph_finite_zero_Zraw_re
+#print axioms Erdos513.Certificates.Spectral.graph_finite_interior_H_re
+#print axioms Erdos513.Certificates.Spectral.graph_finite_interior_Hp_im
+#print axioms Erdos513.Certificates.Spectral.graph_finite_interior_U_re
+#print axioms Erdos513.Certificates.Spectral.graph_finite_interior_V_im
+#print axioms Erdos513.Certificates.Spectral.graph_finite_interior_Up_re
+#print axioms Erdos513.Certificates.Spectral.graph_finite_interior_Vp_im
+#print axioms Erdos513.Certificates.Spectral.graph_finite_interior_Zraw_re
+#print axioms Erdos513.Certificates.Spectral.graph_first_a
+#print axioms Erdos513.Certificates.Spectral.graph_first_b
+#print axioms Erdos513.Certificates.Spectral.graph_first_c
+#print axioms Erdos513.Certificates.Spectral.graph_second_a
+#print axioms Erdos513.Certificates.Spectral.graph_second_b
+#print axioms Erdos513.Certificates.Spectral.graph_second_c
+#print axioms Erdos513.Certificates.Spectral.actualNoise_bound
+#print axioms Erdos513.Certificates.Spectral.graph_zero_raw_eq_full
+#print axioms Erdos513.Certificates.Spectral.graph_interior_raw_eq_full
+#print axioms Erdos513.Certificates.Spectral.actual_first_matrix_positive
+#print axioms Erdos513.Certificates.Spectral.actual_second_matrix_positive
+#print axioms Erdos513.Certificates.Spectral.actual_spectral_matrix_positive

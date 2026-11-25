@@ -1,0 +1,17 @@
+import Erdos513.Certificates.SpectralWindowInfinite
+
+#print axioms Erdos513.Certificates.SpectralWindows.input_ranges_checked
+#print axioms Erdos513.Certificates.SpectralWindows.leaf_00_block_00
+#print axioms Erdos513.Certificates.SpectralWindows.leaf_10_outputs_positive
+#print axioms Erdos513.Certificates.SpectralWindows.cover
+#print axioms Erdos513.Certificates.SpectralWindows.leaf_input_enclosures
+#print axioms Erdos513.Certificates.SpectralWindows.five_finite_tests_positive
+#print axioms Erdos513.Certificates.SpectralWindows.value_prefix
+#print axioms Erdos513.Certificates.SpectralWindows.finite_hSecond_re
+#print axioms Erdos513.Certificates.SpectralWindows.finite_hSecond_im
+#print axioms Erdos513.Certificates.SpectralWindows.test_margin
+#print axioms Erdos513.Certificates.SpectralWindows.actual_environment_domain
+#print axioms Erdos513.Certificates.SpectralWindows.actual_hSecond
+#print axioms Erdos513.Certificates.SpectralWindows.actual_second_derivative_margin
+#print axioms Erdos513.Certificates.SpectralWindows.zero_window_curvature_lower
+#print axioms Erdos513.Certificates.SpectralWindows.interior_window_curvature_lower

@@ -1,0 +1,13 @@
+import Erdos513.Certificates.SpectralWeightInfinite
+
+#print axioms Erdos513.Certificates.SpectralWeight.leaf_00_block_00
+#print axioms Erdos513.Certificates.SpectralWeight.leaf_04_outputs_positive
+#print axioms Erdos513.Certificates.SpectralWeight.positive_on_domain
+#print axioms Erdos513.Certificates.SpectralWeight.value_prefix
+#print axioms Erdos513.Certificates.SpectralWeight.test_g0
+#print axioms Erdos513.Certificates.SpectralWeight.test_Hp_square
+#print axioms Erdos513.Certificates.SpectralWeight.gradient_eq_real_derivative
+#print axioms Erdos513.Certificates.SpectralWeight.actual_five_inequalities
+#print axioms Erdos513.Certificates.SpectralWeight.actual_weight_and_derivative_bounds
+#print axioms Erdos513.Certificates.SpectralWeight.activeWeight_mem
+#print axioms Erdos513.Certificates.SpectralWeight.activeWeight_cancels_gradient

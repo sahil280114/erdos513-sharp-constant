@@ -1,0 +1,38 @@
+{
+  "table_P": {
+    "rectangles": 41,
+    "rejection_counts": [
+      2,
+      11,
+      13,
+      15
+    ],
+    "exact_area": "2",
+    "coverage_and_rejections": "pass"
+  },
+  "lemma7_separated": {
+    "cells": 256,
+    "nodes": 4096,
+    "minimum_margin_lower": "99904889948740288963970354658077749668813275896022413479498163330945853650852375735483734348299417713/19406349574604668713763829796363048809421051192357111287516719881925372095213959273709778898220824395776",
+    "minimum_margin_decimal": 0.005148051650037098,
+    "worst_cell": 73,
+    "exact_replay": "pass"
+  },
+  "lemma7_progression": {
+    "cubes": 192,
+    "vertices": 333,
+    "grid": [
+      128,
+      64
+    ],
+    "minimum_vertex_margin_lower": "3841804044863/288621802291200",
+    "minimum_vertex_margin_decimal": 0.013310858758296015,
+    "worst_vertex_fifths": [
+      2,
+      -2,
+      0
+    ],
+    "after_interpolation_and_polygon": 0.001636751615438871,
+    "exact_replay": "pass"
+  }
+}

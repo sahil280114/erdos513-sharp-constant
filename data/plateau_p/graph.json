@@ -1,0 +1,582 @@
+{
+  "scale_exponent": 60,
+  "input_names": [
+    "c",
+    "u"
+  ],
+  "witness_count": 13,
+  "nodes": [
+    {
+      "op": "input",
+      "args": [
+        0
+      ]
+    },
+    {
+      "op": "input",
+      "args": [
+        1
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        10000
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        19241
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        3
+      ],
+      "witness": 0
+    },
+    {
+      "op": "mul",
+      "args": [
+        2,
+        4
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        0,
+        5
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        77806081
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        329021100
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        8
+      ],
+      "witness": 1
+    },
+    {
+      "op": "mul",
+      "args": [
+        7,
+        9
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        10
+      ],
+      "witness": 2
+    },
+    {
+      "op": "mul",
+      "args": [
+        6,
+        11
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        -20000
+      ]
+    },
+    {
+      "op": "mul",
+      "args": [
+        13,
+        4
+      ]
+    },
+    {
+      "op": "mul",
+      "args": [
+        0,
+        14
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        100000000
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        370216081
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        17
+      ],
+      "witness": 3
+    },
+    {
+      "op": "mul",
+      "args": [
+        16,
+        18
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        19
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        15,
+        20
+      ]
+    },
+    {
+      "op": "pow",
+      "args": [
+        12,
+        2
+      ]
+    },
+    {
+      "op": "mul",
+      "args": [
+        7,
+        18
+      ]
+    },
+    {
+      "op": "mul",
+      "args": [
+        22,
+        23
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        24
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        21,
+        25
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        1
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        22
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        27,
+        28
+      ]
+    },
+    {
+      "op": "mul",
+      "args": [
+        29,
+        10
+      ]
+    },
+    {
+      "op": "pow",
+      "args": [
+        0,
+        2
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        1681
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        2
+      ],
+      "witness": 4
+    },
+    {
+      "op": "mul",
+      "args": [
+        32,
+        33
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        34
+      ],
+      "witness": 5
+    },
+    {
+      "op": "mul",
+      "args": [
+        31,
+        35
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        189
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        250
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        38
+      ],
+      "witness": 6
+    },
+    {
+      "op": "mul",
+      "args": [
+        37,
+        39
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        36
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        40,
+        41
+      ]
+    },
+    {
+      "op": "pow",
+      "args": [
+        1,
+        2
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        2825761
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        16
+      ],
+      "witness": 7
+    },
+    {
+      "op": "mul",
+      "args": [
+        44,
+        45
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        46
+      ],
+      "witness": 8
+    },
+    {
+      "op": "mul",
+      "args": [
+        43,
+        47
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        48
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        42,
+        49
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        4
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        5
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        52
+      ],
+      "witness": 9
+    },
+    {
+      "op": "mul",
+      "args": [
+        51,
+        53
+      ]
+    },
+    {
+      "op": "mul",
+      "args": [
+        1,
+        54
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        20
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        56
+      ],
+      "witness": 10
+    },
+    {
+      "op": "mul",
+      "args": [
+        27,
+        57
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        55
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        58,
+        59
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        27
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        22,
+        61
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        1
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        26,
+        63
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        64,
+        65
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        26
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        1,
+        67
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        68,
+        65
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        50
+      ]
+    },
+    {
+      "op": "pow",
+      "args": [
+        60,
+        2
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        4750104241
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        1000000000000
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        73
+      ],
+      "witness": 11
+    },
+    {
+      "op": "mul",
+      "args": [
+        72,
+        74
+      ]
+    },
+    {
+      "op": "mul",
+      "args": [
+        50,
+        75
+      ]
+    },
+    {
+      "op": "integer",
+      "args": [
+        8319
+      ]
+    },
+    {
+      "op": "mul",
+      "args": [
+        77,
+        33
+      ]
+    },
+    {
+      "op": "inv",
+      "args": [
+        78
+      ],
+      "witness": 12
+    },
+    {
+      "op": "mul",
+      "args": [
+        76,
+        79
+      ]
+    },
+    {
+      "op": "neg",
+      "args": [
+        80
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        71,
+        81
+      ]
+    }
+  ],
+  "outputs": [
+    62,
+    66,
+    69,
+    70,
+    60,
+    82
+  ],
+  "landmarks": {
+    "xi": 12,
+    "c2": 26,
+    "allowance": 30,
+    "remainder": 50,
+    "linear": 60
+  },
+  "constants": {
+    "C": "171/100",
+    "A0": "10000/19241",
+    "L": "19241/17100",
+    "s0": "77806081/370216081",
+    "r0": "77806081/329021100",
+    "P": "1681/10000"
+  }
+}

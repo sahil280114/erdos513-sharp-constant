@@ -1,0 +1,13 @@
+'Erdos513.PlateauP.transport_of_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauP.input_ranges_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauP.all_ranges_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauP.all_outputs_checked' depends on axioms: [propext]
+'Erdos513.Certificates.PlateauP.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauP.test_identity_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauP.necessary_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.PlateauP.explicit_inequalities_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.PlateauP.square_root_inequalities_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

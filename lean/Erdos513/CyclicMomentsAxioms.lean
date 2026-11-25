@@ -1,0 +1,19 @@
+import Erdos513.CyclicMoments
+
+#print axioms Erdos513.CyclicMoments.realPart_moment_two
+#print axioms Erdos513.CyclicMoments.realPart_moment_three
+#print axioms Erdos513.CyclicMoments.realPart_moment_four
+#print axioms Erdos513.CyclicMoments.realPart_moment_five
+#print axioms Erdos513.CyclicMoments.weighted_re_power_eq_zero
+#print axioms Erdos513.CyclicMoments.weighted_fluctuation_moments
+#print axioms Erdos513.CyclicMoments.normSq_two_term
+#print axioms Erdos513.CyclicMoments.weighted_two_character_extra_loss
+#print axioms Erdos513.CyclicMoments.sum_stdAddChar_pow_eq_zero
+#print axioms Erdos513.CyclicMoments.normSq_stdAddChar
+#print axioms Erdos513.CyclicMoments.uniform_weight_sum
+#print axioms Erdos513.CyclicMoments.uniform_stdAddChar_moments
+#print axioms Erdos513.CyclicMoments.cyclic_fluctuation_moments
+#print axioms Erdos513.CyclicMoments.cyclic_two_character_extra_bound
+#print axioms Erdos513.CyclicMoments.cyclic_two_character_extra_bound_homogeneous
+#print axioms Erdos513.CyclicMoments.norm_two_characters
+#print axioms Erdos513.CyclicMoments.cyclic_two_residue_extra_bound

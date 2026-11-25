@@ -1,0 +1,27 @@
+{
+  "modules": [
+    "MixedGapResidues",
+    "MixedFourier",
+    "MixedTransport",
+    "MixedTest",
+    "MixedTelescoping",
+    "MixedBlockExclusion",
+    "MixedCyclicSynthesis",
+    "MixedSeparatedFiber",
+    "MixedSeparatedIntegral",
+    "IncreasingGapReduction"
+  ],
+  "theorem_count": 79,
+  "sha256": {
+    "lean/Erdos513/MixedGapResidues.lean": "cf782f7fbb0576c17b86b133710cd9524b4a48d6763b0b34f20d7e8de94546e2",
+    "lean/Erdos513/MixedFourier.lean": "1e454328f742f8b5a3cb25b174e685c336d414a99369e5c9019c71300dea1bf1",
+    "lean/Erdos513/MixedTransport.lean": "c0c105ce4e0ff8343cd447f0eea209b227919287857403b25366141fd173c05b",
+    "lean/Erdos513/MixedTest.lean": "d767b27eb6615d033f18977f1a502a07dc22aa3a0de1cd7add9fa8426dfbd057",
+    "lean/Erdos513/MixedTelescoping.lean": "2e56a50d6d125638baa2defdf1c3c8263cd35d49775be275871a2c9d1d370380",
+    "lean/Erdos513/MixedBlockExclusion.lean": "55cc636960ae2443c7b9bc1264dc814bf78a19fa16451fd8e5a095607c92272d",
+    "lean/Erdos513/MixedCyclicSynthesis.lean": "97f2378a071fe578642a2a2f82eca982092291c98dc49195116a4caaeacd8653",
+    "lean/Erdos513/MixedSeparatedFiber.lean": "552c96c400c16301acb52c95b75ab834ad28ac3fb868a6e9330f6567401fa1a5",
+    "lean/Erdos513/MixedSeparatedIntegral.lean": "3ffd9a097bfb92b75cb602a4e257443cbaea907b082190f7865389800df134a6",
+    "lean/Erdos513/IncreasingGapReduction.lean": "7ac33a2237cc6ff790f758da562884da329ea5c422cb57253dd877cf8ef2b9ec"
+  }
+}

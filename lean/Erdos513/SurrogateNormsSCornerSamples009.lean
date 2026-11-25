@@ -1,0 +1,16 @@
+import Erdos513.SurrogateNormsSCornerData
+
+namespace Erdos513.SurrogateSCorner
+open SurrogateSamples SurrogateNorms SurrogateCoefficientMean SurrogateParameter
+open scoped BigOperators
+set_option maxRecDepth 400000
+set_option maxHeartbeats 0
+
+theorem samples_equal_009 : ∀ t : Fin 16,
+    sampleFromRoots (c 0) roots ((144+t.val:ℕ):ZMod 256)=samplePoints 0 ((144+t.val:ℕ):ZMod 256) := by decide +kernel
+theorem samples_checked_009 : ∀ t : Fin 16,
+    let j : ZMod 256 := ((144+t.val:ℕ):ZMod 256)
+    graphCheck kernelQ (21/125) (samplePoints 0 j)
+      (witnesses 0 j).1 (witnesses 0 j).2.1 (witnesses 0 j).2.2=true := by decide +kernel
+
+end Erdos513.SurrogateSCorner

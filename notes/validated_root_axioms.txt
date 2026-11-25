@@ -1,0 +1,18 @@
+'Erdos513.ValidatedRoot.newtonMap_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.newtonMap_norm_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.newtonMap_center_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.newtonMap_mapsTo_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.newtonMap_eq_self_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.root_of_newtonMap_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.root_unique_in_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.existsUnique_root_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.existsUnique_root_closedBall_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.root_distance_le_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.injective_of_norm_id_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.preconditioner_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.existsUnique_root_closedBall_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ValidatedRoot.exists_root_with_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.mem_closedBall_pi_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ValidatedRoot.existsUnique_root_fin_box' depends on axioms: [propext, Classical.choice, Quot.sound]

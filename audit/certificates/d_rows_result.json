@@ -1,0 +1,48 @@
+[
+  {
+    "model": "Order-2",
+    "used_vertex_rows": 1853,
+    "comparison_counts": {
+      "interpolated": 1213
+    },
+    "minimum_margin": "134320721244577455966789856960884886043559350911433158691876890763/195131520487142952488437534885673163177328640000000000000000000000000",
+    "minimum_margin_decimal": 0.0006883599374885603,
+    "worst_box_index": 620,
+    "positive_box_failures": [],
+    "published_vertex_floor_failures": [],
+    "published_box_floor_failures": [],
+    "seconds": 7.68265303500084,
+    "all_exact_integer_or_rational_decisions": true
+  },
+  {
+    "model": "Orders-3-to-5",
+    "used_vertex_rows": 2823,
+    "comparison_counts": {
+      "interpolated": 1859
+    },
+    "minimum_margin": "474840533047178908284721372894569284375380888215898155680326236154430943086612173776967708870392528147140738674903791019227454466248809357183874012851737168167064721658207249917370278547431397678720215329937687119/1121520996093750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "minimum_margin_decimal": 0.0004233897846772778,
+    "worst_box_index": 1209,
+    "positive_box_failures": [],
+    "published_vertex_floor_failures": [],
+    "published_box_floor_failures": [],
+    "seconds": 11.368056585999511,
+    "all_exact_integer_or_rational_decisions": true
+  },
+  {
+    "model": "Order-6-and-higher",
+    "used_vertex_rows": 3653,
+    "comparison_counts": {
+      "interpolated": 2154,
+      "fixed": 21
+    },
+    "minimum_margin": "172689641406316768791758187972052688219212252766183/30828134400000000000000000000000000000000000000000000000",
+    "minimum_margin_decimal": 5.6016896502928435e-06,
+    "worst_box_index": 1293,
+    "positive_box_failures": [],
+    "published_vertex_floor_failures": [],
+    "published_box_floor_failures": [],
+    "seconds": 11.96088591499938,
+    "all_exact_integer_or_rational_decisions": true
+  }
+]

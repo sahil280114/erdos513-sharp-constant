@@ -1,0 +1,29 @@
+import Erdos513.ThetaAngularShapeActual
+
+#print axioms Erdos513.ThetaAngularShape.SignPattern.derivative_strictAnti_central
+#print axioms Erdos513.ThetaAngularShape.SignPattern.derivative_strictMono_right
+#print axioms Erdos513.ThetaAngularShape.SignPattern.derivative_injective_bracket
+#print axioms Erdos513.ThetaAngularShape.SignPattern.existsUnique_root
+#print axioms Erdos513.ThetaAngularShape.SignPattern.derivative_positive_before_root
+#print axioms Erdos513.ThetaAngularShape.SignPattern.derivative_negative_after_root
+#print axioms Erdos513.ThetaAngularShape.SignPattern.strictMono_before_root
+#print axioms Erdos513.ThetaAngularShape.SignPattern.strictAnti_after_root
+#print axioms Erdos513.ThetaAngularShape.SignPattern.strictMono_final
+#print axioms Erdos513.ThetaAngularShape.le_max_endpoints_of_derivative_strictMono
+#print axioms Erdos513.ThetaAngularShape.SignPattern.le_root_before
+#print axioms Erdos513.ThetaAngularShape.SignPattern.lt_root_before
+#print axioms Erdos513.ThetaAngularShape.SignPattern.root_unique_before
+#print axioms Erdos513.ThetaAngularShape.SignPattern.le_max_endpoint_root
+#print axioms Erdos513.ThetaAngularShape.SignPattern.le_endpoint_of_root_equal
+#print axioms Erdos513.ThetaAngularShape.SignPattern.exists_unique_peak_and_global_bound
+#print axioms Erdos513.ThetaAngularShape.SignPattern.existsUnique_valley_root
+#print axioms Erdos513.ThetaAngularShape.SignPattern.strictAnti_peak_to_valley
+#print axioms Erdos513.ThetaAngularShape.SignPattern.strictMono_after_valley
+#print axioms Erdos513.ThetaAngularShape.SignPattern.critical_points_exactly
+#print axioms Erdos513.ThetaAngularShape.SignPattern.complete_shape
+#print axioms Erdos513.ThetaAngularShape.actual_signPattern
+#print axioms Erdos513.ThetaAngularShape.actual_derivative_injective_bracket
+#print axioms Erdos513.ThetaAngularShape.actual_existsUnique_peak_root
+#print axioms Erdos513.ThetaAngularShape.actual_complete_shape
+#print axioms Erdos513.ThetaAngularShape.actual_angularMaximumAtOne
+#print axioms Erdos513.ThetaAngularShape.actual_critical_triples_unique

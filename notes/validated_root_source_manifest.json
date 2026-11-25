@@ -1,0 +1,12 @@
+{
+  "scope": "Actual validated-Newton existence and uniqueness theorem; numerical theta hypotheses are not asserted",
+  "theorem_count": 16,
+  "files": [
+    {
+      "path": "lean/Erdos513/ValidatedRoot.lean",
+      "bytes": 12234,
+      "sha256": "5940e5fbd6112caf74a7bb1965bef0bf89e81beb1ded2766f95a46ea2deaa7ad",
+      "named_theorems": 16
+    }
+  ]
+}

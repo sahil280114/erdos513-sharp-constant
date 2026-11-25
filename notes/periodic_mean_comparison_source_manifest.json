@@ -1,0 +1,12 @@
+{
+  "scope": "Actual weighted mean quadratic upper bound; Fourier identity and global sharp theorem remain separate",
+  "theorem_count": 9,
+  "files": [
+    {
+      "path": "lean/Erdos513/PeriodicMeanComparison.lean",
+      "bytes": 10436,
+      "sha256": "b91957aa7d793d4e5d455f65400847796861ee1a3a6982ba7cda92fcb1a162b0",
+      "named_theorems": 9
+    }
+  ]
+}

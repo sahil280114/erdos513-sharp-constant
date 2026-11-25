@@ -1,0 +1,12 @@
+{
+  "scope": "Actual analytic perturbation bounds and Taylor-cap composition; global minimizer and sharp theorem not proved",
+  "theorem_count": 21,
+  "files": [
+    {
+      "path": "lean/Erdos513/CurvatureTestCap.lean",
+      "bytes": 15852,
+      "sha256": "ee53d89d32f6f08f804a3bda2ce283c41e76636bb3b8e9b707947618f67e2b7c",
+      "named_theorems": 21
+    }
+  ]
+}

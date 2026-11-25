@@ -1,0 +1,82 @@
+{
+  "repository": "https://github.com/tejasvi/maximum-term-bound",
+  "tag": "v4",
+  "commit": "2c3f8bb7f3e16ef63625bc62760ec8ebd6191db1",
+  "upstream_toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "upstream_mathlib": [
+    {
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "c55e6e786f49471c72fbddbec5415808896aec1e",
+      "name": "mathlib",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "v4.35.0-rc3",
+      "inherited": false,
+      "configFile": "lakefile.lean"
+    }
+  ],
+  "license": "Apache-2.0",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "citation_file": "vendor/maximum-term-bound/CITATION.cff",
+  "modules": [
+    {
+      "upstream_path": "lean/Mt51a/Cauchy.lean",
+      "local_path": "lean/Erdos513/Tomar/Cauchy.lean",
+      "original_sha256": "26faa33f9d9be9aeb7f48931f87d09b3ff39fa25e1855abc7f6f48f312b29fdd",
+      "local_sha256": "52c09f936c30aeba854df18a6f2d7210a0cb4115bc6a0278251f50eaf80f578a",
+      "changes": "Attribution/modification header and import-prefix replacement only."
+    },
+    {
+      "upstream_path": "lean/Mt51a/Corollaries.lean",
+      "local_path": "lean/Erdos513/Tomar/Corollaries.lean",
+      "original_sha256": "ade12fd095de5ba068f6d07569fb121e477a2eeb1c27806469847c603a7cab60",
+      "local_sha256": "fcf35caf4319b11b8b26b00f0497d65bbcf9a92e20b7687d463c13a9a015aa9c",
+      "changes": "Attribution/modification header and import-prefix replacement only."
+    },
+    {
+      "upstream_path": "lean/Mt51a/Dual.lean",
+      "local_path": "lean/Erdos513/Tomar/Dual.lean",
+      "original_sha256": "776a15ffdfcb889ed6c785e33774225adba78fd91debf680b34ba1ee1fec8e06",
+      "local_sha256": "a8a0ed0888974ec5b3107bf2b706eb25f996422defc5f61b2b9969f79128b3dd",
+      "changes": "Attribution/modification header and import-prefix replacement only."
+    },
+    {
+      "upstream_path": "lean/Mt51a/Equal.lean",
+      "local_path": "lean/Erdos513/Tomar/Equal.lean",
+      "original_sha256": "49b801f67faafbf4711b0868c68f285dd012a7a29f8f4d3625840c1e576befd0",
+      "local_sha256": "115f43ad3bd6d04e7d4ca730ac38ad513007e1423fc0688eb7bf475ffdd64565",
+      "changes": "Attribution/modification header and import-prefix replacement only."
+    },
+    {
+      "upstream_path": "lean/Mt51a/Events.lean",
+      "local_path": "lean/Erdos513/Tomar/Events.lean",
+      "original_sha256": "313fb699c64910f94cd9d959476f0b5e9852a06ce549f69a04d9b7844a1f2130",
+      "local_sha256": "cc329e7b96681d8dd309ebb78342d03989d1852a2ba4ad231e1ba317b6f90ec6",
+      "changes": "Attribution/modification header and import-prefix replacement only."
+    },
+    {
+      "upstream_path": "lean/Mt51a/Hypotheses.lean",
+      "local_path": "lean/Erdos513/Tomar/Hypotheses.lean",
+      "original_sha256": "24f2b5f17a9fdec4d5c67d90abcbfecdd2126621246a0bd68cadc3d79219757d",
+      "local_sha256": "624b3df5982004dba45faf1d6b5760030ab99d6c057aaa2e83d9a4bf2ef7f53a",
+      "changes": "Attribution/modification header and import-prefix replacement only."
+    },
+    {
+      "upstream_path": "lean/Mt51a/Invariance.lean",
+      "local_path": "lean/Erdos513/Tomar/Invariance.lean",
+      "original_sha256": "fac7928ea41da2a85c7400b1be31c290ac4de0d9ba5a2aac379bf1685f5ad1be",
+      "local_sha256": "0711b6dce4505ae45974b2dc3e194bd052d79f92d7322117f3f38e95eaf6f5c7",
+      "changes": "Attribution/modification header and import-prefix replacement only."
+    },
+    {
+      "upstream_path": "lean/Mt51a/Statement.lean",
+      "local_path": "lean/Erdos513/Tomar/Statement.lean",
+      "original_sha256": "8dc6c704eaf44671be33e6077598a732d84f7eed7dafaa92442d0164a79dfa35",
+      "local_sha256": "7b2076ee2edb6957fd72941ea44feba468eec723a3e3c883e5c479a03c790411",
+      "changes": "Attribution/modification header and import-prefix replacement only."
+    }
+  ],
+  "scope": "Sparse clone contains handwritten mathematics/checkers; generated final certificates were not downloaded or rebuilt."
+}

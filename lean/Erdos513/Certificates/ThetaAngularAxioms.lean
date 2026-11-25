@@ -1,0 +1,24 @@
+import Erdos513.Certificates.ThetaAngularInfinite
+import Erdos513.ThetaGlobalBounds
+
+#print axioms Erdos513.ThetaAngularJets.oddCosine_hasDerivAt
+#print axioms Erdos513.ThetaAngularJets.hasSum_second_angularSeries
+#print axioms Erdos513.ThetaAngularJets.squaredValue_deriv_hasDerivAt
+#print axioms Erdos513.ThetaAngularJets.majorant_tail_lt
+#print axioms Erdos513.ThetaAngularJets.error_coordinates
+#print axioms Erdos513.Certificates.ThetaAngular.input_ranges_checked
+#print axioms Erdos513.Certificates.ThetaAngular.cover
+#print axioms Erdos513.Certificates.ThetaAngular.leaf_00_block_00
+#print axioms Erdos513.Certificates.ThetaAngular.leaf_34_outputs_positive
+#print axioms Erdos513.Certificates.ThetaAngular.graph_test_identity
+#print axioms Erdos513.Certificates.ThetaAngular.actual_signed_derivative
+#print axioms Erdos513.Certificates.ThetaAngular.first_positive_left
+#print axioms Erdos513.Certificates.ThetaAngular.second_negative_central
+#print axioms Erdos513.Certificates.ThetaAngular.first_negative_middle
+#print axioms Erdos513.Certificates.ThetaAngular.second_positive_right
+#print axioms Erdos513.Certificates.ThetaAngular.first_positive_right
+#print axioms Erdos513.Certificates.ThetaAngular.first_positive_at_left
+#print axioms Erdos513.Certificates.ThetaAngular.first_negative_at_right
+#print axioms Erdos513.Theta.two_add_two_mul_sq_le_bilateralNorm_sq
+#print axioms Erdos513.Theta.small_radius_uniform_lower
+#print axioms Erdos513.Theta.large_radius_uniform_lower

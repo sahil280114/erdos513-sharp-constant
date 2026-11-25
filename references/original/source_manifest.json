@@ -1,0 +1,60 @@
+{
+  "source_url": "https://hexagonmath.org/src/2611.00583v1",
+  "files": [
+    {
+      "path": "anc/A-arithmetic-windows.json",
+      "bytes": 543469,
+      "sha256": "eee92b9a4e19c0b6e88bbff01c77880ee6c970f10b7cb8b20f9b951d25fb347c"
+    },
+    {
+      "path": "anc/D-equal-gaps-01.json",
+      "bytes": 3416194,
+      "sha256": "d2da3ea91bcc3b02404de78511b7d64cca4007268c0e8a47cb1e41cf7c93e1b4"
+    },
+    {
+      "path": "anc/D-equal-gaps-02.json",
+      "bytes": 3103017,
+      "sha256": "50983476da2f11e107afbf609beb371c39dc8380bd9d98ab076161ab3e39519d"
+    },
+    {
+      "path": "anc/D-equal-gaps-03.json",
+      "bytes": 2588688,
+      "sha256": "5978293478a5b8654728db4aec6ae026fee0c66cf6897cdd2efc0488bbed699d"
+    },
+    {
+      "path": "anc/D-equal-gaps-04.json",
+      "bytes": 2305715,
+      "sha256": "722d07fb1941a74da3f1199b0cff13f913d5602ac8105187631ddac9c2d9670a"
+    },
+    {
+      "path": "anc/D-equal-gaps-05.json",
+      "bytes": 3131487,
+      "sha256": "775a8c94855ea503c315b9b116c8763fa68cd88f09e6a26a284cfb410865886c"
+    },
+    {
+      "path": "anc/K-adjacent-pairs.json",
+      "bytes": 118505,
+      "sha256": "02c4555d9006187950391b27176f97db21fb3ccbeb377399186922a8498c0067"
+    },
+    {
+      "path": "anc/P-plateau.json",
+      "bytes": 1336,
+      "sha256": "f079ebb21cf2117c65e3b92e63c61bed073173e30a660dde35f54541191fbe39"
+    },
+    {
+      "path": "anc/S-peaks.json",
+      "bytes": 1741822,
+      "sha256": "fd3222295be0e6d623ba4e65d7bc82ed835c6f13f923d6ecc11ca0792fe7a504"
+    },
+    {
+      "path": "anc/rebuild_d.py",
+      "bytes": 636,
+      "sha256": "7b8a62088f0e7e1f1ac938d47b0387fe31cde777dd19f7ada6bcb3080a6e2de7"
+    },
+    {
+      "path": "main.tex",
+      "bytes": 104850,
+      "sha256": "65f69f0830ba826306858504f0871579be3af2a21347020a9ba3ca438e6e358b"
+    }
+  ]
+}

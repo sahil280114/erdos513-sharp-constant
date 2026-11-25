@@ -1,0 +1,25 @@
+{
+  "entry_module": "Erdos513.PlateauActualKnots",
+  "endpoint": "Erdos513.PlateauActualKnots.plateau_bound",
+  "modules": [
+    "PlateauBoundaryOperations",
+    "PlateauDeletion",
+    "PlateauCoefficientDecay",
+    "PlateauGauges",
+    "PlateauTruncatedResidues",
+    "PlateauRadialTransport",
+    "PlateauProfileExclusion",
+    "PlateauActualKnots"
+  ],
+  "theorem_count": 72,
+  "sha256": {
+    "lean/Erdos513/PlateauBoundaryOperations.lean": "093b29dbd01e9b546a3aa94ca8f05c9f6aedd4270c836689549c7f6e33ed66b1",
+    "lean/Erdos513/PlateauDeletion.lean": "f4112cbebe8d7e503867011ee2a4a2b0883d4ec6ffba944dd7109fe491279d52",
+    "lean/Erdos513/PlateauCoefficientDecay.lean": "82de7001138fe74ce3ac1000c8d6d87dcae80b20affc936773f76e36f47473ce",
+    "lean/Erdos513/PlateauGauges.lean": "21f72ba65f981bb702abdd9fd57ff2c6843ec3e89168945840baddaaa581c495",
+    "lean/Erdos513/PlateauTruncatedResidues.lean": "b87c19f153f95bc8346894aceb453201ae180c6435eaf225fa9d10eb5bd5a1f3",
+    "lean/Erdos513/PlateauRadialTransport.lean": "5b759b49d7ef4828ea74e403ac227002ef6a36f0ec48c802c9357c1d25707567",
+    "lean/Erdos513/PlateauProfileExclusion.lean": "17d6325e0a20d4895152f1560fe30342c7fa97626b83327021d8197fe168043c",
+    "lean/Erdos513/PlateauActualKnots.lean": "35f6c516fdf258de9c1ea90725be81642056934bab9861ef49ed0a7975f0a4cd"
+  }
+}

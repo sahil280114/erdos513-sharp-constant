@@ -1,0 +1,19 @@
+'Erdos513.ArithmeticRows.norm_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticRows.average_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.EndpointInterval.Interval.sqrtCheck_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.ArithmeticRowsIntervals.moment_box_encl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.ArithmeticPhaseIntervals.phase_box_encl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.ArithmeticA1Checker.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA1Data.all_moments_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA1Data.valid_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA1Data.all_lower_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA1Data.cover_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA1.read_moment_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA1.lower_gt_in_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.ArithmeticA1.exists_rows_lower_gt' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+'Erdos513.PeriodicMeanComparison.mean_eq_realMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.PeriodicMeanComparison.activeWeight_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.PeriodicMeanComparison.weightedError_le_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.PeriodicMeanComparison.weightedError_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.PeriodicMeanComparison.weighted_lower_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.PeriodicMeanComparison.actual_mean_lower_at_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.PeriodicMeanComparison.actual_weighted_quadratic_le_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.PeriodicMeanComparison.actual_weighted_quadratic_le_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.PeriodicMeanComparison.actual_weighted_quadratic_le_rms_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

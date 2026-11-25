@@ -1,0 +1,176 @@
+{
+  "modules": [
+    {
+      "file": "lean/Erdos513/MixedEuclideanQuadrature.lean",
+      "sha256": "4dcace3e6c39105b733b4d1b07828e97f6af1a4d544a20ae035cf1e416d0371b"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateRoots.lean",
+      "sha256": "6c65823e21ca2e1f0b3cb47c905058256503cb4e193939d780ec93345b124316"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateSound.lean",
+      "sha256": "916d423a666ffd2e2f6d0cf1e8903575c99306c82ed803c78700b114a098e7f1"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock00.lean",
+      "sha256": "039a541fc9ea3ee72bc4ee6e6155ad28c02bf57e5cd7f6e17b3be358fa41ab95"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock01.lean",
+      "sha256": "95d470f5986e900e89e1f60b5f53e1a047d9d889cc52c2f121f944022360ad19"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock02.lean",
+      "sha256": "ec8c0d40811892e5610179d33994553151036015bc4bc554422557e7e04a67ff"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock03.lean",
+      "sha256": "6703d0ab28396a7dcace4d11b6a5cd6a5e469fa0f25e5a077a1d06061b87ec08"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock04.lean",
+      "sha256": "ff30d0ba9b499b46c4e15718683f2e565f1169e545291dd305c4f2474193530d"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock05.lean",
+      "sha256": "f12d26bd495b75b2c203fd2242aa050d0ce2daaa153f155d41c7b88d3986b977"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock06.lean",
+      "sha256": "81971460a6a15a67ba88ed8ff670ad154146bdc29d31aeecdbfd7ddc585ab428"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock07.lean",
+      "sha256": "56e4c01d72989cf352b4d0626d44fc41d476a1ab3a7db5eaae84852e2c47a9a0"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock08.lean",
+      "sha256": "1139adcf3b3b88bec47cb1ef4398dee7e66807fde9498739957d2d51f487521a"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock09.lean",
+      "sha256": "3d4be2bc71b20ccb70ef6035311c542d31a3228f791921686fc116843946844a"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock10.lean",
+      "sha256": "6dd05aa3ad0d6a7ff81e319d733a5c01e2dc8f01223c155b0b0d1869a76d1900"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock11.lean",
+      "sha256": "c387070d5033399293354fda96eefc08268393501c876c630875e679776a406f"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock12.lean",
+      "sha256": "f207d8be580a828b1acb4f91660cf9ad6a86a1ac52eee9aeef9e74d621532174"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock13.lean",
+      "sha256": "0e4dbfd41ef432a4c8165a60485b3ec13bd2365d4e576c281f2fc806c73f10e8"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock14.lean",
+      "sha256": "497338aa73b0ef69d5301c12284af03edc92cda5648dfbbd436091a739d144c3"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificateBlock15.lean",
+      "sha256": "6fe34750e5007a11aff631007f941b8cc179dce369450c5c7f35545cfed1eb73"
+    },
+    {
+      "file": "lean/Erdos513/MixedSeparatedCertificate.lean",
+      "sha256": "02b2dbfc9d2ab901a0caac36897d9a8efb226b3032a2d8db473a8cc64ced8a71"
+    }
+  ],
+  "endpoints": [
+    "Erdos513.MixedEuclideanQuadrature.euclideanMagnitudeNorm_complex",
+    "Erdos513.MixedEuclideanQuadrature.euclidean_sample_le",
+    "Erdos513.MixedEuclideanQuadrature.pointValue_real",
+    "Erdos513.MixedEuclideanQuadrature.separated_moment",
+    "Erdos513.MixedEuclideanQuadrature.central_mul",
+    "Erdos513.MixedEuclideanQuadrature.separated_evaluate_zero",
+    "Erdos513.MixedEuclideanQuadrature.separated_evaluate_one",
+    "Erdos513.MixedEuclideanQuadrature.separated_value_integrand",
+    "Erdos513.MixedEuclideanQuadrature.integralBound_le_value",
+    "Erdos513.MixedEuclideanQuadrature.bin_cover",
+    "Erdos513.MixedSeparatedCertificate.phase_checked",
+    "Erdos513.MixedSeparatedCertificate.roots_checked",
+    "Erdos513.MixedSeparatedCertificate.errors_checked",
+    "Erdos513.MixedSeparatedCertificate.roots_zero",
+    "Erdos513.MixedSeparatedCertificate.central_energy_checked",
+    "Erdos513.MixedSeparatedCertificate.sample_zero",
+    "Erdos513.MixedSeparatedCertificate.sample_one",
+    "Erdos513.MixedSeparatedCertificate.sample_energy",
+    "Erdos513.MixedSeparatedCertificate.sample_error",
+    "Erdos513.MixedSeparatedCertificate.mean_bound_eq_upper",
+    "Erdos513.MixedSeparatedCertificate.value_le_upper",
+    "Erdos513.MixedSeparatedCertificate.bin_certificate_of_checks",
+    "Erdos513.MixedSeparatedCertificate.comparison_of_bins",
+    "Erdos513.MixedSeparatedCertificate.Block00.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block00.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block00.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block00.bins",
+    "Erdos513.MixedSeparatedCertificate.Block01.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block01.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block01.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block01.bins",
+    "Erdos513.MixedSeparatedCertificate.Block02.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block02.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block02.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block02.bins",
+    "Erdos513.MixedSeparatedCertificate.Block03.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block03.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block03.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block03.bins",
+    "Erdos513.MixedSeparatedCertificate.Block04.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block04.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block04.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block04.bins",
+    "Erdos513.MixedSeparatedCertificate.Block05.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block05.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block05.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block05.bins",
+    "Erdos513.MixedSeparatedCertificate.Block06.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block06.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block06.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block06.bins",
+    "Erdos513.MixedSeparatedCertificate.Block07.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block07.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block07.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block07.bins",
+    "Erdos513.MixedSeparatedCertificate.Block08.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block08.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block08.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block08.bins",
+    "Erdos513.MixedSeparatedCertificate.Block09.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block09.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block09.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block09.bins",
+    "Erdos513.MixedSeparatedCertificate.Block10.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block10.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block10.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block10.bins",
+    "Erdos513.MixedSeparatedCertificate.Block11.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block11.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block11.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block11.bins",
+    "Erdos513.MixedSeparatedCertificate.Block12.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block12.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block12.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block12.bins",
+    "Erdos513.MixedSeparatedCertificate.Block13.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block13.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block13.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block13.bins",
+    "Erdos513.MixedSeparatedCertificate.Block14.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block14.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block14.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block14.bins",
+    "Erdos513.MixedSeparatedCertificate.Block15.q_checked",
+    "Erdos513.MixedSeparatedCertificate.Block15.samples_checked",
+    "Erdos513.MixedSeparatedCertificate.Block15.margins_checked",
+    "Erdos513.MixedSeparatedCertificate.Block15.bins",
+    "Erdos513.MixedSeparatedCertificate.all_bins",
+    "Erdos513.MixedSeparatedCertificate.separated_integral_comparison",
+    "Erdos513.MixedSeparatedCertificate.separated_knot_margin"
+  ]
+}

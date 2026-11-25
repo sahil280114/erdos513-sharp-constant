@@ -1,0 +1,12 @@
+{
+  "scope": "Actual entire-function conclusions conditional on a genuine critical triple; root existence not assumed proved",
+  "theorem_count": 6,
+  "files": [
+    {
+      "path": "lean/Erdos513/ThetaCriticalAttainer.lean",
+      "bytes": 3196,
+      "sha256": "764405e72338c213a09dc7768739622c3a5b98670cd814bd05dbc36cfa52e680",
+      "named_theorems": 6
+    }
+  ]
+}

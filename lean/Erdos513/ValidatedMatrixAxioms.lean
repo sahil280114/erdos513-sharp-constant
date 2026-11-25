@@ -1,0 +1,11 @@
+import Erdos513.ValidatedMatrix
+
+#print axioms Erdos513.ValidatedMatrix.matrixCLM_apply
+#print axioms Erdos513.ValidatedMatrix.matrixCLM_one
+#print axioms Erdos513.ValidatedMatrix.matrixCLM_sub
+#print axioms Erdos513.ValidatedMatrix.matrixCLM_mul
+#print axioms Erdos513.ValidatedMatrix.matrixCLM_newton_derivative
+#print axioms Erdos513.ValidatedMatrix.matrixCLM_norm_le_of_rowSum
+#print axioms Erdos513.ValidatedMatrix.matrixCLM_norm_le_of_entry_third
+#print axioms Erdos513.ValidatedMatrix.norm_fin_three_le_of_coordinates
+#print axioms Erdos513.ValidatedMatrix.existsUnique_root_fin_three
