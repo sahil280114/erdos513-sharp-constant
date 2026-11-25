@@ -36,6 +36,16 @@ Erdos513.ArithmeticLocalizationA8.exists_model {w : Erdos513.CurvatureProfiles.C
           ∀ (j : ℤ),
             19 / 100 < ‖v j‖ ∧
               ‖v j‖ < 31 / 100 ∧ ∃ t ∈ Set.Ioo (31 / 50) (18 / 25), v j = ↑‖v j‖ * Erdos513.ArithmeticRows.chi t ^ 2
+Erdos513.ArithmeticLocalizationA11.exists_model {w : Erdos513.CurvatureProfiles.Curvatures} {R C : ℝ} (hR : 0 < R)
+  (hR1 : R < 1) (hw : Erdos513.CurvatureProfiles.boundedBy w R)
+  (hcap : ∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile w k θ‖ ≤ C) (hC : C ≤ Erdos513.ArithmeticWindow.cap) :
+  ∃ v,
+    (v = w ∨ v = Erdos513.CurvatureConjugate.conjugate w) ∧
+      Erdos513.CurvatureProfiles.boundedBy v (77 / 250) ∧
+        (∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile v k θ‖ ≤ C) ∧
+          ∀ (j : ℤ),
+            57 / 250 < ‖v j‖ ∧
+              ‖v j‖ < 77 / 250 ∧ ∃ t ∈ Set.Ioo (633 / 1000) (87 / 125), v j = ↑‖v j‖ * Erdos513.ArithmeticRows.chi t ^ 2
 'Erdos513.Certificates.ArithmeticA5.exists_rows_lower_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos513.MixedSeparatedCertificate.separated_integral_comparison' depends on axioms: [propext,
  Classical.choice,
@@ -71,4 +81,11 @@ Erdos513.ArithmeticLocalizationA8.exists_model {w : Erdos513.CurvatureProfiles.C
 'Erdos513.CurvatureVirtualTail.norm_virtual_sub_truncation_le' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Erdos513.ArithmeticWindowBridge.rowLower_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA9.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA10.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA11.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticPairRows.corrected_row_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticPairTail.norm_circle_sub_truncation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticChiDerivatives.norm_phaseSecond_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 [run_lake] exit=0

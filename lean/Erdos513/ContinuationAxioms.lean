@@ -7,11 +7,15 @@ import Erdos513.SurrogateNormsIntegerSamples
 import Erdos513.ArithmeticLocalizationA8
 import Erdos513.CurvatureCorrectedVirtual
 import Erdos513.CurvatureVirtualTail
+import Erdos513.ArithmeticLocalizationA11
+import Erdos513.ArithmeticPairTail
+import Erdos513.ArithmeticChiDerivatives
 
 #check Erdos513.ArithmeticLocalizationA5.exists_model
 #check Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons
 #check Erdos513.StrictCapKnots.exists_knots_of_liminf_gt
 #check Erdos513.ArithmeticLocalizationA8.exists_model
+#check Erdos513.ArithmeticLocalizationA11.exists_model
 
 #print axioms Erdos513.Certificates.ArithmeticA5.exists_rows_lower_gt
 #print axioms Erdos513.MixedSeparatedCertificate.separated_integral_comparison
@@ -38,3 +42,10 @@ import Erdos513.CurvatureVirtualTail
 #print axioms Erdos513.ArithmeticLocalizationA8.exists_model
 #print axioms Erdos513.CurvatureCorrectedVirtual.norm_virtualSymmetric_le_corrected
 #print axioms Erdos513.CurvatureVirtualTail.norm_virtual_sub_truncation_le
+#print axioms Erdos513.ArithmeticWindowBridge.rowLower_le_cap
+#print axioms Erdos513.ArithmeticLocalizationA9.exists_model
+#print axioms Erdos513.ArithmeticLocalizationA10.exists_model
+#print axioms Erdos513.ArithmeticLocalizationA11.exists_model
+#print axioms Erdos513.ArithmeticPairRows.corrected_row_le_cap
+#print axioms Erdos513.ArithmeticPairTail.norm_circle_sub_truncation_le
+#print axioms Erdos513.ArithmeticChiDerivatives.norm_phaseSecond_le

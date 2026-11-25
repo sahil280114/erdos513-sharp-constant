@@ -2,7 +2,7 @@
 
 **Working status: incomplete formalization. No prize submission has been sent.**
 
-The 25 November continuation completes actual bilateral localization through A8,
+The 25 November continuation completes actual bilateral localization through A11,
 integrates the separated-gap numerical comparison, and proves the reflected
 plateau-length bound and strict-cap knot construction. See
 [`notes/continuation_20261125.md`](notes/continuation_20261125.md) for the exact

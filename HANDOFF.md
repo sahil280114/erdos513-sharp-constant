@@ -1,7 +1,7 @@
 # Erdős 513 / JSP-000411: Lean formalization handoff
 
 **Continuation, 25 November 2026:** Actual localization is now proved through
-A8: `0.19 < ‖w_j‖ < 0.31`, `0.62 < t_j < 0.72`, with the original cap retained.
+A11: `0.228 < ‖w_j‖ < 0.308`, `0.633 < t_j < 0.696`, with the original cap retained.
 The separated-residue comparison is integrated, and finite Taylor
 reversal now supplies the increasing-case logarithmic length and reciprocal-gap
 nonsummability bounds. The original-liminf-to-strict-cap knot construction is
@@ -9,6 +9,10 @@ also proved. Read `notes/continuation_20261125.md` for the new endpoints and
 verification record. The universal sharp upper bound is **still unproved**.
 The detailed checkpoint narrative below is retained as provenance; its A5--A8
 and separated-comparison integration obligations have now been discharged.
+All A9--A11 covers and their actual analytic applications are also proved.
+The next localization obligation is the K adjacent-pair disk; its actual
+nine-circle caps, normalized product sectors, uniform tail, and angular
+derivative estimates have been proved, but the complete K cover is not yet formal.
 
 **Supplied checkpoint:** 25 November 2026, 03:01 UTC (archived aggregate verification).
 

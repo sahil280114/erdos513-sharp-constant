@@ -7,7 +7,27 @@ paper copies are unchanged.
 
 ## New proof endpoints
 
-`ArithmeticLocalizationA8.exists_model` is the strongest completed localization
+`ArithmeticLocalizationA11.exists_model` is the strongest completed localization
+endpoint. It keeps the original cap and a single common choice of conjugation,
+and proves `57/250 < ‖w j‖ < 77/250` with phase parameters in
+`(633/1000,87/125)`. The A9, A10 and A11 covers check 1,120, 796 and 516
+rectangles, respectively, with 11, 12 and 12 original positive row tables.
+Every moment, mass, support, square-root witness and cover is kernel checked.
+The common `ArithmeticWindowBridge.rowLower_le_cap` connects these data to
+actual infinite profiles and the general corrected virtual-circle bounds.
+A9 and A10 cover their whole radial floor strips directly. A11 uses the
+existing attained-maximum theorem, applies A10 to that genuine limit model,
+and excludes its maximum in all four exact radius slabs. It then bounds the
+original model by that maximum.
+
+The final K disk remains open. Its new verified supporting modules prove the
+actual nine-circle caps and corrections (`ArithmeticPairCaps`,
+`ArithmeticPairRows`), the two actual product-sector estimates
+(`ArithmeticPairProducts`), the exact uniform tail for every group
+(`ArithmeticPairTail`), and the angular second-derivative allowance
+(`ArithmeticChiDerivatives`). These facts are not a completed K numerical cover.
+
+`ArithmeticLocalizationA8.exists_model` is the preceding localization
 endpoint. It keeps the original cap and a single common choice of conjugation,
 and proves `19/100 < ‖w j‖ < 31/100` with phase parameters in
 `(31/50,18/25)`. A6 and A7 successively prove the strict lower radii `17/100`
@@ -99,7 +119,7 @@ files match the original manifest in both preserved source copies.
 
 The latest fresh aggregate verification completed on 25 November 2026.
 The transitive axiom scan passed for
-**39,995 theorem declarations across 668 local modules**;
+**47,794 theorem declarations across 790 local modules**;
 only `propext`, `Classical.choice`, and `Quot.sound` occur. The source scan found
 no `sorry`, `admit`, axiom declarations, `native_decide`, or enabled kernel-check
 bypass. Every pinned dependency's actual git revision and tracked-source
@@ -121,8 +141,8 @@ actual git checkout and tracked-source cleanliness of every locked dependency.
 
 ## Remaining route to the full target
 
-Continue at Table A9, followed by A10–A11 and the adjacent-pair K disk. The A8
-model now supplies the actual lower radius and phase window those stages need.
+Continue with the adjacent-pair K disk. The A11 model now supplies its exact
+lower radius, upper radius, and phase window. All eleven A stages are complete.
 The full S/D exclusions and the arithmetic-residue eight-term mean estimate
 remain open. Once those are proved, use `StrictCapKnots`, the improved gap
 reduction, final localization, and `PeriodicComparison.localized_bilateral_cap_ge`

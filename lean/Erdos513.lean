@@ -97,3 +97,6 @@ import Erdos513.SurrogateNormsIntegerSamples
 import Erdos513.ArithmeticLocalizationA8
 import Erdos513.CurvatureCorrectedVirtual
 import Erdos513.CurvatureVirtualTail
+import Erdos513.ArithmeticLocalizationA11
+import Erdos513.ArithmeticPairTail
+import Erdos513.ArithmeticChiDerivatives

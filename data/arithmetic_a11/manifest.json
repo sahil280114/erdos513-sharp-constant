@@ -1,0 +1,39 @@
+{
+  "source_sha256": "eee92b9a4e19c0b6e88bbff01c77880ee6c970f10b7cb8b20f9b951d25fb347c",
+  "scale_exponent": 80,
+  "parts": [
+    {
+      "part": 0,
+      "row_tables": 3,
+      "source_leaves": 132,
+      "leaves": 139,
+      "maximum_refinement_depth": 1,
+      "minimum_margin_lower": "4582115505907753081/1208925819614629174706176"
+    },
+    {
+      "part": 1,
+      "row_tables": 3,
+      "source_leaves": 124,
+      "leaves": 130,
+      "maximum_refinement_depth": 1,
+      "minimum_margin_lower": "3013227225372099949/604462909807314587353088"
+    },
+    {
+      "part": 2,
+      "row_tables": 3,
+      "source_leaves": 121,
+      "leaves": 130,
+      "maximum_refinement_depth": 1,
+      "minimum_margin_lower": "2255923198184710545/1208925819614629174706176"
+    },
+    {
+      "part": 3,
+      "row_tables": 3,
+      "source_leaves": 112,
+      "leaves": 117,
+      "maximum_refinement_depth": 1,
+      "minimum_margin_lower": "614931083658976749/604462909807314587353088"
+    }
+  ],
+  "status": "proposed witnesses; Lean build required"
+}

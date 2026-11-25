@@ -1,0 +1,270 @@
+import Erdos513.Certificates.ArithmeticA10Part2Moments
+
+/- Original A10 rows, Howe--Huffman--Kohlmeyer--Kruer, Hexagon 2611.00583v1.
+AI-assisted certificate generation. Every proof field is kernel checked;
+the external arithmetic only proposes witnesses. -/
+set_option maxHeartbeats 0
+set_option maxRecDepth 300000
+set_option Elab.async false
+
+namespace Erdos513.Certificates.ArithmeticA10Part2Data
+open ArithmeticWindowCertificate ArithmeticRows EndpointInterval
+open ArithmeticGroupedMoments
+
+def leaf0128 : Leaf 80 window where
+  rectangle := ⟨(35211/128000),(8813/32000),(699/1000),(7/10)⟩
+  data := momentData0003
+  roots := ![145465208839165811123,121719081309885330846,23069205970492526857,2976347976858480,1427554847378360,5892588810029617406,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0129 : Leaf 80 window where
+  rectangle := ⟨(3517/12800),(35211/128000),(349/500),(699/1000)⟩
+  data := momentData0003
+  roots := ![115523151455990679596,104839522094879028754,18100468085346209787,2950638032478958,1427447478425402,5892588810041927029,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0130 : Leaf 80 window where
+  rectangle := ⟨(3517/12800),(35211/128000),(699/1000),(7/10)⟩
+  data := momentData0003
+  roots := ![135059144951696032862,123313667540034396083,23075757472767396940,3036469660720300,1427527974336440,5892588810041927029,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0131 : Leaf 80 window where
+  rectangle := ⟨(35211/128000),(8813/32000),(697/1000),(349/500)⟩
+  data := momentData0003
+  roots := ![107167324852535013155,85005997072658135736,13155230741340116673,2804882670864050,1427301331280640,5892588810029617406,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0132 : Leaf 80 window where
+  rectangle := ⟨(35211/128000),(8813/32000),(87/125),(697/1000)⟩
+  data := momentData0003
+  roots := ![88739934861677144897,67670550386233460594,8386187363682649462,2718843398013576,1427035946466435,5892588810029617406,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0133 : Leaf 80 window where
+  rectangle := ⟨(3517/12800),(35211/128000),(697/1000),(349/500)⟩
+  data := momentData0003
+  roots := ![96467108963272268727,86596835572001654148,13161691331305073397,2864596768547312,1427274731486065,5892588810041927029,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0134 : Leaf 80 window where
+  rectangle := ⟨(3517/12800),(35211/128000),(87/125),(697/1000)⟩
+  data := momentData0003
+  roots := ![77892551010641725503,69180090953604960770,8381182009218939671,2778349370127378,1427009486084420,5892588810041927029,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0135 : Leaf 80 window where
+  rectangle := ⟨(35129/128000),(3517/12800),(699/1000),(7/10)⟩
+  data := momentData0003
+  roots := ![124665149617501335697,124904539742186041690,23082286101579674822,3096311608690634,1427501257246787,5892588810054134073,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0136 : Leaf 80 window where
+  rectangle := ⟨(35129/128000),(3517/12800),(349/500),(699/1000)⟩
+  data := momentData0003
+  roots := ![104982282395526349668,106428538617232603223,18106951532190653372,3010278572009065,1427420896240066,5892588810054134073,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0137 : Leaf 80 window where
+  rectangle := ⟨(2193/8000),(35129/128000),(699/1000),(7/10)⟩
+  data := momentData0003
+  roots := ![114283222836581719630,126491702246645603145,23088791910230637257,3155874798079158,1427474695384527,5892588810066238536,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0138 : Leaf 80 window where
+  rectangle := ⟨(2193/8000),(35129/128000),(349/500),(699/1000)⟩
+  data := momentData0003
+  roots := ![94453653103089912419,108013849767250111154,18113412316795557195,3069641289631079,1427394468497412,5892588810066238536,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0139 : Leaf 80 window where
+  rectangle := ⟨(35129/128000),(3517/12800),(697/1000),(349/500)⟩
+  data := momentData0003
+  roots := ![85779304129467445222,88183968768693372456,13168129365197933905,2924033023686067,1427248286056186,5892588810054134073,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0140 : Leaf 80 window where
+  rectangle := ⟨(35129/128000),(3517/12800),(87/125),(1393/2000)⟩
+  data := momentData0003
+  roots := ![3826701586797604636,41576788353225969136,5416345870653103333,2758474595227730,1420707736883985,5892588810054134073,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0141 : Leaf 80 window where
+  rectangle := ⟨(35129/128000),(3517/12800),(1393/2000),(697/1000)⟩
+  data := momentData0003
+  roots := ![13127322377969618123,46553173524666387891,5387275682852245601,2801828833695669,1420874418121095,5892588810054134073,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0142 : Leaf 80 window where
+  rectangle := ⟨(2193/8000),(35129/128000),(697/1000),(349/500)⟩
+  data := momentData0003
+  roots := ![75103910351120542640,89767400982869747907,13174544895580404029,2983192406985995,1427221994273517,5892588810066238536,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0143 : Leaf 80 window where
+  rectangle := ⟨(2193/8000),(35129/128000),(87/125),(1393/2000)⟩
+  data := momentData0003
+  roots := ![-4860231441862570860,42817559732308453050,5411385801892065143,2817267418242651,1420681661494160,5892588810066238536,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0144 : Leaf 80 window where
+  rectangle := ⟨(2193/8000),(35129/128000),(1393/2000),(697/1000)⟩
+  data := momentData0003
+  roots := ![2366242609439720940,48136833160005087343,5393679694220708202,2860725607355462,1420848273291880,5892588810066238536,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0145 : Leaf 80 window where
+  rectangle := ⟨(35047/128000),(2193/8000),(699/1000),(7/10)⟩
+  data := momentData0003
+  roots := ![103913364608937184657,128075159383718415925,23095274951959385412,3215160203916624,1427448288027320,5892588810078137838,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0146 : Leaf 80 window where
+  rectangle := ⟨(35047/128000),(2193/8000),(349/500),(699/1000)⟩
+  data := momentData0003
+  roots := ![83937263578681367844,109595459870190072531,18119850492031610088,3128727157104858,1427368194478751,5892588810078137838,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0147 : Leaf 80 window where
+  rectangle := ⟨(17503/64000),(35047/128000),(699/1000),(7/10)⟩
+  data := momentData0003
+  roots := ![93555574934567730782,129654915483709815504,23101735279942844877,3274168798957503,1427422034455351,5892588810090139721,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0148 : Leaf 80 window where
+  rectangle := ⟨(17503/64000),(35047/128000),(349/500),(699/1000)⟩
+  data := momentData0003
+  roots := ![73433113822300715947,111173373251311007334,18126266110707755531,3187537143921615,1427342073467914,5892588810090139721,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0149 : Leaf 80 window where
+  rectangle := ⟨(35047/128000),(2193/8000),(697/1000),(349/500)⟩
+  data := momentData0003
+  roots := ![64440927628231560982,91347136534667237738,13180937974952876680,3042075886889222,1427195855423080,5892588810078137838,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0150 : Leaf 80 window where
+  rectangle := ⟨(35047/128000),(2193/8000),(87/125),(1393/2000)⟩
+  data := momentData0003
+  roots := ![-12365729167444496711,44082389116840371963,5406443064499783661,2875786044884044,1420655737776950,5892588810078137838,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0151 : Leaf 80 window where
+  rectangle := ⟨(35047/128000),(2193/8000),(1393/2000),(697/1000)⟩
+  data := momentData0003
+  roots := ![-5813548752400913073,49716795600530565869,5400061294885955821,2919347700618317,1420822280539652,5892588810078137838,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0152 : Leaf 80 window where
+  rectangle := ⟨(17503/64000),(35047/128000),(697/1000),(349/500)⟩
+  data := momentData0003
+  roots := ![53790355960800500248,92923179744222299190,13187308655754431862,3100684429576953,1427169868792394,5892588810090139721,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0153 : Leaf 80 window where
+  rectangle := ⟨(17503/64000),(35047/128000),(87/125),(1393/2000)⟩
+  data := momentData0003
+  roots := ![-19862490463321632401,45368847340756742848,5401517618056571876,2934031435364126,1420629965025747,5892588810090139721,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0154 : Leaf 80 window where
+  rectangle := ⟨(17503/64000),(35047/128000),(1393/2000),(697/1000)⟩
+  data := momentData0003
+  roots := ![-13259524230832262153,51293065167003266652,5406420537192932225,2977696075388742,1420796439155917,5892588810090139721,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0155 : Leaf 80 window where
+  rectangle := ⟨(6993/25600),(17503/64000),(699/1000),(7/10)⟩
+  data := momentData0000
+  roots := ![461715642522312952886,71079908712722694624,15979243592515301174,12413776662229900,695542855878846,12578650513491191315,50232914257918624,3211011468675713]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0156 : Leaf 80 window where
+  rectangle := ⟨(6993/25600),(17503/64000),(349/500),(699/1000)⟩
+  data := momentData0000
+  roots := ![481236148040558976499,51188603699700653093,10920491137799134225,12414695543879101,703330409730580,12578650513491191315,50232914257918624,3211011468675713]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0157 : Leaf 80 window where
+  rectangle := ⟨(8731/32000),(6993/25600),(699/1000),(7/10)⟩
+  data := momentData0000
+  roots := ![436664627017287963507,72687419098717328926,15984219314244933792,12437726335241483,695573680735633,12578650513496381220,50232914257918624,3211011468675713]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0158 : Leaf 80 window where
+  rectangle := ⟨(8731/32000),(6993/25600),(349/500),(699/1000)⟩
+  data := momentData0000
+  roots := ![456048698440424720929,52793088775596981220,10925428248049399119,12438638964223715,703361011047560,12578650513496381220,50232914257918624,3211011468675713]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+def leaf0159 : Leaf 80 window where
+  rectangle := ⟨(6993/25600),(17503/64000),(697/1000),(349/500)⟩
+  data := momentData0003
+  roots := ![43152195348827360437,94495534931671389502,13193656990362836660,3159018998972129,1427144033671466,5892588810101936443,169803920877962482,4907429076086131]
+  phase_lower := by decide +kernel
+  phase_upper := by decide +kernel
+  accepted := by decide +kernel
+
+end Erdos513.Certificates.ArithmeticA10Part2Data
