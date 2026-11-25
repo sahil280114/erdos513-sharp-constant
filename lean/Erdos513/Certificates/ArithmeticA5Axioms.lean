@@ -1,0 +1,14 @@
+import Erdos513.Certificates.ArithmeticA5
+
+#print axioms Erdos513.Certificates.ArithmeticGroupedMoments.mass_eq
+#print axioms Erdos513.Certificates.ArithmeticGroupedMoments.MomentData.read_encl
+#print axioms Erdos513.Certificates.ArithmeticGroupedMoments.MomentData.readMass_eq
+#print axioms Erdos513.Certificates.ArithmeticA5Intervals.factor_eq_reduced
+#print axioms Erdos513.Certificates.ArithmeticA5Intervals.correctionDirection_eq
+#print axioms Erdos513.Certificates.ArithmeticA5Checker.check_sound
+#print axioms Erdos513.Certificates.ArithmeticA5Certificate.Leaf.lower_gt
+#print axioms Erdos513.Certificates.ArithmeticA5Data.radial_cover_checked
+#print axioms Erdos513.Certificates.ArithmeticA5Data.phase_cover_checked
+#print axioms Erdos513.Certificates.ArithmeticA5.exists_rows_lower_gt_radial
+#print axioms Erdos513.Certificates.ArithmeticA5.exists_rows_lower_gt_phase
+#print axioms Erdos513.Certificates.ArithmeticA5.exists_rows_lower_gt

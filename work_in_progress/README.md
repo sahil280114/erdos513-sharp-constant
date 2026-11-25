@@ -1,5 +1,12 @@
 # Unimported development sources
 
+Continuation note: selected A5, mixed-separated, reflection/truncation and integer
+sample sources have now been recovered into `lean/` and checked there. Their
+preserved copies in this directory remain unchanged. See
+[`notes/continuation_20261125.md`](../notes/continuation_20261125.md) and the current
+aggregate verification record for the new proof boundary. The remainder of this
+file describes the supplied checkpoint.
+
 These files preserve work outside the verified aggregate import closure. They are not included in the component-build or whole-project axiom-audit claims in `notes/build_verification.json`. Some may have passed individual builds; others may be unfinished. Consult their module notes and logs. Their inclusion preserves work and does not assert a proof of the full target.
 
 - `work_in_progress/lean/Erdos513/ArithmeticA5.lean`

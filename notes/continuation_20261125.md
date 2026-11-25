@@ -1,0 +1,115 @@
+# Continuation of the supplied checkpoint — 25 November 2026
+
+The universal sharp upper bound remains unproved. No theorem of
+`Erdos513.Target.SharpMaximumTermTheorem` has been added, and no submission has
+been made. The original mathematical attribution and the original/corrected
+paper copies are unchanged.
+
+## New proof endpoints
+
+`ArithmeticLocalizationA5.exists_model` completes the actual-profile A5 stage.
+Starting with a capped bilateral model bounded by a positive radius below one,
+it produces the same model or its one common conjugate, keeps the **original
+cap C**, and proves for every curvature:
+
+- `3/20 < ‖w j‖ ≤ 8/25`;
+- `w j = ‖w j‖ * chi(t)^2` for a parameter `3/5 ≤ t < 19/25`.
+
+The proof uses the recovered complete A5 numerical cover and newly proved
+analytic connections:
+
+- `ArithmeticSectorCorrection`: the linear functional on the actual sector
+  majorizes the modulus, using the existing conic decomposition.
+- `ArithmeticA5Virtual`: the actual reflected depth-two profile satisfies the
+  corrected cap with the exact `3/400` slack.
+- `ArithmeticA5Rows`: exact three-group angular moments and the corrected
+  weighted average.
+- `ArithmeticA5Series`: the six-term expansion and the full infinite-tail bound
+  `(1+R^35) R^10 / (1-R^5)`, including zero central modulus.
+- `ArithmeticA5Analytic.rowLower_le_cap`: every valid original row has its
+  actual semantic lower value at most the cap.
+
+`MixedSeparatedCertificate.separated_integral_comparison` is recovered from
+the preserved development sources and rebuilt. It proves the separated-residue
+integral comparison unconditionally, with all 256 bins checked in the kernel.
+
+`MixedPlateauLength` completes the finite Taylor reversal and plateau-length
+argument. For a strict increase of actual consecutive gaps, it proves
+
+`gap (k+1) * (log(radius (k+2)) - log(radius (k+1))) < log 2500`.
+
+It retains all selected maximum terms exactly in a sufficiently long Taylor
+polynomial, uses the strict cap to control the truncation error, reverses that
+finite polynomial, and applies `PlateauActualKnots.plateau_bound`. Consequently,
+an eventually increasing cofinal knot sequence has a nonsummable reciprocal-gap
+series. The preserved `MixedTaylorTruncation` source needed one elaboration fix:
+explicit types for the point and closed-ball membership in its uniform-series
+bound. The original development copy is retained unchanged.
+
+`MixedGapReductionVerified.bilateral_of_gap_comparisons` incorporates both
+results. The separated comparison and logarithmic-length bound are no longer
+hypotheses. Its remaining substantive premises are exactly:
+
+1. `IncreasingGapReduction.ArithmeticTestComparison`;
+2. `NoLatePeak`;
+3. `NoLateFlatDrop`;
+4. `NoLateRiseFlat`.
+
+The theorem still requires the actual entire function, cofinal knots, strict
+cap and `C^2 < 3`. It preserves that same cap in the resulting bilateral model.
+It is a **conditional reduction**, not the universal upper bound.
+
+`StrictCapKnots.exists_knots_of_liminf_gt` proves the start of the final
+contradiction directly from the original ratio limit inferior. If
+`0 < A < sqrt 3` and `A⁻¹ < Analytic.lowerRatio f`, it constructs cofinal actual
+knots and a positive cap `C < A` with `C^2 < 3`. It does not replace the original
+bounded-ratio limit inferior by a real limsup of an unbounded reciprocal.
+
+`SurrogateNormsIntegerSamples` is also recovered and checked: its integer
+graph/AP/extra sample tests imply bounds on the actual surrogate norms. These
+soundness results do not constitute any new complete S/D box or table.
+
+## Verification and preservation
+
+The supplied 539 source hashes were checked before editing. Of those sources,
+only `lean/Erdos513.lean` changes, by adding imports. All original mathematical
+and supporting Lean proofs remain byte-for-byte unchanged. All eleven source
+files match the original manifest in both preserved source copies.
+
+The fresh aggregate verification completed on 25 November 2026 at 13:02 UTC
+(14:02 Europe/Amsterdam). Lake completed all 4,272 build jobs. The transitive
+axiom scan passed for **33,565 theorem declarations across 602 local modules**;
+only `propext`, `Classical.choice`, and `Quot.sound` occur. The source scan found
+no `sorry`, `admit`, axiom declarations, `native_decide`, or enabled kernel-check
+bypass. Every pinned dependency's actual git revision and tracked-source
+cleanliness were also checked.
+
+The authoritative source hashes and verification results are in
+`build_verification.json`; its `full_sharp_target_proved` field remains **false**.
+The supplied checkpoint is retained in git commit `7bbc1c3`.
+
+Fresh working build logs are under `notes/continuation_build_logs/`; archived
+per-stage build logs were preserved separately and restored to their supplied
+contents. `ContinuationAxioms.lean` prints the new endpoint signatures and
+their transitive axioms independently of the full project scan.
+
+The new bounded build driver limits simultaneous local compilations. Its final
+root build still delegates all freshness and dependency checks to Lake. Python
+drivers use unbuffered verbose logging. The aggregate verifier also checks the
+actual git checkout and tracked-source cleanliness of every locked dependency.
+
+## Remaining route to the full target
+
+Continue at Table A6, followed by A7–A11 and the adjacent-pair K disk. The A5
+model now supplies the actual lower radius and phase window those stages need.
+The full S/D exclusions and the arithmetic-residue eight-term mean estimate
+remain open. Once those are proved, use `StrictCapKnots`, the improved gap
+reduction, final localization, and `PeriodicComparison.localized_bilateral_cap_ge`
+to obtain the universal contradiction. Only then combine the result with
+`ThetaRoot` to prove the complete target.
+
+Original mathematical solution: Will Howe, Grant Huffman, Jensen Kohlmeyer and
+Liam Kruer, Hexagon 2611.00583v1. Reused Lean foundations and interval machinery:
+Tejasvi Singh Tomar, with the existing Apache-2.0 notices. This continuation is
+additional AI-assisted formalization work, not a new claim to the original
+mathematical solution.

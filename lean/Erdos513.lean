@@ -90,3 +90,7 @@ import Erdos513.SurrogateNormsRationalGrid
 import Erdos513.SurrogateNormsCyclicCaps
 import Erdos513.SurrogateNormsSCorner
 import Erdos513.IncreasingGapReduction
+import Erdos513.ArithmeticLocalizationA5
+import Erdos513.MixedGapReductionVerified
+import Erdos513.StrictCapKnots
+import Erdos513.SurrogateNormsIntegerSamples

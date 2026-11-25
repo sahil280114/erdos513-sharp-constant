@@ -2,6 +2,12 @@
 
 **Working status: incomplete formalization. No prize submission has been sent.**
 
+The 25 November continuation completes actual bilateral localization through A5,
+integrates the separated-gap numerical comparison, and proves the reflected
+plateau-length bound and strict-cap knot construction. See
+[`notes/continuation_20261125.md`](notes/continuation_20261125.md) for the exact
+endpoints and remaining proof obligations. The universal upper bound is still open.
+
 This package preserves the original mathematical proof, gives a separate local
 correction, carries forward the independent exact-arithmetic audit, and contains
 genuine Lean proofs of several substantial components. It does not yet contain

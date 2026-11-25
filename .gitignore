@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+lean/.lake/
+lean/.cache/
+lean/toolchain/
+lean/*.olean
+lean/*.ilean
+logs/
+notes/continuation_build_logs/

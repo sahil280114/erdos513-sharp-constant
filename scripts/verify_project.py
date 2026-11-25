@@ -8,6 +8,7 @@ from pathlib import Path
 import datetime
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -86,8 +87,9 @@ def source_integrity():
 
 def run(name, args):
     logfile = LOGS/f'{name}.log'
+    print(f'START {name}: {args}; log={logfile}', flush=True)
     with logfile.open('w') as output:
-        result = subprocess.run([sys.executable, str(LEAN/'run_lake.py'), *args],
+        result = subprocess.run([sys.executable, '-u', str(LEAN/'run_lake.py'), *args],
                                 cwd=LEAN, text=True, stdout=output,
                                 stderr=subprocess.STDOUT)
     if result.returncode:
@@ -98,8 +100,12 @@ def run(name, args):
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True, write_through=True)
+    sys.stderr.reconfigure(line_buffering=True, write_through=True)
+    os.environ['PYTHONUNBUFFERED'] = '1'
     LOGS.mkdir(exist_ok=True)
     paths = import_closure()
+    print(f'Checking source integrity and proof tokens in {len(paths)} local modules.', flush=True)
     initial_hashes = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     for path in paths:
         code = lean_code(path.read_text())
@@ -111,7 +117,8 @@ def main():
             raise RuntimeError(f'Kernel-check bypass in {path}')
     count = source_integrity()
     versionlog = run('lean_version', ['env', 'lean', '--version'])
-    version = versionlog.read_text().strip()
+    version = next((line for line in versionlog.read_text().splitlines()
+                    if line.startswith('Lean (version ')), '')
     if 'version 4.34.0' not in version:
         raise RuntimeError(f'Unexpected Lean version: {version}')
     manifest = json.loads((LEAN/'lake-manifest.json').read_text())
@@ -119,6 +126,22 @@ def main():
     expected = '5ed2965256430c3649e86755f9576b54eca72435'
     if mathlib['rev'] != expected:
         raise RuntimeError('Mathlib revision mismatch')
+    dependency_revisions = {}
+    for package in manifest['packages']:
+        if package['type'] != 'git':
+            raise RuntimeError(f'Unexpected dependency type: {package["name"]}')
+        checkout = LEAN / manifest['packagesDir'] / package['name']
+        revision = subprocess.check_output(
+            ['git', '-C', str(checkout), 'rev-parse', 'HEAD'], text=True).strip()
+        if revision != package['rev']:
+            raise RuntimeError(f'Actual dependency checkout differs from lock: {package["name"]}')
+        dirty = subprocess.check_output(
+            ['git', '-C', str(checkout), 'status', '--porcelain', '--untracked-files=no'],
+            text=True).strip()
+        if dirty:
+            raise RuntimeError(f'Tracked dependency sources modified: {package["name"]}')
+        dependency_revisions[package['name']] = revision
+        print(f'PASS dependency {package["name"]}: {revision}', flush=True)
     run('lean_build', ['build'])
     axlog = run('project_axioms', ['env', 'lean', 'Erdos513/AxiomAudit.lean'])
     match = re.search(r'PASS: audited (\d+) imported project theorem declarations\.', axlog.read_text())
@@ -132,6 +155,7 @@ def main():
         'timestamp_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
         'lean_version': version,
         'mathlib_commit': expected,
+        'verified_dependency_checkouts': dependency_revisions,
         'original_source_files_checked_in_each_copy': count,
         'imported_local_modules': len(paths),
         'imported_project_theorem_declarations_audited': int(match.group(1)),

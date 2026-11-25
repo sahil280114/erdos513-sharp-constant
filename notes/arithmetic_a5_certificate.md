@@ -1,5 +1,13 @@
 # A5: corrected depth-two arithmetic exclusion
 
+## Continuation: actual profiles connected
+
+`ArithmeticA5Analytic.rowLower_le_cap` now proves the full actual-profile
+interpretation, including the corrected depth-two row and infinite tail.
+`ArithmeticLocalizationA5.exists_model` yields `3/20 < ‖w_j‖ ≤ 8/25` and
+`3/5 ≤ t_j < 19/25` while preserving the original cap. See
+`continuation_20261125.md` for verification and remaining A6–K obligations.
+
 ## Completed result
 
 The full A5 numerical stage is compiled and kernel checked. `Erdos513.Certificates.ArithmeticA5.exists_rows_lower_gt_radial` excludes `[1/10,3/20] × [3/5,1]`; `exists_rows_lower_gt_phase` excludes `[3/20,8/25] × [19/25,1]`. The unified theorem `exists_rows_lower_gt` takes the union of these two strips. Each theorem produces an actual original positive row list whose exact corrected three-circle lower value exceeds `85459/50000`.

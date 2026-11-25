@@ -27,6 +27,15 @@ The global modules connect the local mixed inequalities, explicit absence of loc
 
 ## Precisely remaining premises
 
+**Continuation, 25 November 2026:** items 1 and the reflection/length portion
+of item 3 below are now proved. Use
+`MixedGapReductionVerified.bilateral_of_gap_comparisons` for the strengthened
+assembly. Its remaining gap-comparison premises are
+`ArithmeticTestComparison`, `NoLatePeak`, `NoLateFlatDrop`, and
+`NoLateRiseFlat`. The original entry point below remains unchanged as part of
+the supplied checkpoint. See [the continuation record](continuation_20261125.md)
+for the new endpoints and their audit.
+
 1. `MixedSeparatedIntegral.SeparatedIntegralComparison`: the actual normalized integral I(S) satisfies (43/25) I(S) < 2+S/3 for 0≤S≤1. This is the first finite numerical assertion still to discharge.
 2. `IncreasingGapReduction.ArithmeticTestComparison`: the actual eight-term mean inequality for arithmetic residues with sufficiently large relative cyclic order. Its two-variable norm certificate and finite-polygon comparison still need formalization.
 3. Local peak and flat/drop exclusions, finite-window reflection, and the length bound producing reciprocal-gap nonsummability remain explicit in the global assembly. Other branches own the local peak/drop norm tables. This branch will also construct reflection/truncation and the length bound.

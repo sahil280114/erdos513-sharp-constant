@@ -1,6 +1,16 @@
 # Erdős 513 / JSP-000411: Lean formalization handoff
 
-**Checkpoint:** 25 November 2026, 03:01 UTC (last aggregate verification).  
+**Continuation, 25 November 2026:** The actual A5 localization bridge is now
+proved, the separated-residue comparison is integrated, and finite Taylor
+reversal now supplies the increasing-case logarithmic length and reciprocal-gap
+nonsummability bounds. The original-liminf-to-strict-cap knot construction is
+also proved. Read `notes/continuation_20261125.md` for the new endpoints and
+verification record. The universal sharp upper bound is **still unproved**.
+The detailed checkpoint narrative below is retained as provenance; its A5 and
+separated-comparison integration obligations have now been discharged.
+
+**Supplied checkpoint:** 25 November 2026, 03:01 UTC (archived aggregate verification).
+
 **Status:** Partial formalization. The exact lower bound and local comparison are proved; the universal sharp upper bound is not. No prize submission or claim has been sent.
 
 This handoff is intended for a mathematician, Lean developer, or another AI coding agent taking over the existing project. Read it before changing code. The accompanying full ZIP contains the actual source, original paper and tables, correction, independent audit, generated certificates, dependency lock, verification logs, and unfinished work. This Markdown alone is a roadmap, not a substitute for those files.
@@ -54,7 +64,9 @@ The completed weaker endpoint `Erdos513.NumericalLowerBound.B_gt_rational` prove
 
 ## 3. What is already verified
 
-The archive's authoritative aggregate verification record, `notes/build_verification.json`, reports:
+The supplied archive's aggregate verification record reported the following
+at the original checkpoint. The current expanded replay is recorded in
+`notes/build_verification.json` and `notes/continuation_20261125.md`.
 
 | Item | Recorded result |
 |---|---|
@@ -67,7 +79,12 @@ The archive's authoritative aggregate verification record, `notes/build_verifica
 | Full sharp target proved | **False** |
 | Prize submission sent | **False** |
 
-For this handoff, the original ZIP passed its CRC integrity check and all 539 source SHA-256 hashes matched that saved audit record. The original audited files have not been modified. No fresh Lean compilation was performed in the handoff turn; the build results above are the archived verification, not a new replay. The theorem count includes generated certificates and supporting lemmas; it is not a percentage-complete estimate.
+For the supplied handoff, the original ZIP passed its CRC integrity check and
+all 539 source SHA-256 hashes matched that saved audit record. The continuation
+keeps all original mathematical Lean sources unchanged and adds aggregate
+imports. The table above is the archived verification; the continuation record
+describes the fresh replay. The theorem count includes generated certificates
+and supporting lemmas; it is not a percentage-complete estimate.
 
 ### Completed mathematical modules and where to find them
 

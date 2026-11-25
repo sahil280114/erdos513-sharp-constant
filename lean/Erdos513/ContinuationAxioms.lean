@@ -1,0 +1,30 @@
+/- Independent endpoint inspection for the continuation. This file asserts
+no new mathematics and deliberately contains no proof of the sharp target. -/
+import Erdos513.ArithmeticLocalizationA5
+import Erdos513.MixedGapReductionVerified
+import Erdos513.StrictCapKnots
+import Erdos513.SurrogateNormsIntegerSamples
+
+#check Erdos513.ArithmeticLocalizationA5.exists_model
+#check Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons
+#check Erdos513.StrictCapKnots.exists_knots_of_liminf_gt
+
+#print axioms Erdos513.Certificates.ArithmeticA5.exists_rows_lower_gt
+#print axioms Erdos513.MixedSeparatedCertificate.separated_integral_comparison
+#print axioms Erdos513.ArithmeticSectorSupport.norm_le_linearMajorant
+#print axioms Erdos513.ArithmeticA5Virtual.norm_virtualSymmetric_two_corrected
+#print axioms Erdos513.ArithmeticA5Series.norm_virtual_sub_polynomial_le
+#print axioms Erdos513.ArithmeticA5Analytic.rowLower_le_cap
+#print axioms Erdos513.ArithmeticLocalizationA5.exists_model
+#print axioms Erdos513.MixedTaylorTruncation.eventually_strict_cap
+#print axioms Erdos513.MixedPlateauLength.reversed_plateau_bound
+#print axioms Erdos513.MixedPlateauLength.knot_length_bound
+#print axioms Erdos513.MixedPlateauLength.reciprocal_nonsummable
+#print axioms Erdos513.MixedGapReductionVerified.increasing_impossible
+#print axioms Erdos513.MixedGapReductionVerified.eventually_constant_gap
+#print axioms Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons
+#print axioms Erdos513.StrictCapKnots.exists_eventual_cap
+#print axioms Erdos513.StrictCapKnots.exists_knots_of_liminf_gt
+#print axioms Erdos513.SurrogateIntegerSamples.graphCheck_sound
+#print axioms Erdos513.SurrogateIntegerSamples.extraCheck_sound
+#print axioms Erdos513.SurrogateIntegerSamples.apCheck_sound
