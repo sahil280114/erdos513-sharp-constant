@@ -1,0 +1,26 @@
+import Erdos513.Certificates.ArithmeticKCertificate
+
+/- Original K rows and cover: Howe--Huffman--Kohlmeyer--Kruer,
+Hexagon 2611.00583v1. AI-assisted witness generation.
+All proof fields are checked in the Lean kernel. -/
+set_option maxHeartbeats 0
+set_option maxRecDepth 300000
+set_option Elab.async false
+
+namespace Erdos513.Certificates.ArithmeticKData
+open ArithmeticKCertificate ArithmeticGroupedMoments ArithmeticKCoefficients
+open ArithmeticKBounds ArithmeticRows EndpointInterval RationalBoxCover
+
+def leaf0880 : CoverLeaf 80 :=
+  .disk ⟨![(36/125),(519/800),(139/500),(633/1000)],![(149/500),(1329/2000),(36/125),(519/800)]⟩ (by decide +kernel)
+
+def leaf0881 : CoverLeaf 80 :=
+  .order ⟨![(149/500),(519/800),(139/500),(633/1000)],![(77/250),(1329/2000),(36/125),(519/800)]⟩ (by decide +kernel)
+
+def leaf0882 : CoverLeaf 80 :=
+  .order ⟨![(36/125),(519/800),(67/250),(519/800)],![(77/250),(1329/2000),(139/500),(1329/2000)]⟩ (by decide +kernel)
+
+def leaf0883 : CoverLeaf 80 :=
+  .disk ⟨![(36/125),(519/800),(139/500),(519/800)],![(149/500),(1329/2000),(36/125),(1329/2000)]⟩ (by decide +kernel)
+
+end Erdos513.Certificates.ArithmeticKData

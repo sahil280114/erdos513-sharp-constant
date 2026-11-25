@@ -100,3 +100,7 @@ import Erdos513.CurvatureVirtualTail
 import Erdos513.ArithmeticLocalizationA11
 import Erdos513.ArithmeticPairTail
 import Erdos513.ArithmeticChiDerivatives
+import Erdos513.ArithmeticLocalizationK
+import Erdos513.MixedArithmeticComparisonCore
+import Erdos513.ThreeKnotAnchors
+import Erdos513.SurrogateComputedSamples

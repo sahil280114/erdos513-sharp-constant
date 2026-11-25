@@ -119,7 +119,7 @@ files match the original manifest in both preserved source copies.
 
 The latest fresh aggregate verification completed on 25 November 2026.
 The transitive axiom scan passed for
-**47,794 theorem declarations across 790 local modules**;
+**52,691 theorem declarations across 1,195 local modules**;
 only `propext`, `Classical.choice`, and `Quot.sound` occur. The source scan found
 no `sorry`, `admit`, axiom declarations, `native_decide`, or enabled kernel-check
 bypass. Every pinned dependency's actual git revision and tracked-source
@@ -141,11 +141,10 @@ actual git checkout and tracked-source cleanliness of every locked dependency.
 
 ## Remaining route to the full target
 
-Continue with the adjacent-pair K disk. The A11 model now supplies its exact
-lower radius, upper radius, and phase window. All eleven A stages are complete.
-The full S/D exclusions and the arithmetic-residue eight-term mean estimate
+All eleven A stages and the complete adjacent-pair K disk are now proved.
+The full S/D exclusions and the arithmetic-residue eight-term numerical cover
 remain open. Once those are proved, use `StrictCapKnots`, the improved gap
-reduction, final localization, and `PeriodicComparison.localized_bilateral_cap_ge`
+reduction, and `ArithmeticLocalizationK.bilateral_cap_ge`
 to obtain the universal contradiction. Only then combine the result with
 `ThetaRoot` to prove the complete target.
 
@@ -154,3 +153,44 @@ Liam Kruer, Hexagon 2611.00583v1. Reused Lean foundations and interval machinery
 Tejasvi Singh Tomar, with the existing Apache-2.0 notices. This continuation is
 additional AI-assisted formalization work, not a new claim to the original
 mathematical solution.
+
+## Complete K localization and subsequent analytic work
+
+The K build and its final Lake freshness check passed on 25 November 2026.
+`ArithmeticKData.alternative` checks all 395 row tables and the original 1,107
+leaves: 69 order prunes, 103 disk leaves, and 935 comparison leaves. The exact
+rational cover has 2,213 tree nodes. All comparison decisions are ordinary
+kernel reductions at scale `2^80`; the recorded minimum surplus after the
+`10^-9` strictness allowance is
+`2745991690216345269/1208925819614629174706176`.
+
+`ArithmeticPairBridge.rowLower_le_cap` proves the actual interpretation of
+those comparisons, including all nine circles, their infinite tails, and the
+tensor interpolation allowances. `ArithmeticLocalizationK.exists_model`
+preserves the original cap and supplies the final disk at every index, allowing
+one common conjugation. Its `bilateral_cap_ge` applies the previously proved
+spectral theorem without an outstanding localization hypothesis. This completes
+Branch A of the supplied handoff.
+
+The arithmetic mixed-test analytic chain now includes torus convexity, exact
+cube interpolation, directed scalar quadrature, angular Lipschitz control,
+coprime polygon fibers, and gcd reduction of the actual integral.
+`MixedArithmeticComparisonCore.comparison_of_ball_margin` reduces the desired
+`ArithmeticTestComparison` to the uniform torus margin `3/1000`. Proposed
+witnesses cover 192 cubes through 333 vertices with required vertex margin
+`13/1000`. Their build is still running; the full numerical comparison is not
+yet an aggregate theorem.
+
+For S/D, `SurrogateFourierDuality.re_pairing_le` now proves the actual cyclic
+Fourier dual bound. `ThreeKnotProfiles`, `ThreeKnotTransport`,
+`ThreeKnotDuality.actual_margin_nonpos`, and `ThreeKnotAnchors` connect the
+positive maximum-term normalization, exact transport, and all four unit anchors
+to actual consecutive knots. These general analytic results do not replace the
+remaining full S/D table, attenuation, classification, radial, or reversal
+obligations. `SurrogateComputedSamples` supplies proved executable graph, AP,
+and extra sample bounds through the existing integer checkers.
+
+The aggregate replay, source-integrity check, dependency checks, and complete
+transitive axiom audit passed with 1,195 local modules and 52,691 declarations.
+Logs: `notes/continuation_build_logs/aggregate_k_verification.log` and
+`logs/project_axioms.log`. The full target remains unproved.

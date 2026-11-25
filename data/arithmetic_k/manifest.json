@@ -1,0 +1,13 @@
+{
+  "source_sha256": "02c4555d9006187950391b27176f97db21fb3ccbeb377399186922a8498c0067",
+  "row_tables": 395,
+  "leaves": 1107,
+  "counts": {
+    "order": 69,
+    "disk": 103,
+    "comparison": 935
+  },
+  "scale_exponent": 80,
+  "minimum_proposed_surplus": "2745991690216345269/1208925819614629174706176",
+  "status": "kernel checked and included in aggregate verification; full sharp target remains unproved"
+}

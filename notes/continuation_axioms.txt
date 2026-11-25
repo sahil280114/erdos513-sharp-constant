@@ -88,4 +88,18 @@ Erdos513.ArithmeticLocalizationA11.exists_model {w : Erdos513.CurvatureProfiles.
 'Erdos513.ArithmeticPairRows.corrected_row_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos513.ArithmeticPairTail.norm_circle_sub_truncation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos513.ArithmeticChiDerivatives.norm_phaseSecond_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos513.ArithmeticLocalizationK.bilateral_cap_ge {q t y C R : ℝ} {w : Erdos513.CurvatureProfiles.Curvatures}
+  (hbox : Erdos513.Target.parameterBox q t y) (hcritical : Erdos513.Target.criticalEquations q t y) (hR : 0 < R)
+  (hR1 : R < 1) (hw : Erdos513.CurvatureProfiles.boundedBy w R)
+  (hcap : ∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile w k θ‖ ≤ C) (hC : C ≤ Erdos513.ArithmeticPair.cap) :
+  Erdos513.Theta.activeNorm q t ≤ C
+'Erdos513.Certificates.ArithmeticKData.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticPairBridge.rowLower_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationK.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationK.bilateral_cap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedArithmeticComparisonCore.comparison_of_ball_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThreeKnotDuality.actual_margin_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThreeKnotAnchors.norm_pivot_of_known' depends on axioms: [propext, Classical.choice, Quot.sound]
 [run_lake] exit=0

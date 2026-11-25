@@ -10,6 +10,10 @@ import Erdos513.CurvatureVirtualTail
 import Erdos513.ArithmeticLocalizationA11
 import Erdos513.ArithmeticPairTail
 import Erdos513.ArithmeticChiDerivatives
+import Erdos513.ArithmeticLocalizationK
+import Erdos513.MixedArithmeticComparisonCore
+import Erdos513.ThreeKnotAnchors
+import Erdos513.SurrogateComputedSamples
 
 #check Erdos513.ArithmeticLocalizationA5.exists_model
 #check Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons
@@ -49,3 +53,11 @@ import Erdos513.ArithmeticChiDerivatives
 #print axioms Erdos513.ArithmeticPairRows.corrected_row_le_cap
 #print axioms Erdos513.ArithmeticPairTail.norm_circle_sub_truncation_le
 #print axioms Erdos513.ArithmeticChiDerivatives.norm_phaseSecond_le
+#check Erdos513.ArithmeticLocalizationK.bilateral_cap_ge
+#print axioms Erdos513.Certificates.ArithmeticKData.alternative
+#print axioms Erdos513.ArithmeticPairBridge.rowLower_le_cap
+#print axioms Erdos513.ArithmeticLocalizationK.exists_model
+#print axioms Erdos513.ArithmeticLocalizationK.bilateral_cap_ge
+#print axioms Erdos513.MixedArithmeticComparisonCore.comparison_of_ball_margin
+#print axioms Erdos513.ThreeKnotDuality.actual_margin_nonpos
+#print axioms Erdos513.ThreeKnotAnchors.norm_pivot_of_known

@@ -1,6 +1,17 @@
 # Erdős 513 / JSP-000411: Lean formalization handoff
 
-**Continuation, 25 November 2026:** Actual localization is now proved through
+**Latest continuation, 25 November 2026:** Branch A is complete.
+`ArithmeticLocalizationK.bilateral_cap_ge` proves the sharp comparison for
+every capped bounded bilateral model, with no localization premise. All 1,107
+K leaves, the cover, and the actual nine-circle interpretation are checked.
+The fresh aggregate audit passed for 1,195 modules and 52,691 theorem declarations,
+using only `propext`, `Classical.choice`, and `Quot.sound`.
+The arithmetic mixed-test analytic transfer is proved; its full 333-vertex
+numerical build is still running. S/D local exclusions and final assembly remain
+open. The full sharp target is **not proved**. See the newest section of
+`notes/continuation_20261125.md` before the older checkpoint details below.
+
+**Earlier continuation, 25 November 2026:** Actual localization is now proved through
 A11: `0.228 < ‖w_j‖ < 0.308`, `0.633 < t_j < 0.696`, with the original cap retained.
 The separated-residue comparison is integrated, and finite Taylor
 reversal now supplies the increasing-case logarithmic length and reciprocal-gap
