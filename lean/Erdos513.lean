@@ -94,3 +94,6 @@ import Erdos513.ArithmeticLocalizationA5
 import Erdos513.MixedGapReductionVerified
 import Erdos513.StrictCapKnots
 import Erdos513.SurrogateNormsIntegerSamples
+import Erdos513.ArithmeticLocalizationA8
+import Erdos513.CurvatureCorrectedVirtual
+import Erdos513.CurvatureVirtualTail

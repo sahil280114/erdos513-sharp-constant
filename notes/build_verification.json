@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-25T13:02:29.864261+00:00",
+  "timestamp_utc": "2026-11-25T13:20:55.285975+00:00",
   "lean_version": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
   "mathlib_commit": "5ed2965256430c3649e86755f9576b54eca72435",
   "verified_dependency_checkouts": {
@@ -14,8 +14,8 @@
     "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
   },
   "original_source_files_checked_in_each_copy": 11,
-  "imported_local_modules": 602,
-  "imported_project_theorem_declarations_audited": 33565,
+  "imported_local_modules": 668,
+  "imported_project_theorem_declarations_audited": 39995,
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -102,6 +102,22 @@
       "sha256": "3ae42f78136e5f62a2ef60497d178dfbd20574d9d63b71fcb2533f2e50334a08"
     },
     {
+      "path": "lean/Erdos513/ArithmeticA6.lean",
+      "sha256": "462a30fa9bc106266b52b547e2e672ed4a199f32a27e5361aca1bedbb5c1d549"
+    },
+    {
+      "path": "lean/Erdos513/ArithmeticA6Analytic.lean",
+      "sha256": "6e11e9f4989e7df1c7034e0f48637d3278532a01410c7051c028bc1da8d9d515"
+    },
+    {
+      "path": "lean/Erdos513/ArithmeticA6Rows.lean",
+      "sha256": "668f3fca25d7533acfb9fa6a48b34f9c9414eb0a67337b9d6973c7102371bed0"
+    },
+    {
+      "path": "lean/Erdos513/ArithmeticA6Virtual.lean",
+      "sha256": "220467e4c46f1825003ec2cc4a949c66da4898847958d97416f42bb4eac60927"
+    },
+    {
       "path": "lean/Erdos513/ArithmeticCoefficientCurvature.lean",
       "sha256": "aa4cf9dc832cacafd25163783f0c592ab4101a655fe9f1376a2d53513a703c9c"
     },
@@ -136,6 +152,18 @@
     {
       "path": "lean/Erdos513/ArithmeticLocalizationA5.lean",
       "sha256": "ffbca319986279f2a855bd723bcab016bc6e9171a8e6d5f80ca33a5c0004cd9f"
+    },
+    {
+      "path": "lean/Erdos513/ArithmeticLocalizationA6.lean",
+      "sha256": "cfc82ff2142d48dc740c413d254ede0601b9e9f3402b9ae7545907e3dc35d1f3"
+    },
+    {
+      "path": "lean/Erdos513/ArithmeticLocalizationA7.lean",
+      "sha256": "1f48af8dfee51894311d2bbaa0222f33193010097c644289bc446de3779d4df0"
+    },
+    {
+      "path": "lean/Erdos513/ArithmeticLocalizationA8.lean",
+      "sha256": "c50932b849a0f37296617a6c9f311c6ec4083f7ffe4bd89c1b70dd47fe4e2b4b"
     },
     {
       "path": "lean/Erdos513/ArithmeticPhase.lean",
@@ -600,6 +628,234 @@
     {
       "path": "lean/Erdos513/Certificates/ArithmeticA5Moments12.lean",
       "sha256": "b8b596c150ed68ae76d825d179197c960286fc90036b0de9db92ccd8b6ba5f03"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA6.lean",
+      "sha256": "1d8ba77849e57a5ba5aae22344df6a6e73f9e20978c787f34a0f34daf306d318"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA6Certificate.lean",
+      "sha256": "20638a2ace93394ed70c4615720c8ac65397265899e3effff740b1c234ed8939"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA6Checker.lean",
+      "sha256": "c1862cc65d2209c7cdc3acdffcacec9d9885efc9059e6ad8d7893540065db07c"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA6Data.lean",
+      "sha256": "5cdf3e001aac31d8b61e6f8183ac8b9700c8becd2dafd5c16e9d53debf5a11c9"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA6Intervals.lean",
+      "sha256": "11538ac1a5f96ee2d33c36f0db2663ab09d31fe17863a7e3979e50ad54e950f5"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA6Leaves00.lean",
+      "sha256": "7375a1cd5fe4102a6912c408dd4feb7dc380e5357a2797bca1c6264c9a93a346"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA6Moments00.lean",
+      "sha256": "fe5f6dd57d7e7455dc19e27a103b057a1fbf078062b9354d8892c8923dca6b17"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA7.lean",
+      "sha256": "e6f4456cbacfdf695953b30dd3049bac82bfa2cb9f3552776638aeeceb496f67"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA7Data.lean",
+      "sha256": "3e454b89e2bb497228c6517103c4eb52e78f09f584f260d8a395950b58d98071"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA7Leaves00.lean",
+      "sha256": "1490b245eff76e7c5896b5fe3e7bbfce7ee7a899fa1f68b4f28addefc9d2395e"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA7Leaves01.lean",
+      "sha256": "faeb844ff8d61d24c5dd2d57d9b0bd6be72bd0b94e71a34880ca3c20f9a1591d"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA7Moments00.lean",
+      "sha256": "3c79de078659c70256698c2b8535e182c11a2687677a7568838694c12e54716f"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8.lean",
+      "sha256": "4d32767cf8871608b44275dacaa23ace09a38dd7021892334d422a1044585860"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Data.lean",
+      "sha256": "a99a17ecd3cf2e1859a48f5926d8c2917c1b3b83e697e3f6faec426409c9c137"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves00.lean",
+      "sha256": "1dc90da1e66bf2f9c3996f909527cb01341617d2f3cae4aff3810962419e1106"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves01.lean",
+      "sha256": "6227d11d4d4818d295c9f1707a5d18bb2f7036c81bc4442b4cf6a59b4ae37efa"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves02.lean",
+      "sha256": "e1a53adcf5449d5f1d09bc81aafd438688ca8f958bc8992fdccefafb59ab1a40"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves03.lean",
+      "sha256": "c0c970ac82478826b0ae1059f97cbb2a2d9f4ca2f8b6cb6d385d0ca699562925"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves04.lean",
+      "sha256": "70f9ce6ce82411c63977fa6f2caac95724544dcecd0701fd3b4a02affb547c81"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves05.lean",
+      "sha256": "6124bcfae46cfd22ebda75ecd513f1d51e22c29dab8b663d013ee377d0293b0f"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves06.lean",
+      "sha256": "7d7c0b44ace3a74457647577d39e68dd0fda2c5c6c152a57251dd13955a1f29c"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves07.lean",
+      "sha256": "b5183d99474baddabb5e848793718c992809bc94aaa832f5318d2de9a9a419d5"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves08.lean",
+      "sha256": "2057d26385fe39856ceccbbac38c900e3e5244394927244abca49743dc86233f"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves09.lean",
+      "sha256": "0ae971b3871f5d68c773ddf826bcc7ba5780446678d45e5ddf4c987f2c1b2552"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves10.lean",
+      "sha256": "c6bf99aabcef9d0884b102730c002490868462cb08d4267e45891b24fd4a0b6e"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves11.lean",
+      "sha256": "239077579b861061b41a0f02adaab0ec010ed3f3f2cf04bbb9a981f9845607a1"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves12.lean",
+      "sha256": "3268fce187a943242ab21371ed2d85106fd3d449e0e26a375ccc4379d4032234"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves13.lean",
+      "sha256": "5a52209b0e5fe36d6d14cbff99a1f96b1c32165432ab38ef5c5deaba61f244fd"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves14.lean",
+      "sha256": "99ba13c0a9fb6e8dd61acdc1c785317f6a51978af98d1f8363032ff3e9ede514"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves15.lean",
+      "sha256": "37b41b75ea38cf72887b81157ac508dafff3b8c13ddd8261b6c4c1387df353b5"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves16.lean",
+      "sha256": "2be84ee7201d6da83113cc6c5ceda2bc24c1316a45aef0350f78b2c2b3443d97"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves17.lean",
+      "sha256": "fad130f865606abf4ab49b8d1d6fb621d702ab8f4891c44c5ed8e8d74e221109"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves18.lean",
+      "sha256": "59a8fd4b08e0e0896f1609c07b6469465f09552c97a243b77c0874deca475d5f"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves19.lean",
+      "sha256": "0e315d87197ede852373ebdd9bbcea5485490cc886297dc21f5feb1c2d7feaba"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves20.lean",
+      "sha256": "0586d70c61dc25d43677e6199e51c7c78dc2e7b1ec7f9ec9a371c7b6f9c7117d"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves21.lean",
+      "sha256": "3b90dd7077226510e6ea02e370141d4aa01791b4295c94c47dc090bf54d8eee1"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves22.lean",
+      "sha256": "5e4c3fb85fdc27485ce8847d5ca8f31100e1f789a48a26f3d4d2dda73e0c6530"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves23.lean",
+      "sha256": "0558648a4c8f36896584fb1787517ba90b9c6a6212fcf6ebfe93f6621fc49ed5"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves24.lean",
+      "sha256": "b651da8dd835d8d5bdec8cf1e0b4ea8e718381adc5e68bf67ed950c3dcacde28"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves25.lean",
+      "sha256": "80fd375bf7bd011cf1f8651e01747d9a00435b835664100cc96604b8008aa2ed"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves26.lean",
+      "sha256": "6d3645c83d00bdfb683636e4ca05b470fe18765231e277b9ff24079f497b8e04"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Leaves27.lean",
+      "sha256": "cb57c7e2f4043466ac5fe366721a1d30bcc615e75790af4e95ce8a5b03a406e5"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments00.lean",
+      "sha256": "c8ec6c61ef2e26bb81fd4a39d04f8a80dfc5918dddd716bfc85e96d05f80eade"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments01.lean",
+      "sha256": "88ae74959ad28a727d619188324b67905cc0fee0ab4aa38f89481fd317a5fdae"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments02.lean",
+      "sha256": "f8e0040ac14e929ef1c7e9f9dbe13045ae0e9ab0319080b19ba0450d4760f10d"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments03.lean",
+      "sha256": "874b6b652bd1a932ca8e747a569006298219054fc1903395438fce05f18a30f5"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments04.lean",
+      "sha256": "227927de696eeaa069ba8df9c624326e9b70de82ebea370933d0fc6374bbd463"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments05.lean",
+      "sha256": "b3d85c6bb2c051d499eb281d616c940920361e8630c4f27963183660dda9d921"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments06.lean",
+      "sha256": "c65294080de15282a4ff112c98e8ec89b300ca29fffb71297267725623378557"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments07.lean",
+      "sha256": "ccedbd577351aa699fe9eb78932b05f85deff4a540896772728253064771d66c"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments08.lean",
+      "sha256": "fd67ac2e2cc0a7af30f88db633577113be20533901102b286c58c921ed344093"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments09.lean",
+      "sha256": "27569fdb6dbe8d6c287ab7ac94368a810f8ea1e3ddfe018dfc03f92a79d5f94b"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments10.lean",
+      "sha256": "49bdc02970146a5a6c35a6e7036d09cc97b2ab8f785b3e003d488dd776ee6fd5"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments11.lean",
+      "sha256": "a2eb7c3259ffe709f28ba1b679d8d03497d7b4058ecfda966fa52dbc7dec3eef"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments12.lean",
+      "sha256": "3300de8cf777c208bd081ec713b50748f9f213205e4939a8b0efd0e4c18e9157"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments13.lean",
+      "sha256": "040ebe45882db710f2239c020704598d96ef7a9f636326ef163af258b2bbd9ea"
+    },
+    {
+      "path": "lean/Erdos513/Certificates/ArithmeticA8Moments14.lean",
+      "sha256": "6706684ac4a4889791091294f8b6ea68d8f0a771ea317348c66d73b737568b6f"
     },
     {
       "path": "lean/Erdos513/Certificates/ArithmeticGroupedMoments.lean",
@@ -1342,6 +1598,10 @@
       "sha256": "7f869a6faf2a68159629715e09712f1f5a6198ec8936dbe4f0e09ee2dc54228d"
     },
     {
+      "path": "lean/Erdos513/CurvatureCorrectedVirtual.lean",
+      "sha256": "fe21758fbe0b4c588e0f5e4e9e2515bb7b2e475775f51a50410365a60bdc0a61"
+    },
+    {
       "path": "lean/Erdos513/CurvatureFourier.lean",
       "sha256": "e46f1b509babd371a746a1923c857b318bac3c031cac4e633c25f1a60664acb5"
     },
@@ -1436,6 +1696,10 @@
     {
       "path": "lean/Erdos513/CurvatureVariations.lean",
       "sha256": "dc8bc26726449312449fe1d709271e4339c933b2c6d512ccd9cbbf14e341980f"
+    },
+    {
+      "path": "lean/Erdos513/CurvatureVirtualTail.lean",
+      "sha256": "bd7e1935a395cd22bf3b3fbf10846e8bf46469d8f8560aad620b85d7c0e5bd07"
     },
     {
       "path": "lean/Erdos513/CurvatureVirtualTwo.lean",
@@ -2431,7 +2695,7 @@
     },
     {
       "path": "lean/Erdos513.lean",
-      "sha256": "957adde027f13b24f1af7c7796c13009fa1be4b8c122d375d41b723f22aafb65"
+      "sha256": "738fa8c25aec2bb0815a1585695d862e9d05e5166c1041b1bfce039977a92c0b"
     }
   ]
 }

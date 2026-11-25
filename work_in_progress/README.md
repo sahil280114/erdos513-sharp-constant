@@ -1,6 +1,6 @@
 # Unimported development sources
 
-Continuation note: selected A5, mixed-separated, reflection/truncation and integer
+Continuation note: selected A5/A6, mixed-separated, reflection/truncation and integer
 sample sources have now been recovered into `lean/` and checked there. Their
 preserved copies in this directory remain unchanged. See
 [`notes/continuation_20261125.md`](../notes/continuation_20261125.md) and the current

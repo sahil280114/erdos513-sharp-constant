@@ -7,6 +7,27 @@ paper copies are unchanged.
 
 ## New proof endpoints
 
+`ArithmeticLocalizationA8.exists_model` is the strongest completed localization
+endpoint. It keeps the original cap and a single common choice of conjugation,
+and proves `19/100 < ‖w j‖ < 31/100` with phase parameters in
+`(31/50,18/25)`. A6 and A7 successively prove the strict lower radii `17/100`
+and `19/100`. The complete covers check 50, 105, and 1,771 rectangles for
+A6, A7, and A8 respectively. All three use `ArithmeticA6Analytic.rowLower_le_cap`,
+which connects four actual row groups, exact depth-two correction, annular
+supports through product degree six, and the full infinite tail.
+
+A7 covers the entire radial strip by refined rectangles. This gives a direct
+kernel-checked alternative to the source's slope estimate; no boundary-only
+test is substituted for the full strip. The generator is
+`scripts/certificates/generate_arithmetic_a678.py` and its external arithmetic
+only proposes witnesses for `decide +kernel`.
+
+Two general results are also proved for the later stages:
+`CurvatureCorrectedVirtual.norm_virtualSymmetric_le_corrected` gives the exact
+sector correction at every depth satisfying `R^(n+1) ≤ m^n`, and
+`CurvatureVirtualTail.norm_virtual_sub_truncation_le` gives the source allowance
+`2 R^(T_(N-K)) / (1-R^(N+1-K))` for every virtual depth at most K.
+
 `ArithmeticLocalizationA5.exists_model` completes the actual-profile A5 stage.
 Starting with a capped bilateral model bounded by a positive radius below one,
 it produces the same model or its one common conjugate, keeps the **original
@@ -76,9 +97,9 @@ only `lean/Erdos513.lean` changes, by adding imports. All original mathematical
 and supporting Lean proofs remain byte-for-byte unchanged. All eleven source
 files match the original manifest in both preserved source copies.
 
-The fresh aggregate verification completed on 25 November 2026 at 13:02 UTC
-(14:02 Europe/Amsterdam). Lake completed all 4,272 build jobs. The transitive
-axiom scan passed for **33,565 theorem declarations across 602 local modules**;
+The latest fresh aggregate verification completed on 25 November 2026.
+The transitive axiom scan passed for
+**39,995 theorem declarations across 668 local modules**;
 only `propext`, `Classical.choice`, and `Quot.sound` occur. The source scan found
 no `sorry`, `admit`, axiom declarations, `native_decide`, or enabled kernel-check
 bypass. Every pinned dependency's actual git revision and tracked-source
@@ -100,7 +121,7 @@ actual git checkout and tracked-source cleanliness of every locked dependency.
 
 ## Remaining route to the full target
 
-Continue at Table A6, followed by A7–A11 and the adjacent-pair K disk. The A5
+Continue at Table A9, followed by A10–A11 and the adjacent-pair K disk. The A8
 model now supplies the actual lower radius and phase window those stages need.
 The full S/D exclusions and the arithmetic-residue eight-term mean estimate
 remain open. Once those are proved, use `StrictCapKnots`, the improved gap

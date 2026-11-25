@@ -1,13 +1,14 @@
 # Erdős 513 / JSP-000411: Lean formalization handoff
 
-**Continuation, 25 November 2026:** The actual A5 localization bridge is now
-proved, the separated-residue comparison is integrated, and finite Taylor
+**Continuation, 25 November 2026:** Actual localization is now proved through
+A8: `0.19 < ‖w_j‖ < 0.31`, `0.62 < t_j < 0.72`, with the original cap retained.
+The separated-residue comparison is integrated, and finite Taylor
 reversal now supplies the increasing-case logarithmic length and reciprocal-gap
 nonsummability bounds. The original-liminf-to-strict-cap knot construction is
 also proved. Read `notes/continuation_20261125.md` for the new endpoints and
 verification record. The universal sharp upper bound is **still unproved**.
-The detailed checkpoint narrative below is retained as provenance; its A5 and
-separated-comparison integration obligations have now been discharged.
+The detailed checkpoint narrative below is retained as provenance; its A5--A8
+and separated-comparison integration obligations have now been discharged.
 
 **Supplied checkpoint:** 25 November 2026, 03:01 UTC (archived aggregate verification).
 

@@ -1,4 +1,5 @@
 Erdos513/ArithmeticA5.lean
+Erdos513/ArithmeticA6.lean
 Erdos513/Certificates/ArithmeticA5.lean
 Erdos513/Certificates/ArithmeticA5Axioms.lean
 Erdos513/Certificates/ArithmeticA5Certificate.lean
@@ -29,6 +30,9 @@ Erdos513/Certificates/ArithmeticA5Moments09.lean
 Erdos513/Certificates/ArithmeticA5Moments10.lean
 Erdos513/Certificates/ArithmeticA5Moments11.lean
 Erdos513/Certificates/ArithmeticA5Moments12.lean
+Erdos513/Certificates/ArithmeticA6Certificate.lean
+Erdos513/Certificates/ArithmeticA6Checker.lean
+Erdos513/Certificates/ArithmeticA6Intervals.lean
 Erdos513/Certificates/ArithmeticGroupedMoments.lean
 Erdos513/MixedEuclideanQuadrature.lean
 Erdos513/MixedPolynomialReflection.lean

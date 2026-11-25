@@ -1,0 +1,10 @@
+{
+  "source_sha256": "eee92b9a4e19c0b6e88bbff01c77880ee6c970f10b7cb8b20f9b951d25fb347c",
+  "scale_exponent": 80,
+  "row_tables": 8,
+  "source_leaves": 43,
+  "leaves": 50,
+  "maximum_refinement_depth": 1,
+  "minimum_margin_lower": "150212152611848426943/1208925819614629174706176",
+  "status": "proposed witnesses; Lean build required"
+}
