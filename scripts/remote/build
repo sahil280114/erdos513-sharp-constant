@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Push sources, then build Lean modules on the VM:
+#   scripts/remote/build Erdos513.SomeModule [more modules]
+# Prints only errors and the final status; the full log stays on the VM in
+# ~/buildlogs and its path is printed. Set ERDOS_FULL_LOG=1 to print everything.
+. "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+"$(dirname "${BASH_SOURCE[0]}")/push"
+stamp="$(date +%Y%m%d-%H%M%S)-$$"
+ssh "${SSH_OPTS[@]}" "$VM_HOST" "bash -lc '
+  mkdir -p ~/buildlogs; log=~/buildlogs/$stamp.log
+  if [ -z \"${ERDOS_NO_WAIT:-}\" ]; then while tmux has-session -t hold 2>/dev/null || tmux has-session -t full1 2>/dev/null; do sleep 5; done; fi
+  cd ~/$VM_DIR/lean && python3 -u run_lake.py build $* > \$log 2>&1; code=\$?
+  if [ -n \"${ERDOS_FULL_LOG:-}\" ]; then cat \$log; else
+    grep -n -E \"^error|: error|✖|Some required|build failed|exit=\" -A 25 \$log | head -${ERDOS_ERR_LINES:-220}
+  fi
+  echo \"[remote] exit=\$code log=\$log lines=\$(wc -l < \$log)\"; exit \$code'"

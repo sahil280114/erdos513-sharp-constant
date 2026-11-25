@@ -1,5 +1,10 @@
 # Erdős 513 / JSP-000411: Lean formalization handoff
 
+**Stopped at user's request, 25 November 2026, 17:48 Amsterdam:** Read
+[`HANDOVER_NEXT_AGENT.md`](HANDOVER_NEXT_AGENT.md) first for the latest complete
+handover, verified commit, unfinished builds, exact current errors, and next
+steps. All active task builds were stopped. The full target remains unproved.
+
 **Latest continuation, 25 November 2026:** Branch A is complete.
 `ArithmeticLocalizationK.bilateral_cap_ge` proves the sharp comparison for
 every capped bounded bilateral model, with no localization premise. All 1,107

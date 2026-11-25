@@ -8,3 +8,6 @@ lean/*.olean
 lean/*.ilean
 logs/
 notes/continuation_build_logs/
+
+# Remote build VM connection details (never commit)
+scripts/remote/vm.env

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Run a command on the build VM:  scripts/remote/vm 'nproc'
+. "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+exec ssh "${SSH_OPTS[@]}" "$VM_HOST" "$@"

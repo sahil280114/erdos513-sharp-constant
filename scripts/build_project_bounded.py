@@ -75,6 +75,7 @@ def main():
     sorter.prepare()
     logging.info("Prebuilding %d local modules with %d workers", len(graph), args.workers)
     completed = 0
+    rebuilt = set()
     ready = []
     active = {}
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -84,7 +85,14 @@ def main():
             while ready and len(active) < args.workers:
                 module = ready.pop()
                 artifact = LEAN / ".lake/build/lib/lean" / (module.replace(".", "/") + ".olean")
-                if artifact.is_file():
+                source = LEAN / (module.replace(".", "/") + ".lean")
+                needs_refresh = (not artifact.is_file() or
+                                 source.stat().st_mtime_ns > artifact.stat().st_mtime_ns or
+                                 any((LEAN / ".lake/build/lib/lean" /
+                                      (dep.replace(".", "/") + ".olean")).stat().st_mtime_ns >
+                                     artifact.stat().st_mtime_ns for dep in graph[module]) or
+                                 bool(graph[module] & rebuilt))
+                if not needs_refresh:
                     # This is only a prebuild optimization. The final root build
                     # delegates freshness and transitive dependency checks to Lake.
                     logging.debug("EXISTING %s; deferred to final Lake validation", module)
@@ -100,6 +108,7 @@ def main():
             for future in finished:
                 module = active.pop(future)
                 future.result()
+                rebuilt.add(module)
                 sorter.done(module)
                 completed += 1
                 logging.info("Progress: %d/%d local modules", completed, len(graph))

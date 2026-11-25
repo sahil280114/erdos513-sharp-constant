@@ -1,5 +1,5 @@
-[run_lake] cwd=/Users/sahilchaudhary/Downloads/erdos513_original_correction_lean/lean
-[run_lake] /Users/sahilchaudhary/.elan/bin/lake env lean Erdos513/ContinuationAxioms.lean
+[run_lake] cwd=/home/ubuntu/erdos513/lean
+[run_lake] /home/ubuntu/.elan/bin/lake env lean Erdos513/ContinuationAxioms.lean
 Erdos513.ArithmeticLocalizationA5.exists_model {w : Erdos513.CurvatureProfiles.Curvatures} {R C : ℝ} (hR : 0 < R)
   (hR1 : R < 1) (hw : Erdos513.CurvatureProfiles.boundedBy w R)
   (hcap : ∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile w k θ‖ ≤ C) (hC : C ≤ Erdos513.ArithmeticA5.cap) :
@@ -102,4 +102,18 @@ Erdos513.ArithmeticLocalizationK.bilateral_cap_ge {q t y C R : ℝ} {w : Erdos51
  Quot.sound]
 'Erdos513.ThreeKnotDuality.actual_margin_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos513.ThreeKnotAnchors.norm_pivot_of_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos513.FinalAssembly.sharp_of_exclusions : Erdos513.PeakExclusion →
+  Erdos513.DropExclusion → Erdos513.RiseFlatExclusion → Erdos513.Target.SharpMaximumTermTheorem
+Erdos513.riseFlat_of_drop : Erdos513.DropExclusion → Erdos513.RiseFlatExclusion
+'Erdos513.MixedArithmeticComparison.arithmetic_test_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.FinalAssembly.sharp_of_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.riseFlat_of_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.LocalKnots.exists_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.LocalKnotsDuality.attenuated_margin_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.SurrogateDCornerFast.FastData.margin_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 [run_lake] exit=0
+AXIOMS_EXIT=0

@@ -104,3 +104,13 @@ import Erdos513.ArithmeticLocalizationK
 import Erdos513.MixedArithmeticComparisonCore
 import Erdos513.ThreeKnotAnchors
 import Erdos513.SurrogateComputedSamples
+import Erdos513.SurrogateTensorRemainder
+import Erdos513.Certificates.SurrogateDCornerFast
+import Erdos513.DropParameters
+import Erdos513.PeakTailDefs
+import Erdos513.LocalKnotsDuality
+import Erdos513.LocalKnotsReversal
+import Erdos513.LocalKnotsReversalSymmetry
+import Erdos513.LocalKnotsReversalCoefficients
+import Erdos513.PeakWeightedIdentity
+import Erdos513.FinalAssembly

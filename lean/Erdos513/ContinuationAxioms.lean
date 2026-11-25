@@ -14,6 +14,10 @@ import Erdos513.ArithmeticLocalizationK
 import Erdos513.MixedArithmeticComparisonCore
 import Erdos513.ThreeKnotAnchors
 import Erdos513.SurrogateComputedSamples
+import Erdos513.FinalAssembly
+import Erdos513.LocalKnotsReversal
+import Erdos513.LocalKnotsDuality
+import Erdos513.Certificates.SurrogateDCornerFast
 
 #check Erdos513.ArithmeticLocalizationA5.exists_model
 #check Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons
@@ -61,3 +65,14 @@ import Erdos513.SurrogateComputedSamples
 #print axioms Erdos513.MixedArithmeticComparisonCore.comparison_of_ball_margin
 #print axioms Erdos513.ThreeKnotDuality.actual_margin_nonpos
 #print axioms Erdos513.ThreeKnotAnchors.norm_pivot_of_known
+
+-- 25 November 2026 push: arithmetic comparison closed, final assembly conditional
+-- on the Section 9/10 exclusions only, reversal, local duality.
+#check @Erdos513.FinalAssembly.sharp_of_exclusions
+#check @Erdos513.riseFlat_of_drop
+#print axioms Erdos513.MixedArithmeticComparison.arithmetic_test_comparison
+#print axioms Erdos513.FinalAssembly.sharp_of_exclusions
+#print axioms Erdos513.riseFlat_of_drop
+#print axioms Erdos513.LocalKnots.exists_reversed
+#print axioms Erdos513.LocalKnotsDuality.attenuated_margin_nonpos
+#print axioms Erdos513.Certificates.SurrogateDCornerFast.FastData.margin_lower

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Copy one file from the build VM:  scripts/remote/pull <remote path> <local path>
+. "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+scp -q "${SSH_OPTS[@]}" "$VM_HOST:$1" "$2"
