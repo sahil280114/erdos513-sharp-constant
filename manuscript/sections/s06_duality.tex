@@ -66,17 +66,6 @@ integer radial model \(m=h\lambda\) is an integer, and the formulas
 the ninth peak model. An angular rotation and unit factors on the components
 can fix the phases of independent anchors.
 
-\begin{leanremark}\raggedright
-The normalized coefficients and profiles are
-\lean{ThreeKnotProfiles.coefficient} and \lean{ThreeKnotProfiles.profile}, with
-the cap \lean{ThreeKnotProfiles.profile_cap} and the anchors
-\lean{ThreeKnotProfiles.anchor_unit}. The factors \eqref{s06:eq-transport} with
-\(h=E\) are \lean{ThreeKnotTransport.factors} and \lean{ThreeKnotTransport.pivot},
-and the transport identity is \lean{ThreeKnotTransport.actual_transport}
-(for three knots of a knot sequence) and
-\lean{LocalKnotsDuality.actual_transport} (for a
-\lean{LocalKnots} configuration).
-\end{leanremark}
 
 \subsection{Cyclic majorants and duality}\label{s06:sub-dual}
 
@@ -130,17 +119,6 @@ fiber \(\theta+2\pi k/D\), \(k\in\Z/D\): \(z=e^{iD\theta}\) is fixed and
 The cap applies to the real part of the pairing between the full function and
 the finite test, so unselected Fourier modes simply carry zero test weight.
 
-\begin{leanremark}\raggedright
-The cyclic majorant property is \lean{SurrogateFourierDuality.CyclicCap}; the
-fiber bound and the dual inequality are
-\lean{SurrogateFourierDuality.fiber_le} and
-\lean{SurrogateFourierDuality.re_pairing_le}. The attenuated knotwise
-version is \lean{LocalKnotsDuality.attenuated_re_pairing_le}. Magnitude
-norms are the structure \lean{SurrogateNorms.MagnitudeNorm} (file
-\lean{SurrogateNormsLift.lean}), with \lean{MagnitudeNorm.complex_add_le},
-\lean{MagnitudeNorm.complex_phase} and
-\lean{MagnitudeNorm.abs_complex_sub_le_euclidean}.
-\end{leanremark}
 
 \subsection{Transported tests}\label{s06:sub-tests}
 
@@ -176,18 +154,6 @@ Lemma~\ref{s06:lem-transport} and the two rules above, the sum of the left
 sides is exactly \(N\).
 \end{proof}
 
-\begin{leanremark}\raggedright
-The column rules are \lean{SurrogateTransport.cancelColumn_pairing} and
-\lean{SurrogateTransport.knownColumn_pairing}, combined in
-\lean{SurrogateTransport.testRows_pairing} and
-\lean{SurrogateTransport.transported_margin_nonpos}. For actual
-three-knot configurations the margin inequality is
-\lean{ThreeKnotDuality.actual_margin_nonpos} and
-\lean{LocalKnotsDuality.actual_margin_nonpos}, and the attenuated form
-is \lean{LocalKnotsDuality.attenuated_margin_nonpos}. The canonical
-anchor phases are \lean{LocalKnotsDuality.canonicalPhase} and
-\lean{ThreeKnotAnchors.canonicalPhase}.
-\end{leanremark}
 
 \subsection{The square-root loss}\label{s06:sub-jensen}
 
@@ -238,23 +204,15 @@ which follows from
 \(256(\text{quintic}-\sigma)=(\sigma-1)^6(7\sigma^4+42\sigma^3+102\sigma^2+122\sigma+63)\).
 \end{proof}
 
-Howe et al.\ prove convexity of \(H\) by differentiation and the quintic bound
-on \([-1,1]\) from the sign of the sixth derivative. The algebraic identities
-above are the route checked in Lean, and they give the bounds on all of
-\([-1,\infty)\).
+These algebraic proofs of the convexity of \(H\) and of the quintic bound,
+valid on all of \([-1,\infty)\), are the argument of this work and differ from
+\cite[Section~8.1]{HHKK}.
 
-\begin{leanremark}\raggedright
-\lean{CyclicLoss.lossFactor} is \(H\). The identity, monotonicity, tangent
-bound and convexity are \lean{CyclicLoss.sqrt_loss_identity},
-\lean{CyclicLoss.lossFactor_antitone}, \lean{CyclicLoss.lossFactor_tangent_lower}
-and \lean{CyclicLoss.lossFactor_convexOn}. The two inequalities
-\eqref{s06:eq-jens} are \lean{CyclicLoss.weighted_jensen_loss} and
-\lean{CyclicLoss.weighted_cubic_loss}. The polynomial bounds are
-\lean{CyclicLoss.sqrt_le_cubic} and \lean{CyclicLoss.sqrt_le_quintic}, and the
-quintic loss is \lean{CyclicLoss.weighted_quintic_loss}.
-\end{leanremark}
 
 \subsection{Two residues}\label{s06:sub-two}
+
+All quotient corrections in the cyclic estimates below are defined to be
+zero when \(S=0\); in that case every coefficient and the scalar test vanish.
 
 For two residues \(r_0,r_1\) let \(o\) be the additive order of \(r_1-r_0\)
 (the \emph{relative order}), \(X=|p_0|^2\), \(Y=|p_1|^2\), \(S=X+Y\). Define
@@ -274,7 +232,7 @@ take \(S=1\). Then \(Z=2\Re(\alpha\phi)\) with \(\alpha=\bar p_0p_1\),
 \(|\alpha|^2=XY\le1/4\), and \(\phi=\chi(r_1k)\), whose powers \(\phi^m\) have mean
 zero for \(1\le m<o\). From \((2\Re u)^2=2\Re u^2+2|u|^2\),
 \((2\Re u)^3=2\Re u^3+6|u|^2\Re u\) and \((2\Re u)^4=2\Re u^4+8|u|^2\Re u^2+6|u|^4\),
-we get \(v_2=2XY\) for \(o\ge3\), \(m_3=2\langle\Re(\alpha\phi)^3\rangle\le2|\alpha|^3\)
+we get \(v_2=2XY\) for \(o\ge3\), \(m_3=2\langle\Re((\alpha\phi)^3)\rangle\le2|\alpha|^3\)
 for \(o\ge3\), \(m_3=0\) for \(o\ge4\), and \(m_4=6X^2Y^2\), \(m_5=0\) for \(o\ge6\).
 For \(o=2\) the Euclidean bound follows from \(\langle\sqrt{1+Z}\rangle\le\sqrt{1+\langle Z\rangle}\).
 For \(o\ge3\), \(m_3/v_2\le|\alpha|\le1/2\), so \eqref{s06:eq-jens} gives loss at
@@ -283,17 +241,6 @@ bound gives \(v_2/8=XY/4\). For \(o\ge6\) the quintic bound gives
 \(XY/4+5\cdot6X^2Y^2/128=XY/4+15X^2Y^2/64\).
 \end{proof}
 
-\begin{leanremark}\raggedright
-\lean{CyclicTwoBounds.cyclic_two_residue_euclidean_bound},
-\lean{CyclicTwoBounds.cyclic_two_residue_fifth_bound},
-\lean{CyclicTwoBounds.cyclic_two_residue_quarter_bound} and
-\lean{CyclicMoments.cyclic_two_residue_extra_bound} (the last via
-\lean{CyclicLoss.two_component_moment_loss}). As cyclic majorants of the
-corresponding magnitude norms they are
-\lean{SurrogateCyclicCaps.two_fifth_cap}, \lean{SurrogateCyclicCaps.two_quarter_cap}
-and \lean{SurrogateCyclicCaps.two_extra_cap}; the Euclidean case is
-\lean{SurrogateCyclicCaps.euclidean_cap}.
-\end{leanremark}
 
 \subsection{Three residues}\label{s06:sub-three}
 
@@ -335,8 +282,9 @@ Take \(S=1\). The harmonics are \(U=p_1\bar p_0\), \(V=p_2\bar p_1\) and
 \(W=p_2\bar p_0\) at frequencies \(1,2,3\). Frequencies through degree three are
 at most \(9<10\), so \(v_2=2(AB+BC+AC)\). The constant cubic products come from
 \(1+2-3=0\), contributing \(12\Re(UV\bar W)=12ABC\), and from \(1+1-2=0\),
-contributing \(6\Re(U^2\bar V)\le6AB\sqrt{BC}\). With \(u_0=\sqrt{B/C}\) and
-\(v_0=C/A\),
+contributing \(6\Re(U^2\bar V)\le6AB\sqrt{BC}\). If \(A=0\) or \(C=0\),
+this gives \(m_3=0\le(17/16)v_2\) directly. Otherwise \(A,C>0\), and with
+\(u_0=\sqrt{B/C}\) and \(v_0=C/A\),
 \[
 \frac{m_3}{v_2}\le\frac{3u_0^2(u_0+2)v_0}{(1+(1+u_0^2)v_0)(1+u_0^2+u_0^2v_0)}
 \le\frac{3u_0^2(u_0+2)}{(1+u_0+u_0^2)^2}\le\frac{17}{16}.
@@ -352,14 +300,15 @@ Q(s)=\begin{cases}
 17s^4+54(s-\tfrac12)^3+96(s-\tfrac12)^2+\tfrac{51}2(s-\tfrac12)+\tfrac92,&s\ge\tfrac12,
 \end{cases}
 \]
-each summand being nonnegative on its interval. Finally
+each summand being nonnegative on its interval. Thus in all cases
+\(m_3\le(17/16)v_2\). Finally
 \(H(17/16)\ge\frac1{2(1+23/16)^2}=\frac{128}{1521}\ge\frac{21}{250}\) (as
 \(\sqrt{33/16}\le23/16\)), so \eqref{s06:eq-jens} gives loss at least
 \(\frac{21}{250}v_2=\frac{21}{125}(AB+AC+BC)\).
 \end{proof}
 
-The paper argues the second inequality by convexity of the cubic part and a
-tangent at \(s=1/3\); the three explicit decompositions are the Lean route.
+The three explicit decompositions of \(Q\) are the argument of this work; they
+differ from the proof of this step in \cite[Section~8.1]{HHKK}.
 In the peak exclusion the sparse estimate is applied to triples
 \(\{0,u,v\}\) with \(u+2v\equiv0\). The corrected residue classification
 (see the section on the peak exclusion and the account of the correction)
@@ -374,6 +323,10 @@ Let \(u,v\in\Z/N\) admit no relation \(mu+nv=0\) with \((m,n)\ne(0,0)\) and
 \sqrt S-\frac{21}{125}\cdot\frac{|p|^2|q|^2+|p|^2|t|^2+|q|^2|t|^2}{S^{3/2}} .
 \]
 \end{theorem}
+
+The estimate is stated in \cite[Section~8.1]{HHKK}; in the following proof the
+moment ratio is bounded through the sparse ratio bound \(17/16\), which differs
+from the argument given there.
 
 \begin{proof}
 By homogeneity take \(S=1\), and put \(A=|p|^2\), \(B=|q|^2\), \(C=|t|^2\).
@@ -392,8 +345,12 @@ over \(\Z/N\); so does \(Z\) itself. Hence
 \[
 v_2=2(AB+AC+BC),\qquad m_3=12\Re(\alpha\gamma\bar\beta)=12ABC,
 \]
-because \(\alpha\gamma\bar\beta=|p|^2|q|^2|t|^2\). From
-\(9ABC\le(AB+AC+BC)(A+B+C)\) we get \(m_3\le\frac23v_2\le\frac{17}{16}v_2\).
+because \(\alpha\gamma\bar\beta=|p|^2|q|^2|t|^2\). The identity
+\[
+(AB+AC+BC)(A+B+C)-9ABC
+=A(B-C)^2+B(A-C)^2+C(A-B)^2\ge0
+\]
+and \(A+B+C=1\) give \(m_3\le\frac23v_2\le\frac{17}{16}v_2\).
 Since \(H\) is decreasing, \eqref{s06:eq-jens} gives
 \(1-\frac1N\sum_k\sqrt{1+Z}\ge v_2H(17/16)\ge\frac{21}{250}v_2\) (with the case
 \(v_2=0\) trivial), which is the claim.
@@ -410,10 +367,10 @@ with \(S=|p|^2+|q|^2+|t|^2\),
 \end{theorem}
 
 This is the norm \(\Psi_{1/5,\mathcal G}\) whose edge set is the two pairs
-containing the distinguished coefficient \(p\). Howe et al.\ phrase the
-hypothesis as: the samples are \(p_0+(p_1+\delta p_2)\chi\), with \(\delta\) a root
-of order \(o\) and, conditionally on \(\delta\), \(\chi\) on a rotated polygon of
-order at least \(4\). Step~1 below is the form checked in Lean.
+containing the distinguished coefficient \(p\). The statement is that of
+\cite[Section~8.1]{HHKK}; the proof below, by shift invariance and a
+homogeneous quintic, is the argument of this work and differs from the one
+given there.
 
 \begin{proof}
 Put \(u=r_1-r_0\), \(w=r_2-r_1\), \(\phi_k=\chi(uk)\), \(\delta_k=\chi(wk)\).
@@ -445,22 +402,41 @@ Using the expansions of \((2\Re u)^2\) and \((2\Re u)^3\),
 \[
 v_2=X+J,\qquad m_3=6AJ,\qquad X:=2A(1-A).
 \]
-We claim \(v_2H(m_3/v_2)\ge X/10=A(1-A)/5\). The hypothesis \(J\le(1-A)^2\) is
-equivalent to \(A(X+2J)\le X\). Using \(\sqrt{1+t}\le1+t/2\), it suffices that
+We claim \(v_2H(m_3/v_2)\ge X/10=A(1-A)/5\). Multiplying
+\(J\le(1-A)^2\) by \(2A\ge0\) gives \(A(X+2J)\le X\).
+For \(v_2>0\), using \(\sqrt{1+t}\le1+t/2\) for \(t\ge0\), it suffices that
 \(\frac X{10}\bigl(4+\frac{6AJ}{X+J}\bigr)^2\le2(X+J)\), i.e.
 \[
 X\bigl(2(X+J)+3AJ\bigr)^2\le5(X+J)^3 .
 \]
-Substituting the bound \(A\le X/(X+2J)\) and clearing denominators, this reduces
-to the homogeneous quintic inequality
+To prove this without dividing by \(X\), put \(W=X+2J\). The preceding bound gives
+\[
+\bigl(2(X+J)+3AJ\bigr)W\le2(X+J)W+3JX.
+\]
+Both sides are nonnegative, and the exact identity
+\[
+\begin{split}
+5(X+J)^3W^2-X\bigl(2(X+J)W+3JX\bigr)^2
+={}&X^5-X^4J-2X^3J^2\\
+&+53X^2J^3+64XJ^4+20J^5
+\end{split}
+\]
+reduces the claim, after cancellation of \(W^2>0\), to the homogeneous quintic inequality
 \[
 X^5-X^4J-2X^3J^2+53X^2J^3+64XJ^4+20J^5\ge0\qquad(X,J\ge0),
 \]
-which with \(t=J/X\) is \(1-t-2t^2+53t^3+64t^4+20t^5\ge0\). This holds since
-\(1-t-2t^2=(1-2t)(1+t)\ge0\) on \([0,1/2]\) and \(53t^3\ge t+2t^2\) for \(t\ge1/2\).
-(Howe et al.\ write the same computation with \(t=J/(2A(1-A))\) and
-\(D=(1+t)(1+2t)\), via the identity \((1+5t)D^2-12tD-9t^2=1-t-2t^2+53t^3+64t^4+20t^5\).)
-If \(v_2=0\) the claim follows from Jensen without correction.
+Its left side has the following two exact nonnegative decompositions:
+\[
+\begin{cases}
+X^3(X-2J)(X+J)+53X^2J^3+64XJ^4+20J^5,&2J\le X,\\
+X^5+X^2J\bigl((2J-X)(X+4J)+45J^2\bigr)+64XJ^4+20J^5,&X\le2J.
+\end{cases}
+\]
+Thus the inequality holds also when \(X=0\). If \(W=0\), then \(X=J=0\) and the
+polynomial inequality is immediate.
+If \(v_2=0\) (which happens exactly when \(X=J=0\)) the loss is nonnegative
+by Jensen and the claim \(A(1-A)/5\le0\) holds trivially, since then
+\(A\in\{0,1\}\).
 
 \emph{Step 3 (order three).} Here \(\delta^3=1\) and \(\langle\delta\rangle=\langle\delta^2\rangle=0\). Then
 \(\langle\Delta\rangle=0\), \(\langle\Delta^2\rangle=2|\gamma|^2=2BC\),
@@ -476,45 +452,6 @@ bound \((1-A)(55A^2-54A+15)/320\ge0\), the quadratic having negative
 discriminant. Homogeneity removes the normalization \(S=1\).
 \end{proof}
 
-\begin{leanremark}\raggedright
-Progressions: \lean{CyclicAPMoments.cyclic_ap_residue_bound} and
-\lean{CyclicAPMoments.cyclic_translated_ap_residue_bound}
-(\lean{SurrogateCyclicCaps.ap_cap}). Sparse triples:
-\lean{CyclicSparseMoments.cyclic_sparse_residue_bound}, with the ratio
-inequality and \(H(17/16)\ge21/250\) in \lean{CyclicComparisons.lean}
-(\lean{CyclicComparisons.weighted_loss_of_sparse_moment_bound}). The connection to
-the corrected classification is
-\lean{CyclicSparseMoments.corrected_same_sign_residue_bound}
-(\lean{SurrogateCyclicCaps.corrected_all_pairs_cap}).
-
-Relation-free triples: the statement is the proposition
-\lean{CyclicPeakEstimates.RelationFreeEstimate}, proved without hypotheses as
-\lean{CyclicRelationFree.relationFreeEstimate}. The steps are
-\lean{CyclicRelationFreeMoments.weighted_two_phase_moments} (the moments),
-\lean{CyclicRelationFreeMoments.triangle_cubic_bound} (\(12ABC\le\frac{17}{16}v_2\)),
-\lean{CyclicRelationFreeMoments.weighted_relation_free_mean_bound} and
-\lean{CyclicRelationFree.cyclic_relation_free_mean_bound}; homogenization is
-\lean{CyclicPeakBasic.homogenize_three}. The Lean proof uses the constant
-\(17/16\) of the sparse case in place of the paper's \(2/3\); both give
-\(21/125\).
-
-Two-edge estimate: the statement is \lean{CyclicPeakEstimates.TwoEdgeEstimate},
-proved without hypotheses as \lean{CyclicTwoEdge.twoEdgeEstimate} (via
-\lean{CyclicTwoEdge.normalized_bound}). Step~1 is
-\lean{CyclicTwoEdgeShift.shift_vanish} and
-\lean{CyclicTwoEdgeMoments.weighted_two_edge_moments}; Step~2 is
-\lean{CyclicTwoEdgeOrderTwo.weighted_order_two} with
-\lean{CyclicTwoEdgeAlgebra.quintic_nonneg} and
-\lean{CyclicTwoEdgeAlgebra.order_two_loss}; Step~3 is
-\lean{CyclicTwoEdgeOrderThree.weighted_order_three} with
-\lean{CyclicTwoEdgeAlgebra.order_three_loss}. \emph{Deviations from the paper's
-wording (same statement):} the polygon condition is replaced by the
-shift-invariance argument of Step~1, and order two is proved with the
-homogeneous quintic instead of the variable \(t\), the cases \(A=0,1\) being
-the branch \(v_2=0\). Both estimates enter the peak exclusion through
-\lean{ResidueClassGap.gap_classification}, and as cyclic majorants through
-\lean{CyclicPeakCaps.cap3_relationFree} and \lean{CyclicPeakCaps.cap3_star}.
-\end{leanremark}
 
 \subsection{Norm properties}\label{s06:sub-norms}
 
@@ -566,43 +503,38 @@ so the tangent Hessian is at least \(1+3P-\frac{15}{16}>0\). For monotonicity, u
 \(z^2\le S\), \(x^2\le S\), \((y-z)_+\le y\) in the \(y\)-derivative
 (\(\partial_y\Psi\ge(1-\frac12-\frac18)y/\sqrt S\)); interchange \(y,z\) for the last.
 
-\emph{The extra two-component norm.} On real magnitudes,
+\emph{The extra two-component norm.} The following direct proof is the
+argument of this work and differs from \cite[Section~8.1]{HHKK}. On real
+magnitudes \((x,y)\ne(0,0)\), with \(S=x^2+y^2\),
 \[
-\Psi^{(2)}_{1/4,15/64}(x,y)=\Bigl\langle|x\cos t+y\sin t|\cdot\frac{\pi}{16384}
-\bigl(7891-4740\cos4t+945\cos8t\bigr)\Bigr\rangle_t .
+\Psi^{(2)}_{1/4,15/64}(x,y)=\sqrt S-\frac{x^2y^2}{4S^{3/2}}-\frac{15x^4y^4}{64S^{7/2}}
 \]
-Indeed the integrals of \(|\cos t|\) times \(1,\cos4t,\cos8t\) over a period are
-\(4,-4/15,-4/63\), so in polar coordinates \((x,y)=\sqrt S(\cos\vartheta,\sin\vartheta)\)
-the right side is \(\sqrt S(7891+316\cos4\vartheta-15\cos8\vartheta)/8192\). The
-left side has the same value, by \(x^2y^2/S^2=(1-\cos4\vartheta)/8\). The density
-is positive (its minimum over \(\cos4t\in[-1,1]\) is \(4096\cdot\pi/16384\)) and
-invariant under coordinate reflections. Hence the function is a positive
-average of the convex functions \(|x\cos t+y\sin t|\), and it is symmetric
-under reflections, which gives convexity and coordinatewise monotonicity.
+is smooth, and differentiation followed by clearing denominators gives, for
+every direction \((u,v)\in\R^2\), the exact identity
+\[
+\begin{aligned}
+&\frac{\dd^2}{\dd\tau^2}\Psi^{(2)}_{1/4,15/64}(x+\tau u,y+\tau v)\Big|_{\tau=0}\\
+&\qquad=\frac{(xv-yu)^2\bigl(32x^8+188x^6y^2+1257x^4y^4+188x^2y^6+32y^8\bigr)}{64\,S^{11/2}}\ge0 .
+\end{aligned}
+\]
+The formula defines a continuous function on all of \(\R^2\) (with value \(0\)
+at the origin, since \(\frac12\sqrt S\le\Psi^{(2)}_{1/4,15/64}\le\sqrt S\)), smooth on
+\(\R^2\setminus\{0\}\) with positive semidefinite Hessian there. For two points
+of the nonnegative orthant that are not both zero, every interior point of
+their segment has positive squared norm: a positive convex combination of
+nonnegative coordinates can vanish only if both endpoints vanish. The
+restriction to this segment therefore has nonnegative second derivative in
+its interior and is continuous on the closed segment, so it is convex.
+The segment with both endpoints zero is trivial. This proves convexity on
+the orthant, including its boundary.
+The gradient is
+\[
+\partial_x\Psi^{(2)}_{1/4,15/64}=\frac{x\bigl(64x^8+272x^6y^2+429x^4y^4+148x^2y^6+32y^8\bigr)}{64\,S^{9/2}},
+\]
+and \(\partial_y\) is obtained by exchanging \(x\) and \(y\); both are nonnegative on
+the orthant, which gives coordinatewise monotonicity.
 \end{proof}
 
-\begin{leanremark}\raggedright
-Graph norms (for any kernel with entries in \([0,1]\) and \(0\le\eta\le1/4\)):
-\lean{SurrogateNorms.convexOn_surrogate}, \lean{SurrogateNorms.monotoneOn_surrogate},
-\lean{SurrogateNorms.complexSurrogate_add_le},
-\lean{SurrogateNorms.convexOn_complexSurrogate},
-\lean{SurrogateNorms.abs_complexSurrogate_sub_le_euclidean}, packaged as
-\lean{SurrogateNorms.graphMagnitudeNorm}; the tangent Hessian bound is
-\lean{SurrogateNorms.quarticD2_le_tangent}. Progressions:
-\lean{SurrogateNorms.apPD2_le} (the \(15/16\) bound above),
-\lean{SurrogateNorms.convexOn_ap}, \lean{SurrogateNorms.monotoneOn_ap},
-\lean{SurrogateNorms.apMagnitudeNorm} and \lean{SurrogateNorms.ap_norm_properties}.
-Extra norm: \lean{SurrogateNorms.convexOn_extra},
-\lean{SurrogateNorms.monotoneOn_extra}, \lean{SurrogateNorms.extraMagnitudeNorm}
-and \lean{SurrogateNorms.extra_norm_properties}. \emph{Deviation:} for the extra
-norm Lean does not use the trigonometric representation. It proves convexity
-from the exact factorization of the Hessian in direction \((a,b)\),
-\[
-\frac{(xb-ya)^2\bigl(32x^8+188x^6y^2+1257x^4y^4+188x^2y^6+32y^8\bigr)}{64\,(x^2+y^2)^{11/2}}\ge0,
-\]
-and monotonicity from the gradient numerator
-\(x(64x^8+272x^6y^2+429x^4y^4+148x^2y^6+32y^8)\) over \(64(x^2+y^2)^{9/2}\).
-\end{leanremark}
 
 \subsection{Directed angular quadrature}\label{s06:sub-quadrature}
 
@@ -635,39 +567,46 @@ most its root mean square, which by discrete Parseval (no aliasing, since
 \(\int_0^1\int_0^1K\,\dd\sigma\,\dd s=\int_0^1\frac{s(1-s)}2\dd s=\frac1{12}\).
 \end{proof}
 
-\emph{Directed evaluation.} In \cite{HHKK} the right side of
-\eqref{s06:eq-grid} is bounded in exact rational arithmetic: coefficients are
-rounded at scale \(2^{30}\) with the total rounding error added; grid roots and
-corner phases \(e^{i\pi t}\) are enclosed with complex error below \(3\cdot2^{-30}\)
-(using Machin's formula for \(\pi\) and Taylor polynomials for cosine and sine),
-and the corresponding allowance is added; sample norms are bounded through
-their squared-component formulas with upward integer roots (for \(\Psi_{\rm AP}\)
-the lower bound \(\max(0,y^2+z^2-2\sqrt{y^2z^2}_{\rm up})\) replaces
-\((y-z)^2\)); and \(44/7\) replaces \(2\pi\) in the curvature term, each
-component's shift \(s_j\) being chosen to minimize its fourth-moment sum.
+\emph{Directed evaluation.} The right side of \eqref{s06:eq-grid} is bounded
+in exact rational arithmetic as follows; this treatment of phases and of \(\pi\)
+is the argument of this work and differs from \cite[Section~8.2]{HHKK}.
+\begin{enumerate}
+\item \emph{Phases.} A phase \(e^{i\pi t}\) at a rational turn \(t\) (a grid root
+\(e^{2\pi iv/J}\) has \(t=2v/J\); a corner phase has its own rational \(t\)) is
+replaced by a rational point obtained from a Taylor enclosure of cosine and
+sine, of a degree and dyadic scale \(2^E\) recorded in the certificate, at the
+rational argument \(\pi_0t\), where \(\pi_0=314159265358979323846/10^{20}\). The
+proved \(20\)-digit bounds for \(\pi\) in Mathlib \cite{Mathlib} give
+\(|\pi-\pi_0|\le10^{-20}\). Since \(|e^{ia}-e^{ib}|\le|a-b|\), the phase error is at
+most twice the enclosure radius divided by \(2^E\), plus \(10^{-20}|t|\); this
+rational number is computed exactly.
+\item \emph{Samples.} With rational coefficients \(c\) and rational roots, the
+rational sample of each component differs from the exact sample by at most the
+sum over its coefficients of \((|\Re c|+|\Im c|)\) times the root error. Since
+\(\Psi\) is \(1\)-Lipschitz for the Euclidean norm, adding the Euclidean norm of
+these errors to an upper bound for \(\Psi\) at the rational sample bounds \(\Psi\)
+at the exact sample. Upper bounds at rational samples are obtained from the
+squared-component formulas of the norm with directed (upward or downward)
+rational square roots.
+\item \emph{Curvature.} \(2\pi\) is replaced by \(44/7\), and a rational
+\(D\ge0\) with \(D^2\) at least the shifted fourth-moment energy is used, each
+component's shift \(s_j\) being chosen freely.
+\end{enumerate}
+More explicitly, for a rational argument \(a=p/q\), \(q>0\), the phase
+enclosure sums \(\sum_{j=0}^{n-1}(ia)^j/j!\) exactly, with \(n\ge1\) and
+\(2|p|\le(n+1)q\). The absolute tail is at most \(2|a|^n/n!\), since the
+ratio of successive absolute terms in the tail is at most \(1/2\). Rounding
+the real and imaginary sums and this tail outwards to scale \(2^E\) gives
+the enclosure radius used above. Thus both the Taylor remainder and the
+error in \(\pi\) are included in the phase error.
 
-\begin{leanremark}\raggedright
-\eqref{s06:eq-grid} is
-\lean{SurrogateGrid.angular_quadrature_shifted_bound} (file
-\lean{SurrogateNormsAngularQuadrature.lean}), built on the Green identity
-\lean{SurrogateInterpolation.green_identity}, the convex trapezoid bound
-\lean{SurrogateInterpolation.integral_convex_value_le} and the finite-grid
-estimate \lean{SurrogateGrid.integral_mean_le}; the no-aliasing hypothesis is
-discharged by \lean{SurrogateGrid.injective_mod_of_span}. The directed version
-is \lean{SurrogateGrid.directed_angular_quadrature_bound} (with \(44/7\)
-for \(2\pi\)) and \lean{SurrogateNorms.polynomial_rounding_error}; directed
-sample bounds are \lean{SurrogateSamples.graph_sample_le},
-\lean{SurrogateSamples.ap_sample_le} and \lean{SurrogateSamples.extra_sample_le};
-the margin form is \lean{SurrogateCoefficientMean.directed_margin_lower}.
-\emph{Deviations:} Lean does not use Machin's formula. Phases \(e^{i\pi t}\)
-are enclosed by an exact Taylor enclosure together with Mathlib's
-\(20\)-digit bound for \(\pi\) (\lean{SurrogateSamples.piApprox_error},
-\lean{SurrogateSamples.phasePoint_error}). The peak and drop certificates use
-their own scales, for example a kernel-checked \(512\)-point root table at
-scale \(2^{40}\) with error at most \(2^{-37}\)
-(\lean{Certificates.SurrogateRoots512.errors_checked}). Every such choice
-enters only through the sound interfaces above.
-\end{leanremark}
+The resulting bound is
+\[
+\langle\Psi(P)\rangle\le\frac1J\sum_{v=0}^{J-1}\bigl(U_v+e_v\bigr)+\frac{(44/(7J))^2D}{12},
+\]
+where \(U_v\) bounds \(\Psi\) at the rational sample and \(e_v\) is the Euclidean
+sample error.
+
 
 \subsection{Parameter interpolation}\label{s06:sub-interp}
 
@@ -734,26 +673,16 @@ margin on the box is at least \(\min_vF_v\) minus these errors, where \(F_v\)
 are directed lower bounds for the corner margins. Fixed rows are the special
 case \(D=0\).
 
-\emph{Coverage.} Howe et al.\ check that a finite set of closed boxes with
-positive widths and disjoint interiors, lying in an ambient box and of total
-volume equal to the ambient volume, covers the ambient box: otherwise a
-relatively open part of the complement would have positive volume.
-
-\begin{leanremark}\raggedright
-The one-dimensional \(w^2/8\) bound is \lean{SurrogateInterpolation.norm_affine_sub_le_eighth},
-and its tensor form is \lean{SurrogateParameter.tensor_lower_bound}. Convexity
-and the Lipschitz property of the coefficient mean are
-\lean{SurrogateCoefficientMean.value_convex} and
-\lean{SurrogateCoefficientMean.value_lipschitz}.
-Proposition~\ref{s06:prop-interp} is
-\lean{SurrogateParameter.coefficient_margin_box_pos}, the product
-bound \eqref{s06:eq-product} is
-\lean{SurrogateParameter.raw_product_interval_interpolation_le}, and
-vertex-dependent rows are handled by
-\lean{SurrogateTensorRemainder.interpolant_margin_lower}. \emph{Deviation:} Lean
-does not use the volume argument for coverage. Each table is covered by a
-kernel-checked recursive binary split tree of rational boxes
-(\lean{Certificates.RationalBoxCover.split_cover},
-\lean{Certificates.RationalBoxCover.Tree.check_sound}), which proves coverage
-of the closed ambient box, faces and corners included.
-\end{leanremark}
+\emph{Coverage.} We use a recursive split-tree argument, differing from
+\cite[Section~8.2]{HHKK}. A node carries a closed rational box
+\(B=\prod_i[l_i,u_i]\). An internal node specifies a coordinate \(j\) and a
+rational cut \(c\); its children carry the boxes obtained by replacing
+\(u_j\) by \(c\), and \(l_j\) by \(c\), respectively. Each leaf names a
+certified box \(B'\), and the endpoint inequalities \(B\subseteq B'\) are
+checked in every coordinate. To prove coverage, fix a point \(p\) in the
+root box. At a split either \(p_j\le c\) or \(c\le p_j\), so \(p\) belongs to
+at least one child; induction down the finite tree reaches a leaf, where
+the checked inclusion puts \(p\) in its certified box. Points on cuts and
+outer faces are included because all inequalities are weak. Consequently
+the verified leaf comparisons or exclusions apply at every point of the
+root box. This is the coverage argument used for the three-knot tables.

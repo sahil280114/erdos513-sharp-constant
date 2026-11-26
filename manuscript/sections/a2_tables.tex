@@ -29,10 +29,16 @@ K & \textsf{K-adjacent-pairs.json} & 0.12\,MB & adjacent-pair disk (arithmetic w
 \caption{The five tables of exact comparison data of \cite{HHKK}.}\label{a2:tab:files}
 \end{table}
 
-\paragraph{Table P} A list of $41$ rectangles in the plane of the two parameters $c,u$,
-each given by its four rational endpoints. On every rectangle one of the four rejection
-tests that follow the definition of $P=(41/100)^2$ in the plateau section fails, which
-proves the radial bound $x>0.41$ used there.
+\paragraph{Table P} The original file lists $41$ rectangles in the plane of the
+parameters $c,u$, each given by four rational endpoints. This file is retained as
+source material but is not read by the verification. The proof of
+Lemma~\ref{s05:lem-x} instead covers the whole rectangle
+$[-1,0]\times[-1,1]$ by its own $80$-leaf binary subdivision, at scale $2^{60}$.
+On each leaf an exact interval test contradicts one of the four necessary
+conditions in that proof. The shared expression graph has $83$ nodes,
+including $13$ reciprocals of constants; its formulas are identified with the
+Schur and scalar expressions, and the split tree proves coverage. This is
+the certificate used to obtain $x>0.41$.
 
 \paragraph{Table S} Nine models, named Euclidean, AP-middle-F, AP-middle-H, All-pairs,
 Two-edges-F, Two-edges-G, Coincident-2, Coincident-3 and Coincident-4. Each model records the
@@ -47,11 +53,11 @@ interpolation and integration allowances, or gives a reason for exclusion. Of th
 boxes, $2{,}289$ are comparison boxes and $734$ are pruned: $97$ by energy, $225$ by reflection,
 $180$ radial, $196$ by central energy, $32$ by the two-point bound and $4$ by the weighted
 two-point bound. In the variable-ratio model Coincident-4, $760$ boxes carry a field \textsf{arithmetic} that
-specifies the enclosure of the fractional powers: the value \textsf{fixed} ($308$ boxes)
-indicates the fixed-point power enclosures, and the value \textsf{dyadic} ($452$ boxes) the
-rational endpoint enclosures.
-% TODO(check): the meaning of the value "dyadic" is inferred from the data and from the
-% paper's description of rational endpoint power enclosures; the paper only names "fixed".
+has the value \textsf{fixed} on $308$ boxes and \textsf{dyadic} on $452$ boxes.
+These are labels in the source data. The verification establishes the fractional-power
+enclosures by the exact endpoint comparisons and directed square-root chains
+described in \S\ref{s06:sub-interp}; acceptance depends on those checked
+inequalities, not on an interpretation of either label.
 
 \paragraph{Table D} Three models (order $2$, orders $3$ to $5$, and order $6$ and higher),
 split into five files because of their size. The original single file
@@ -75,10 +81,11 @@ angular group, then the weight and the two angular parameters, and a null parame
 the point $-1$. In A1--A4 the group number is the virtual depth; in A5 the depth-two rows are
 corrected; in A6--A8 the order is $0,1,2,\text{corrected }2$; at greater depth the ordinary
 group is followed immediately by the corrected group at each depth $k\ge2$. An ordinary cover
-record lists four endpoints followed by a row-list index. A radial boundary part (A7 and the
-floor strips of A9, A10) lists the lower and upper radial boundary in its root box, and each of
-its records lists two phase endpoints and a row-list index; on it one uses the slope estimate
-of the arithmetic windows section. In total Table A has $1{,}227$ row lists and $6{,}752$ cover
+record lists four endpoints followed by a row-list index. In the source format, A7 and the
+floor strips of A9 and A10 store the two radial boundaries in the root box, with two
+phase endpoints and a row-list index in each record. In the present proof these entire
+strips are covered by directly checked rectangles, as described below and in
+\S\ref{s09:covers}. In total the source Table A has $1{,}227$ row lists and $6{,}752$ cover
 records; per group the row lists number $49,627,135,49,208,8,3,113,11,12,12$ and the records
 $69,1564,394,171,593,43,54,1746,975,654,489$.
 
@@ -90,21 +97,29 @@ $j+4$ is a comparison leaf using weight list $j$ (the offset distinguishes row l
 coordinate splits). The tree has $1{,}106$ splits and $1{,}107$ leaves: $69$ order leaves, $103$ disk
 leaves and $935$ comparison leaves.
 
-\begin{leanremark}\raggedright
+\paragraph{The certificates used in this proof}
 The JSON files and the Python generators that translate them into Lean data are untrusted:
 they only propose certificates, and every acceptance fact is re-checked by the kernel with
-\texttt{decide +kernel}. Table P is not read; Lean proves the same exclusion on the whole
-rectangle $-1\le c\le0$, $-1\le u\le1$ with its own $80$-leaf subdivision at scale $2^{60}$
-(\lean{Certificates.PlateauP.necessary_impossible}). For Table S, Lean checks $20{,}081$ corner
+\texttt{decide +kernel}. The declaration names are collected in the Lean index.
+For Table S, Lean checks $20{,}081$ corner
 certificates, interpolation for the $2{,}289$ comparison boxes and $509$ prune boxes, removes
 the $225$ reflection boxes by finite reversal, and checks nine covers with $3{,}014$ split
 nodes in all. For Table D it checks $8{,}497$ corner certificates, interpolation for the
-$5{,}247$ comparison boxes (\lean{SurrogateBox.boxCheck_sound8}) and the $559$ prune boxes,
-with one cover of the unit cube per model (\lean{DropCover.no_configuration}). For Table A
+$5{,}247$ comparison boxes and the $559$ prune boxes,
+with one recursive split-tree cover of the unit cube per model. For Table A
 every original row list is used unchanged, with moments recomputed in the kernel, and the
 covers are re-checked at scale $2^{80}$ with $69,1564,394,183,648,50,105,1771,1120,796,516$
-rectangles (bisections in A4, A5; direct strip covers instead of the slope estimate in A7,
-A9, A10). For Table K the whole tree, all $395$ row tables and all $1{,}107$ leaves are checked
-at scale $2^{80}$ (\lean{Certificates.ArithmeticKData.cover_checked},
-\lean{Certificates.ArithmeticKData.alternative}).
-\end{leanremark}
+rectangles. These include the bisections in A4 and A5, the direct strip covers in A7,
+A9 and A10, and further subdivisions needed for the annular-sector enclosures.
+For Table K the whole tree, all $395$ row tables and all $1{,}107$ leaves are checked
+at scale $2^{80}$. The $935$ comparison leaves use $16$ corner checks each,
+the checked derivative allowances, the common tail, and a strictness allowance
+of $10^{-9}$; the $103$ disk leaves use exact Gaussian-rational endpoint checks.
+The closed-box coverage proof includes subdivision boundaries.
+
+The spectral comparison has its own certificates, separate from Tables P--K:
+$42$ boxes for the spectral matrices, $5$ leaves for the weight and active-angle
+derivative bounds, and $7$ and $4$ leaves for the zero and interior angular windows.
+All use scale $2^{60}$ and enclose the actual omitted raw series by coordinate
+errors at most $10^{-12}$. Their precise tests and covers are described in
+\S\ref{s10:certificates}.

@@ -117,16 +117,6 @@ statement and of the definitions of \Eln{Mt51a.B}, \Eln{Mt51a.maxTerm},
 \Eln{Mt51a.maxModulus} and \Eln{Mt51a.IsTranscendentalEntire} with Theorem~1.1 by an
 independent mathematician is still advisable.
 
-\begin{leanremark}\sloppy
-\Eln{Erdos513.Target.parameterBox}, \Eln{Erdos513.Target.criticalEquations},
-\Eln{Erdos513.Target.SharpMaximumTermTheorem} (\texttt{Target.lean});
-\Eln{Theta.entire}, \Eln{Theta.squaredValue}, \Eln{Theta.activeNorm} (\texttt{Theta.lean});
-\Eln{Mt51a.coeff}, \Eln{Mt51a.maxTerm}, \Eln{Mt51a.maxModulus},
-\Eln{Mt51a.IsTranscendentalEntire}, \Eln{Mt51a.B} (\texttt{Tomar/\allowbreak Statement.lean});
-\Eln{Analytic.lowerRatio}, \Eln{Analytic.ratio_eventually_mem_Ioc},
-\Eln{Analytic.exp_isTranscendentalEntire}, \Eln{Analytic.B_nonneg}, \Eln{Analytic.B_le_one}
-(\texttt{AnalyticBasic.lean}).
-\end{leanremark}
 
 \subsection{The final theorem}\label{s12:final}
 
@@ -155,20 +145,11 @@ follows (the appendix gives a fuller map).
   bilateral bound of the arithmetic localization, which together give the universal upper
   bound \Eln{FinalAssembly.lowerRatio_le_inv_activeNorm}.
 \item \lean{peakExclusion_of} proves the peak exclusion from the relation-free and two-edge
-  cyclic estimates of \cite[Section~8.1]{HHKK} and the weighted tail bound of
-  \cite[Section~9.1]{HHKK}, all three of which are proved theorems.
+  cyclic estimates of the three-knot duality section and the weighted tail bound of the
+  peak-exclusion section, all three of which are proved theorems.
 \end{itemize}
 \end{sloppypar}
 
-\begin{leanremark}\sloppy
-\Eln{Erdos513.sharpMaximumTermTheorem}, \lean{peakExclusion} (\texttt{SharpMaximumTerm.lean});
-\Eln{FinalAssembly.sharp_of_peakExclusion}, \Eln{FinalAssembly.riseFlatExclusion}
-(\texttt{FinalAssemblyDrop.lean}); \Eln{FinalAssembly.sharp_of_exclusions}
-(\texttt{FinalAssembly.lean}); \Eln{FinalAssembly.lowerRatio_le_inv_activeNorm}
-(\texttt{FinalAssemblyCore.lean}); \lean{peakExclusion_of} (\texttt{PeakExclusionProof.lean});
-\lean{dropExclusion} (\texttt{DropExclusionProof.lean}); \lean{riseFlat_of_drop}
-(\texttt{LocalKnotsReversal.lean}).
-\end{leanremark}
 
 \subsection{Trust base and axioms}\label{s12:trust}
 
@@ -263,18 +244,12 @@ same repository, and \texttt{ExposedSequence.lean} adapts Tomar's proof of
 hypothesis definitions are not presented here as proved sharp bounds. Hashes of the original
 and modified files are recorded in the repository.
 
-\subsection{Where the formal proof differs from the paper}\label{s12:diff}
+\subsection{Relation to the paper}\label{s12:diff}
 
-The formal proof follows \cite{HHKK} throughout, with the correction of
-\cite[Section~9.2]{HHKK} described in the peak-exclusion section. In several places it uses a
-different, verified argument; each is described where it occurs:
-existence of the critical triple by a kernel-checked quantitative Newton/Banach fixed-point
-argument, and uniqueness from local periodic rigidity with the verified angular
-shape; an elementary majorant for the tail of the theta series in the explicit norm bound;
-the cyclic two-edge estimate and the weighted tail bound, proved in the forms described in the
-three-knot duality and peak sections; and, in the computations, the combined interpolation
-allowance, the logarithm and power bounds of the ninth model, and binary partition trees in
-place of the volume argument for covers (certificate section).
+The theorem, the constant, the extremal family and the overall strategy are those of
+\cite{HHKK}, with the correction of \cite[Section~9.2]{HHKK} described in the peak-exclusion
+section. The manuscript presents, in each section, the arguments that the Lean development
+verifies.
 
 \subsection{Use of AI assistance}\label{s12:ai}
 
@@ -287,4 +262,5 @@ done under the author's direction, and this manuscript was drafted with AI assis
 Lean files added in the final stage carry headers that name the original authors and, where
 relevant, the reused foundations, and state that they were prepared with AI assistance. None of this affects what is claimed: the evidence for the formal
 results is the kernel check, which is independent of how the proof text was produced, and the
-mathematics remains that of Howe, Huffman, Kohlmeyer and Kruer.
+theorem, the constant and the overall strategy remain those of Howe, Huffman, Kohlmeyer and
+Kruer.

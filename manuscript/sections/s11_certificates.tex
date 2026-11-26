@@ -13,9 +13,12 @@ localization and the two local exclusions of \cite[Sections~9 and~10]{HHKK} (the
 supplementary Tables~D, S and~K). In \cite{HHKK} these comparisons are run by external
 programs. Here each is a Lean theorem: its finite part is a closed Boolean or rational
 statement evaluated by Lean's kernel, and its meaning is fixed by a hand-written soundness
-theorem about the genuine real quantities. The mathematics of each comparison is that of
-\cite{HHKK} and is described in the corresponding sections; this section describes the
-mechanism, the places where it differs from the printed one, and the counts.
+theorem about the genuine real quantities. The table-based strategy, the tables themselves and
+the model inequalities they feed are those of \cite{HHKK} and are described in the
+corresponding sections. This section describes the verified checking methods of this work
+(exact arithmetic with directed rounding, directed quadrature, box interpolation with a
+combined allowance, enclosures of fractional powers and logarithms, and binary partition trees
+for the covers) and the counts.
 
 \subsection{The certificate pattern and kernel evaluation}\label{s11:pattern}
 
@@ -43,13 +46,6 @@ Functions that the kernel would evaluate by recursion, such as \Eln{Nat.sqrt} an
 which trusts compiled code through the axiom \Eln{Lean.ofReduceBool}, is not used; the verifier
 rejects it and the axiom audit would expose it.
 
-\begin{leanremark}\sloppy
-Every finite check in the project is a \lean{decide +kernel} proof. Typical checker--soundness
-pairs are \Eln{SurrogateBox.boxCheck8} with \Eln{SurrogateBox.boxCheck_sound8}
-(\texttt{SurrogateBoxCheck8.lean}), and
-\Eln{Certificates.RationalBoxCover.Tree.check} with \Eln{Certificates.RationalBoxCover.Tree.check_sound}
-(\texttt{Certificates/\allowbreak RationalBoxCover.lean}).
-\end{leanremark}
 
 \subsection{Exact arithmetic and directed rounding}\label{s11:exact}
 
@@ -62,9 +58,7 @@ Gaussian integers at scale \(2^{30}\), as in the paper. Transported coefficients
 to Gaussian integers at scale \(2^{40}\); the \(512\) grid roots of unity and the phases
 \(e^{i\pi t}\) at rational \(t\) are Taylor enclosures at scale \(2^{40}\), and the kernel
 checks that each has complex error at most \(2^{-37}\). The value of \(\pi\) is enclosed by
-a rational with error \(10^{-20}\), justified by Mathlib's bounds on \(\pi\). These scales are
-finer than the paper's \(S_0=2^{30}\) and its root error \(3/S_0\); the argument is the
-same.
+a rational with error \(10^{-20}\), justified by Mathlib's bounds on \(\pi\).
 
 Square roots are needed for norms and Euclidean bounds. For a rational \(x\ge0\) the
 project uses the upper root \(\lceil\sqrt{x}\rceil_{50}\), a multiple of \(2^{-50}\) obtained
@@ -97,15 +91,8 @@ and \(t\mapsto t^k\) is increasing on \([0,\infty)\).
 The certificate carries dyadic enclosures at scale \(2^{64}\) and the kernel checks the
 hypotheses. Transported coefficients use the lower endpoints and the error charges the absolute
 raw weights times the enclosure widths; the numerator takes, term by term, the endpoint
-selected by the sign of the raw weight. This replaces the paper's fixed-point enclosure.
+selected by the sign of the raw weight.
 
-\begin{leanremark}\sloppy
-\Eln{SurrogateNatBounds.sqrtFast}, \Eln{SurrogateNatBounds.expSearch},
-\Eln{SurrogateNatBounds.sqrtFast_spec} (\texttt{SurrogateNatBounds.lean});
-\Eln{SurrogateS9Powers.powerCheck_sound} (\texttt{SurrogateS9Powers.lean});
-\Eln{SurrogateS9Transport.value_le_rounded} (\texttt{SurrogateS9Transport.lean});
-the grid roots are checked in \texttt{Certificates/\allowbreak SurrogateRoots512Block*.lean}.
-\end{leanremark}
 
 \subsection{Directed quadrature}\label{s11:quadrature}
 
@@ -206,21 +193,6 @@ certified bound rounded down to \(10^{-12}\)), and its consequence
 \(\text{floor}\le\mathfrak m(\rho,p)\) in \(\R\). One corner costs about \(5\) seconds of kernel
 time and \(4.6\)~GB of memory.
 
-\begin{leanremark}\sloppy
-Quadrature: \Eln{SurrogateGrid.directed_angular_quadrature_bound}
-(\texttt{SurrogateNormsDirectedQuadrature.lean}), \Eln{SurrogateGrid.injective_mod_of_span}
-(\texttt{SurrogateNormsGridFourier.lean}), \Eln{SurrogateIntegerQuadrature.fastUpper}
-(\texttt{SurrogateIntegerQuadrature.lean}).
-Corner certificates: \Eln{Certificates.SurrogateDCornerNat.NatData},
-\Eln{Certificates.SurrogateDCornerNat.NatData.lower},
-\Eln{Certificates.SurrogateDCornerNat.NatData.margin_lower}
-(\texttt{Certificates/\allowbreak SurrogateDCornerNat.lean}, Table~D);
-\Eln{Certificates.SurrogateSNatCorner.Three.NatData.margin_lower} and
-\Eln{Certificates.SurrogateSNatCorner.Two.NatData.margin_lower}
-(\texttt{Certificates/\allowbreak SurrogateSNatCorner.lean}, first eight Table~S models);
-\texttt{Certificates/\allowbreak SurrogateS9Corner.lean} (ninth model). Generated modules:
-\texttt{Certificates/\allowbreak SurrogateDNat\_*}, \texttt{SurrogateSNat\_*}, \texttt{SurrogateS9Nat\_*}.
-\end{leanremark}
 
 \subsection{Kronecker packing and natural-number norm bounds}\label{s11:kronecker}
 
@@ -281,21 +253,12 @@ The progression norm \(\Psi_{\mathrm{AP}}\) is treated in the same way, with the
 \(\max(0,y^2+z^2-2\lceil\sqrt{y^2z^2}\rceil)\) for \((y-z)^2\) as in the paper. Each bound is
 proved to dominate the genuine norm of the sample.
 
-\begin{leanremark}\sloppy
-\Eln{SurrogateKronecker.packL}, \Eln{SurrogateKronecker.kron_dot},
-\Eln{SurrogateKronecker.kronEnergy_eq}, \Eln{SurrogateKronecker.natTotal},
-\Eln{SurrogateKronecker.natTotal_eq} (\texttt{SurrogateKronecker.lean});
-\Eln{SurrogateNatBounds.graphNat_sound}, \Eln{SurrogateNatBounds.natBound_sound}
-(\texttt{SurrogateNatBounds.lean}); \Eln{SurrogateSNatBounds.Three.natBound_sound}
-(\texttt{SurrogateSNatBounds.lean}); the shared table \Eln{Certificates.SurrogateRootRows.rows}
-with \Eln{Certificates.SurrogateRootRows.rows_ok} (\texttt{Certificates/\allowbreak SurrogateRootRows.lean}).
-\end{leanremark}
 
 \subsection{Box interpolation}\label{s11:box}
 
 A corner certificate controls the margin at one rational point. To control a whole box
-\(\prod_i[\ell_i,h_i]\) of widths \(w_i=h_i-\ell_i\), \cite[Section~8.2]{HHKK} interpolates.
-For one coordinate, let a raw entry \(R\) be affine along that coordinate with endpoint
+\(\prod_i[\ell_i,h_i]\) of widths \(w_i=h_i-\ell_i\) one interpolates between the corners, as in
+the strategy of \cite[Section~8.2]{HHKK}. For one coordinate, let a raw entry \(R\) be affine along that coordinate with endpoint
 magnitudes at most \(M\) and edge difference at most \(D\) (so \(|R'|\le D/w\)), and let its
 transport factor \(g\) satisfy \(|g'|\le B_1\), \(|g''|\le B_2\) on the box. Since
 \((Rg)''=2R'g'+Rg''\), linear interpolation of the product has error at most
@@ -346,41 +309,38 @@ model (boxes in \((a,b,u,t)\), sixteen corners, fractional exponents, with the f
 \Eln{SurrogateSBox9.factorDefect} proved from the real derivatives of
 \(a^{p+p'u}b^{q+q'u}\)).
 
-\begin{remark}[Differences from the printed interpolation bound]\label{s11:boxdiff}
-Two changes are made in the verified Table~S checks; both are sound and never weaker on the
-actual tables. First, the allowance uses the combined form
-\(\sum\text{numerator errors}+C\sum_k\bigl(\sum_{\text{columns}}(\sum_i\text{error}_i)^2\bigr)^{1/2}\),
-which is the paper's vertex-row formula with \(D=0\), instead of the per-coordinate form
-\(\sum_iw_i^2(D_{N,i}+C\sum_k\sqrt{D_{k,i}})/8\) of \cite[Section~8.2]{HHKK}. By Minkowski's
-inequality the combined form is at most the per-coordinate form; on the \(1{,}073\) comparison
-boxes of the first eight models the ratio lies between \(0.81\) and \(1.00\). This matters for
-the tightest box (AP-middle-F, table box~63). Second, in the ninth model the logarithm bound
-\(\Lambda_x\ge-\log x\) is \(2^{12}(\rho-1)\) with \(\rho\) twelve directed square roots of
-\(1/x\), using \(\log y\le y-1\), in place of the paper's \(\operatorname{artanh}\) series, and
-fractional powers are bracketed by repeated directed square roots. Also, the floors printed in
-the supplementary table are floors of the box margin after interpolation, not corner floors,
-so they cannot serve as \(F_v\); the corner floors come from the corner certificates.
+\begin{remark}[The allowance of the Table~S checks]\label{s11:boxdiff}
+The verified Table~S checks use the following form of the allowance, which is the argument of
+this work. For each coordinate and each column the one-coordinate errors \eqref{s11:mixed}
+(with \(D=0\)) are first summed over the coordinates, and only then sent through the norms:
+\[
+\mathcal A=\sum_{\text{columns}}\sum_i(\text{numerator error})_i
++C\sum_k\Bigl(\sum_{\text{columns}}\Bigl(\sum_i(\text{coefficient error of }P_k)_i\Bigr)^2\Bigr)^{1/2},
+\]
+the square root being a directed upper root at scale \(2^{50}\). This is exactly the quantity
+the proof of Theorem~\ref{s11:boxthm} produces: the coefficient defect of \(P_k\) at \(p\) is a
+vector whose entry in each column is at most the sum over coordinates of the one-coordinate
+defects, so its Euclidean norm is at most the bracketed root, since the Euclidean norm is
+increasing in the entry magnitudes. In the ninth model the transport factors
+\(a^{p+p'u}b^{q+q'u}\) have fractional exponents, and the allowance needs upper bounds for
+fractional powers and for \(\Lambda_x\ge-\log x\) (\(0<x<1\)); both are computed by the kernel.
+The bound \(\Lambda_x\) is \(2^{12}(\rho-1)\), where \(\rho\ge x^{-2^{-12}}\) is obtained by
+twelve directed square roots of \(1/x\); it is valid because \(\log y\le y-1\) for \(y>0\) gives
+\(-\log x=2^{12}\log x^{-2^{-12}}\le2^{12}(\rho-1)\). A fractional power is bounded by
+truncating the fractional part of the exponent upward to twelve binary digits and taking
+repeated directed square roots at scale \(2^{50}\), clamped to \(1\) for bases below \(1\). The
+corner floors \(F_v\) are those of the corner certificates; the floors printed in the
+supplementary table are margins of whole boxes after interpolation and are not used as
+\(F_v\).
 \end{remark}
 
-\begin{leanremark}\sloppy
-\Eln{SurrogateBox.allowance} (\texttt{SurrogateBoxAllowance.lean}),
-\Eln{SurrogateBox.box_margin_lower}, \Eln{SurrogateBox.boxCheck_sound} (\texttt{SurrogateBox.lean}),
-\Eln{SurrogateBox.boxCheck8}, \Eln{SurrogateBox.boxCheck_sound8} (\texttt{SurrogateBoxCheck8.lean});
-\Eln{SurrogateSBox.box_margin_lower} (\texttt{SurrogateSBox.lean}),
-\Eln{SurrogateSBox.Three.boxCheck_sound4}, \Eln{SurrogateSBox.Two.boxCheck_sound8}
-(\texttt{SurrogateSBoxCheck.lean}); \Eln{SurrogateSBox9.box_margin_lower9}
-(\texttt{SurrogateSBox9.lean}), \Eln{SurrogateSBox9.factorDefect},
-\Eln{SurrogateSBox9.boxCheck_sound16} (\texttt{SurrogateSBox9Factor.lean}). Generated box modules:
-\texttt{Certificates/\allowbreak SurrogateDBox\_*}, \texttt{Certificates/\allowbreak SurrogateSBoxes\_*}.
-\end{leanremark}
 
 \subsection{Recursive binary covers}\label{s11:covers}
 
-Each table lists closed boxes that are supposed to cover an ambient box. The paper argues by
-volume: closed boxes with disjoint interiors whose volumes add up to the ambient volume cover
-it. The formalization does not use this argument. Instead it observes that every box set of
-Tables~D and~S, and the Table~K set of the arithmetic localization, is a recursive binary
-(guillotine) partition of its ambient box, and checks the partition tree.
+Each table lists closed boxes that are supposed to cover an ambient box. We prove the covering
+property as follows. Every box set of Tables~D and~S, and the Table~K set of the arithmetic
+localization, is a recursive binary (guillotine) partition of its ambient box, and the kernel
+checks the partition tree.
 
 For rational vectors \(\ell,h\in\mathbb Q^n\) let \([\ell,h]=\{x\in\R^n:\ell_i\le x_i\le h_i\}\).
 For a box \(b\), a coordinate \(i\) and a rational cut \(c\), the \emph{lower} and \emph{upper}
@@ -418,15 +378,6 @@ corners, proved sound once. A \emph{reflection} box satisfies \(b_{\mathrm{hi}}<
 in a symmetric model it is excluded because finite reversal of the configuration exchanges
 \(a\) and \(b\) and lands in the half \(a\le b\).
 
-\begin{leanremark}\sloppy
-\Eln{Certificates.RationalBoxCover.split_cover}, \Eln{Certificates.RationalBoxCover.Tree.check_sound}
-(\texttt{Certificates/\allowbreak RationalBoxCover.lean}). Table~D: \Eln{DropCover.excluded_split},
-\Eln{DropCover.dropExclusion_of_covers} (\texttt{DropCover.lean}), \Eln{DropPrune.energyPrune_sound},
-\Eln{DropPrune.knownPrune_sound} (\texttt{DropPruneTests.lean}), roots
-\Eln{Certificates.SurrogateDCover.order2.cover} and its two analogues. Table~S: \Eln{PeakCover.split},
-\Eln{PeakCover.tree3_of_reflection} (\texttt{PeakCover.lean}), \Eln{PeakCover.Peak.reversed}
-(\texttt{PeakCoverModels.lean}); roots in \texttt{Certificates/\allowbreak SurrogateSCover\_*.lean}.
-\end{leanremark}
 
 \subsection{The certificate families and their counts}\label{s11:counts}
 
@@ -463,20 +414,9 @@ reflection boxes; nine covers with \(3{,}023\) leaves and \(3{,}014\) split node
 \end{table}
 
 In total \(28{,}578\) corner certificates are checked for the two local exclusions. The four
-weighted two-point boxes of the ninth model use the weighted tail bound of
-\cite[Section~9.1]{HHKK}, which is itself proved in Lean (peak exclusion section); with it all
-Table~S boxes are unconditional.
+weighted two-point boxes of the ninth model use the weighted tail bound, which is itself
+proved in Lean (peak exclusion section); with it all Table~S boxes are unconditional.
 
-\begin{leanremark}\sloppy
-\Eln{Certificates.Section3.truncated_theta_bound} (\texttt{Certificates/\allowbreak Section3Theta.lean});
-\Eln{Certificates.MixedArithmeticData.vertex_margin_checked}
-(\texttt{Certificates/\allowbreak MixedArithmeticData.lean}),
-\Eln{MixedArithmeticComparisonCore.comparison_of_ball_margin},
-\Eln{MixedArithmeticComparison.arithmetic_test_comparison};
-\Eln{Certificates.ArithmeticKData.alternative} (\texttt{Certificates/\allowbreak ArithmeticKData.lean});
-\lean{dropExclusion} (\texttt{DropExclusionProof.lean}); \lean{cover_nine}
-(\texttt{PeakExclusionProof.lean}).
-\end{leanremark}
 
 \subsection{Why the generators are not trusted}\label{s11:trust}
 

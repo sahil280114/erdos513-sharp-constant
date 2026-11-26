@@ -68,13 +68,19 @@ Lemma~\ref{s02:lem-basic}(4), $I$ is an interval containing $r$. It is closed,
 because maximality of $n$ at $\rho$ is the intersection of the closed
 conditions $|a_n|\rho^n\ge|a_j|\rho^j$. It is bounded: $f$ is not a polynomial,
 so some $j>n$ has $a_j\ne0$, and $|a_j|\rho^j>|a_n|\rho^n$ for large $\rho$. Hence
-$I=[r,R]$. Take $\rho_i\downarrow R$ with $\rho_i\in(R,R+1)$ and let $k_i$ be
-maximal at $\rho_i$. Then $k_i\ne n$, and by Lemma~\ref{s02:lem-basic}(3)
-$n\le k_i\le k'$, where $k'$ is any index maximal at $R+1$. Some value $m>n$
-occurs infinitely often among the $k_i$, and by continuity $m$ is maximal at $R$.
+$I=[r,R]$, $n$ is maximal at $R$, and $n$ is not maximal at any $\rho>R$.
+
+It remains to find $m>n$ maximal at $R$. Suppose there is none. Let $N$ be an
+index maximal at $R+1$. For every $k$ with $n<k\le N$, the index $k$ is not
+maximal at $R$ while $n$ is, so $|a_k|R^k<|a_n|R^n$. These are finitely many
+strict inequalities between continuous functions of the radius, so there is
+$\rho\in(R,R+1)$ with $|a_k|\rho^k<|a_n|\rho^n$ for all $n<k\le N$. Let $k$ be
+maximal at $\rho$. By Lemma~\ref{s02:lem-basic}(3), $n\le k\le N$, and $k\ne n$
+because $n$ is not maximal at $\rho>R$. So $n<k\le N$, and then
+$|a_k|\rho^k<|a_n|\rho^n$ contradicts the maximality of $k$ at $\rho$.
 \end{proof}
 
-\begin{proposition}[{\cite[Section~5]{HHKK}}]\label{s04:prop-exposed}
+\begin{proposition}\label{s04:prop-exposed}
 Let $f$ be transcendental entire and $R_0>0$, and assume that no radius
 $r\ge R_0$ has three maximal indices. Then there are radii
 $R_0\le r_1<r_2<\cdots$ with $r_k\to\infty$ and indices $n_0<n_1<n_2<\cdots$ such
@@ -100,11 +106,10 @@ maximal at $2\rho$, contradicting $n_k\ge k$. Finally
 $\sum_{k<K}\Delta_k=\log r_K-\log r_1\to\infty$.
 \end{proof}
 
-The paper \cite{HHKK} describes the same sequence through the upper envelope
-of the affine functions $\log|a_n|+n\tau$, which is locally the maximum of
-finitely many of them. The formal proof builds it from maximal lifespans as
-above; the argument for the endpoint of a lifespan adapts Tomar's proof of
-the existence of transition events in \cite{Tomar}.
+The sequence is the exposed sequence of \cite[Section~5]{HHKK}; the
+construction above from maximal lifespans differs from theirs. The argument
+for the endpoint of a lifespan adapts Tomar's proof of the existence of
+transition events in \cite{Tomar}.
 
 From now on we use the notation of Subsection~\ref{s02:knots}: gaps
 $d_k=n_k-n_{k-1}$, plateau lengths $\Delta_k$ and normalized profiles $H_k$
@@ -137,30 +142,6 @@ have moduli $x_k,1,1,y_k$, and Bessel's inequality gives
 $2+x_k^2+y_k^2\le\langle|H_k|^2\rangle\le C^2$.
 \end{proof}
 
-\begin{leanremark}\raggedright
-Lemma~\ref{s04:lem-cap}: \lean{StrictCapKnots.exists_eventual_cap}.
-Lemma~\ref{s04:lem-triple}: \lean{Analytic.card_isMax_le_two_of_cap},
-\lean{Analytic.not_three_distinct_isMax} and
-\lean{Analytic.noTripleMaxAt_of_cap} (\lean{ExposedTies.lean}).
-Lemma~\ref{s04:lem-lifespan}: \lean{Analytic.exists_last_transition},
-adapted from \lean{Mt51a.exists_event} \cite{Tomar}.
-Proposition~\ref{s04:prop-exposed}:
-\lean{Analytic.exists_successor_transitionState},
-\lean{Analytic.exposed_radii_tendsto_atTop},
-\lean{Analytic.exists_consecutive_exposed_sequence},
-\lean{Analytic.exists_consecutive_exposed_sequence_of_cap} and
-\lean{Analytic.nonsummable_log_plateau_lengths}
-(\lean{ExposedSequence.lean}); the cap and the sequence are combined in
-\lean{StrictCapKnots.exists_knots_of_liminf_gt}. The sequence is the
-structure \lean{MixedTransport.Knots}; its field
-\lean{index k} is the lower tied index at \lean{radius k}, so Lean's
-\lean{radius k}, \lean{index k}, \lean{index (k+1)} and \lean{gap k}
-correspond to $r_k$, $n_{k-1}$, $n_k$ and $d_k$ here. Lemma~\ref{s04:lem-transport}:
-\lean{MixedTransport.Knots.transport},
-\lean{MixedTransport.Knots.left_anchor},
-\lean{MixedTransport.Knots.right_anchor} and
-\lean{MixedBlockExclusion.four_term_energy}.
-\end{leanremark}
 
 \subsection{Three consecutive knots, truncation and reversal}\label{s04:reversal}
 
@@ -227,26 +208,6 @@ the indices $m-m_3<m-m_2<m-m_1<m-m_0$ and the radii $1/\rho_2<1/\rho_1<1/\rho_0$
 form a local knot triple of $g$, capped by $D$, with gaps $g_2,g_1,g_0$.
 \end{proof}
 
-\begin{leanremark}\raggedright
-Definition~\ref{s04:def-local}: the structure \lean{LocalKnots} and
-\lean{LocalKnots.Capped} (\lean{LocalKnots.lean}); a global sequence
-gives local triples by \lean{MixedTransport.Knots.toLocal}.
-Lemma~\ref{s04:lem-truncation}: \lean{MixedTaylorTruncation.isMax_taylor},
-\lean{MixedTaylorTruncation.maxTerm_taylor} and
-\lean{MixedTaylorTruncation.eventually_strict_cap}.
-Lemma~\ref{s04:lem-reflection}: \lean{MixedPolynomialReflection.reflected_isMax},
-\lean{MixedPolynomialReflection.reflected_maxTerm},
-\lean{MixedPolynomialReflection.reflected_maxModulus_le} and
-\lean{MixedPolynomialReflection.reflected_cap} (the inequality
-$M(1/r,p^\sharp)\le r^{-m}M(r,p)$ suffices).
-Proposition~\ref{s04:prop-reversal}: \lean{LocalKnots.reversed},
-\lean{LocalKnots.reversed_gap},
-\lean{LocalKnots.eventually_reversed_capped} and
-\lean{LocalKnots.exists_reversed} (\lean{LocalKnotsReversal.lean}), with the
-explicit forms \lean{LocalKnots.exists_reversed_gaps} and
-\lean{LocalKnots.exists_reversed_ratios}
-(\lean{LocalKnotsReversalSymmetry.lean}).
-\end{leanremark}
 
 \subsection{The local comparisons}\label{s04:inputs}
 
@@ -338,37 +299,12 @@ $d_k=d$ is constant for $k\ge K$ and every knot $r_k$, $k\ge K$, is capped by
 $C$, where $C\le C_0$. Then $A_*\le C$.
 \end{theorem}
 
-In the formal proof the hypotheses produce a bilateral sequence of curvatures
+In the proof the hypotheses produce a bilateral sequence of curvatures
 $w_j$, $j\in\Z$, limits of the ratios $a_{n_{j-1}}a_{n_{j+1}}/a_{n_j}^2$ along
 longer and longer arithmetic runs, with $|w_j|\le\sqrt{C^2-2}<1$ and all
 bilateral profiles bounded by $C$. The localization and the sharp comparison
 then give $A_*\le C$.
 
-\begin{leanremark}\raggedright
-The three local statements are the propositions \lean{PeakExclusion},
-\lean{DropExclusion} and \lean{RiseFlatExclusion} in
-\lean{LocalKnots.lean}. They are proved as \lean{peakExclusion}
-(\lean{SharpMaximumTerm.lean}), \lean{dropExclusion}
-(\lean{DropExclusionProof.lean}) and \lean{FinalAssembly.riseFlatExclusion}
-(\lean{FinalAssemblyDrop.lean}); Corollary~\ref{s04:cor-riseflat} is
-\lean{riseFlat_of_drop}. Theorem~\ref{s04:thm-plateau} is
-\lean{PlateauActualKnots.plateau_bound}, and
-Corollary~\ref{s04:cor-plateau} is
-\lean{MixedPlateauLength.reversed_plateau_bound} and
-\lean{MixedPlateauLength.knot_length_bound}. The test $T$ and $N$ are
-\lean{MixedTest.test} and \lean{MixedTest.numerator}.
-Theorem~\ref{s04:thm-mix}(1) enters through the proposition
-\lean{MixedSeparatedIntegral.SeparatedIntegralComparison}, proved as
-\lean{MixedSeparatedCertificate.separated_integral_comparison}, and
-\lean{MixedSeparatedIntegral.separated_margin}; part~(2) is the
-proposition \lean{IncreasingGapReduction.ArithmeticTestComparison}
-(stated with the non-strict conclusion, which suffices), proved as
-\lean{MixedArithmeticComparison.arithmetic_test_comparison}.
-Theorem~\ref{s04:thm-arith} is the composition of
-\lean{LongArithmeticRuns.exists_bilateral_of_constant_exposed_gap}
-and \lean{ArithmeticLocalizationK.bilateral_cap_ge}, the latter
-resting on \lean{PeriodicComparison.localized_bilateral_cap_ge}.
-\end{leanremark}
 
 \subsection{Classification of gap sequences}\label{s04:classification}
 
@@ -418,16 +354,6 @@ increasing from $N=k$ on. Otherwise $d_k\le d_{k+1}$ and $d_k\not<d_{k+1}$ for
 all $k\ge N_0$, so the sequence is constant from $N=N_0$ on.
 \end{proof}
 
-\begin{leanremark}\raggedright
-The three conditions are \lean{NoLatePeak}, \lean{NoLateFlatDrop}
-and \lean{NoLateRiseFlat} (\lean{GapSequence.lean}).
-Lemma~\ref{s04:lem-descent}: \lean{descent_propagates_backwards} and
-\lean{descent_chain_bound}. Lemma~\ref{s04:lem-nondecreasing}:
-\lean{eventually_nondecreasing_of_forbidden_patterns} and
-\lean{increase_propagates_forward}.
-Proposition~\ref{s04:prop-dichotomy}:
-\lean{eventually_constant_or_strictlyIncreasing}.
-\end{leanremark}
 
 \subsection{Exclusion of increasing gaps}\label{s04:increasing}
 
@@ -549,28 +475,6 @@ $\tfrac{12}{7}\|T_k\|_1\le N_k$ at all $224$ knots, contradicting
 Proposition~\ref{s04:prop-224}.
 \end{proof}
 
-\begin{leanremark}\raggedright
-Lemma~\ref{s04:lem-reciprocal}: \lean{nonsummable_reciprocal_of_plateau_bound}
-and \lean{IncreasingGapReduction.reciprocal_nonsummable_of_length_bound};
-for the knot sequence, \lean{MixedPlateauLength.reciprocal_nonsummable}.
-Lemma~\ref{s04:lem-blocks}: \lean{nonsummable_reciprocal_nearEqual_blocks}
-and \lean{nonsummable_reciprocal_nearEqual_blocks_of_monotone_tail}.
-Lemma~\ref{s04:lem-residues}: \lean{MixedGapResidues.dichotomy},
-\lean{MixedGapResidues.separated_of_not_arithmetic} and
-\lean{MixedGapResidues.large_relative_order}.
-Lemma~\ref{s04:lem-pairing}: \lean{MixedTest.rawPairing_identity},
-\lean{MixedTest.left_cancellation}, \lean{MixedTest.right_cancellation},
-\lean{MixedTest.actual_pairing} and
-\lean{MixedBlockExclusion.local_pairing_cap}; the bound
-$x_k^2+y_k^2\le1$ is \lean{MixedBlockExclusion.parameters_in_unit_ball}.
-Proposition~\ref{s04:prop-224}: \lean{MixedTelescoping.block_bound},
-\lean{MixedTelescoping.impossible_224} and
-\lean{MixedBlockExclusion.impossible_224_actual}.
-Proposition~\ref{s04:prop-increasing}:
-\lean{IncreasingGapReduction.mixed_knot_margin},
-\lean{IncreasingGapReduction.increasing_impossible} and
-\lean{MixedGapReductionVerified.increasing_impossible}.
-\end{leanremark}
 
 \subsection{Proof of the main theorem}\label{s04:assembly}
 
@@ -598,40 +502,6 @@ equality $\beta(f_{q_*,e(t_*)})=1/A_*$ and hence $B\ge1/A_*$.
 Theorem~\ref{s04:thm-upper} gives $B\le1/A_*$.
 \end{proof}
 
-The differences between the argument of this section and
-\cite[Section~5]{HHKK} are matters of organization. The local comparisons are
-stated for local knot triples of arbitrary entire functions, which makes the
-reversal of Proposition~\ref{s04:prop-reversal} a formal operation on these
-triples. The strict peak exclusion is used under a strict cap below $C_0$, which
+The strict peak exclusion is used under a strict cap below $C_0$, which
 suffices because $C<A_*<C_0$. The residue dichotomy produces relative order at
-least $10001$ while Theorem~\ref{s04:thm-mix}(2) needs only $2048$. Finally, the
-constant-gap case uses one eventually constant run, which is a special case of
-the hypothesis of \cite[Theorem~12.1]{HHKK}.
-
-\begin{leanremark}\raggedright
-The final assembly is in \lean{FinalAssemblyCore.lean},
-\lean{FinalAssembly.lean}, \lean{FinalAssemblyDrop.lean} and
-\lean{SharpMaximumTerm.lean}. The local exclusions give the pattern
-conditions along a capped knot sequence by
-\lean{FinalAssembly.lateGapExclusions_of_exclusions};
-\lean{MixedGapReductionVerified.eventually_constant_gap} combines the
-dichotomy with the increasing case. Theorem~\ref{s04:thm-upper} is
-\lean{FinalAssembly.lowerRatio_le_inv_activeNorm}, and
-\lean{Analytic.B_le_of_lowerRatio_le} turns it into $B\le1/A_*$.
-The dependency tree is:
-\begin{center}\small
-\begin{tabular}{l}
-\lean{sharpMaximumTermTheorem}\\
-\quad$\leftarrow$ \lean{peakExclusion}\\
-\quad$\leftarrow$ \lean{FinalAssembly.sharp_of_peakExclusion}\\
-\qquad$\leftarrow$ \lean{dropExclusion}, \lean{FinalAssembly.riseFlatExclusion}\\
-\qquad$\leftarrow$ \lean{FinalAssembly.sharp_of_exclusions}\\
-\qquad\quad$\leftarrow$ \lean{MixedArithmeticComparison.arithmetic_test_comparison}\\
-\qquad\quad$\leftarrow$ \lean{FinalAssembly.sharp_of_exclusions_and_arith}\\
-\qquad\qquad$\leftarrow$ \lean{ThetaRoot.exists_critical_triple_with_entire}\\
-\qquad\qquad$\leftarrow$ \lean{StrictCapKnots.exists_knots_of_liminf_gt}\\
-\qquad\qquad$\leftarrow$ \lean{MixedGapReductionVerified.bilateral_of_gap_comparisons}\\
-\qquad\qquad$\leftarrow$ \lean{ArithmeticLocalizationK.bilateral_cap_ge}
-\end{tabular}
-\end{center}
-\end{leanremark}
+least $10001$, while Theorem~\ref{s04:thm-mix}(2) needs only $2048$.

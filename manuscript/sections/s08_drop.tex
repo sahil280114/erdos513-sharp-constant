@@ -3,7 +3,8 @@
 This section gives the second and third local exclusions: two equal gaps cannot be followed
 by a smaller one, and, by finite reversal, a gap cannot be followed by a larger equal pair.
 The first is \cite[Theorem~10.1]{HHKK}; we follow \cite[Section~10]{HHKK} and its
-supplementary Table~D. The local configuration, the cap and the constants \(C_0\), \(C_1\),
+supplementary Table~D; the directed form of the known-coefficient prune and the check of
+coverage by binary partitions are the argument of this work. The local configuration, the cap and the constants \(C_0\), \(C_1\),
 \(T_0\) are as in the section on the exclusion of a strict local maximum: radii
 \(r_0<r_1<r_2\), indices \(n_0<n_1<n_2<n_3\) with \(n_l,n_{l+1}\) maximal at \(r_l\), and
 three consecutive gaps.
@@ -16,14 +17,6 @@ If a configuration of three knots is capped by \(C_0\), its gaps cannot be \(d,d
 Unlike the peak exclusion, the cap \(C_0\) itself is allowed: no step of the proof reverses
 the configuration.
 
-\begin{leanremark}\raggedright
-The statement is \lean{Erdos513.DropExclusion} (\texttt{LocalKnots.lean}). It is proved as
-\lean{Erdos513.dropExclusion} (\texttt{DropExclusionProof.lean}), by
-\lean{DropCover.dropExclusion_of_covers} applied to the three generated covers
-\lean{Certificates.SurrogateDCover.order2.cover},
-\lean{Certificates.SurrogateDCover.orders3to5.cover} and
-\lean{Certificates.SurrogateDCover.order6up.cover}.
-\end{leanremark}
 
 \subsection{Normalization}\label{s08:normal}
 Let the gaps be \(d,d,E\) with \(0<E<d\), and put \(\rho=E/d\in(0,1)\). In units of \(d\)
@@ -49,14 +42,6 @@ a=\Bigl(\frac{r_0}{r_1}\Bigr)^{d/h},\qquad b=\Bigl(\frac{r_1}{r_2}\Bigr)^{d/h},
 \qquad (a,b,t)\in[0,1]^3 .
 \]
 
-\begin{leanremark}\raggedright
-\texttt{DropParameters.lean}: \lean{DropParameters.order}, \lean{DropParameters.model},
-\lean{DropParameters.xi}, \lean{DropParameters.point} (the point \((a,b,t)\)).
-\texttt{DropModelParameters.lean}: \lean{DropModelParameters.two_le_order},
-\lean{DropModelParameters.point_mem}, \lean{DropModelParameters.phase_t_of_im_nonneg},
-\lean{DropModelParameters.phase_t_of_im_nonpos}. The reduction to \(\Im\xi\ge0\) is
-\lean{DropModelGauge.margin_conj} (\texttt{DropModelGaugeMargin.lean}).
-\end{leanremark}
 
 \subsection{The three models of Table D}\label{s08:models}
 The order \(o\) selects the ceiling \(r/h\) and the two-residue norm \(\Psi^{(2)}_{\eta,\zeta}
@@ -108,12 +93,6 @@ test keeps the cancellation of unknown columns and the numerator, and the norm i
 coordinatewise increasing.
 \end{proof}
 
-\begin{leanremark}\raggedright
-Lemma~\ref{s08:ceil}: \lean{DropModelParameters.ceiling_bound} and
-\lean{DropModelCyclic.cyclicCap}. The attenuation is \lean{DropModelTransport.model_transport}.
-Proposition~\ref{s08:model-ineq} is \lean{DropModelMargin.drop_margin_nonpos}, with box form
-\lean{DropModelMargin.margin_excludes}.
-\end{leanremark}
 
 \subsection{Energy and known-test prunes}\label{s08:prunes}
 Two single-knot tests at the middle knot discard boxes without a comparison. Both use the
@@ -136,7 +115,7 @@ Let \(0\le X\le a^h\) and \(0\le Y\le b^r\), put
 \[
 N=2+X^2+Y^2,\qquad M=(2+X)^2+Y^2,
 \]
-and let \(V\le2(1+2X^2+2X\cos(\pi t))\). Then
+and let \(0\le V\le2(1+2X^2+2X\cos(\pi t))\). Then
 \[
 N\le C_0\Bigl(\sqrt N-\frac{V}{2\sqrt N(\sqrt M+\sqrt N)^2}-\frac{\eta(2+X^2)Y^2}{M^{3/2}}\Bigr).
 \]
@@ -163,69 +142,73 @@ and averaging removes the linear term. The quadratic correction of \(\Psi\) is a
 nonnegative and is dropped.
 \end{proof}
 
-A box is discarded by the known test if \(N\) exceeds \(C_0\) times the bound of
-Lemma~\ref{s08:known} with \(X=a_{\rm lo}^h\), \(Y=b_{\rm lo}^r\), and \(V\) computed from a
-lower bound for \(\cos(\pi t_{\rm hi})\) (the cosine decreases on \([0,1]\)). The exact tests
-use upward roots in the subtracted denominators and a lower cosine in \(V\).
+The known test on a box \([a_{\rm lo},a_{\rm hi}]\times[b_{\rm lo},b_{\rm hi}]\times
+[t_{\rm lo},t_{\rm hi}]\) with \(a_{\rm lo},b_{\rm lo}\ge0\) and \(t_{\rm hi}\le1\) is the
+following rational computation. Put \(X=a_{\rm lo}^h\) and \(Y=b_{\rm lo}^r\), so that
+\(X\le a^h\) and \(Y\le b^r\) at every point of the box. Let \(\kappa\) be the real part of
+the rational Taylor approximation of \(e^{i\pi t_{\rm hi}}\) used for the phases of the
+corner certificates, minus its certified error bound; then \(\kappa\le\cos(\pi t_{\rm hi})\le
+\cos(\pi t)\) for \(0\le t\le t_{\rm hi}\le1\), since the cosine decreases on \([0,\pi]\). Put
+\[
+V=\max\bigl(0,\,2(1+2X^2+2X\kappa)\bigr),
+\]
+so that \(0\le V\le2(1+2X^2+2X\cos(\pi t))\). Let \(\bar s_N\ge\sqrt N\) and
+\(\bar s_M\ge\sqrt M\) be the square roots rounded upward to multiples of \(2^{-40}\). The box
+is discarded if
+\[
+C_0\Bigl(\bar s_N-\frac{V}{2\bar s_N(\bar s_M+\bar s_N)^2}-\frac{\eta(2+X^2)Y^2}{M\,\bar s_M}\Bigr)<N .
+\]
+Replacing the roots by the larger values \(\bar s_N,\bar s_M\) only increases the bracket, so
+the bracket is at least the bound of Lemma~\ref{s08:known}, and a discarded box contains no
+actual parameter point.
 
-In the Lean version the roots are rounded upward at scale \(2^{-40}\), \(V\) is replaced by
-\(\max(0,V)\), and the lower cosine comes from the Taylor enclosure of \(e^{i\pi t}\) already
-used for the corner certificates; all three changes are on the safe side.
-
-\begin{leanremark}\raggedright
-Lemma~\ref{s08:energy}: \lean{DropPrune.energy}. Lemma~\ref{s08:known}:
-\lean{DropPrune.pairing_le}, \lean{DropPrune.value_testVector_le},
-\lean{DropPrune.known_test}. Rational tests and soundness: \lean{DropPrune.energyPrune},
-\lean{DropPrune.knownPrune}, \lean{DropPrune.prune_excludes}; the 559 box theorems are in
-\texttt{DropPruneBox*Part*.lean}.
-\end{leanremark}
 
 \subsection{Box comparisons and covers}\label{s08:boxes}
-The boxes of each model cover the closed unit cube in \((a,b,t)\). Each box that is not
-pruned carries either a fixed raw row or eight vertex rows, one per corner. The test
-vectors use the modes \(-9,\dots,9\) and the \(512\)-point grid of the directed integration
-of the section on Fourier comparisons at three knots. At each used corner the margin of
-Proposition~\ref{s08:model-ineq} is bounded below after the coefficient, phase and
-integration allowances. For a row interpolated from vertex rows, the smallest corner floor
-is lowered by the mixed interpolation allowance \(w^2MB_2/8+wDB_1/4\) for each raw entry and
-its factor (\(M\) bounds the endpoint magnitudes, \(D\) the edge differences, \(B_1,B_2\) the
-derivative bounds of the factor, \(w\) the width), summed over the coordinates and sent
-through the numerator and the Euclidean coefficient bound. A fixed row is the case \(D=0\).
-The counts are those of \cite[Section~10]{HHKK}:
+The boxes of each model are those of the supplementary Table~D of \cite{HHKK}. Each box that
+is not pruned carries either a fixed raw row or eight vertex rows, one per corner. The test
+vectors use the modes \(-9,\dots,9\). At each used corner a rational lower bound (corner
+floor) for the margin of Proposition~\ref{s08:model-ineq} is certified exactly as in the
+previous section: the coefficients are rounded to Gaussian integers at scale \(2^{40}\), the
+angular means are bounded by the directed integration of the section on Fourier comparisons
+at three knots on the \(512\)-point grid, with the grid roots of unity and the phases
+\(e^{i\pi t}\) enclosed with complex error at most \(2^{-37}\), and the numerator is bounded
+below exactly. For a row interpolated from vertex rows, the smallest corner floor is lowered
+by the mixed interpolation allowance of \cite[Section~10]{HHKK},
+\(w^2MB_2/8+wDB_1/4\) for each raw entry and its factor (\(M\) bounds the endpoint magnitudes,
+\(D\) the edge differences, \(B_1,B_2\) the derivative bounds of the factor, \(w\) the width),
+summed over the coordinates and sent through the numerator and the Euclidean coefficient
+bound; it is computed in exact rational arithmetic. A fixed row is the case \(D=0\), checked at
+all eight corners. A box is accepted when the allowance is smaller than the smallest corner
+floor, and then every point of the box has a raw row with positive margin.
+
+The boxes of each model form a recursive binary (guillotine) partition of the closed unit cube
+in \((a,b,t)\); each split node of the partition tree, which states that a rational box is the
+union of its two halves along one coordinate, is checked by an exact comparison of rational
+endpoints. Hence every point of the cube, including its boundary, lies in some box. The box
+counts are those of \cite[Section~10]{HHKK}:
 \[
-\begin{array}{c|r|r|r|rr|r}
+\begin{array}{c|r|r|r|rr}
 o&\text{boxes}&\text{interpolated}&\text{fixed}&
-\text{energy}&\text{known test}&10^9\,\text{minimum margin floor}\\ \hline
-2&1377&1213&0&81&83&9863\\
-3\text{--}5&2084&1859&0&93&132&11901\\
-\ge6&2345&2154&21&87&83&229
+\text{energy}&\text{known test}\\ \hline
+2&1377&1213&0&81&83\\
+3\text{--}5&2084&1859&0&93&132\\
+\ge6&2345&2154&21&87&83
 \end{array}
 \]
 In all, \(5{,}806\) boxes: \(5{,}247\) comparison boxes and \(559\) prunes (\(261\) energy,
-\(298\) known test). The interpolated boxes use \(8{,}329\) distinct vertex rows.
+\(298\) known test). The interpolated boxes use \(8{,}329\) distinct vertex rows. With the
+\(168\) corners of the \(21\) fixed-row boxes, the corner floors are \(8{,}497\) certificates
+(\(1{,}853\), \(2{,}823\) and \(3{,}821\) for the three models).
 
 \begin{proof}[Proof of Theorem~\ref{s08:drop-main}]
 Let a configuration capped by \(C_0\) have gaps \(d,d,E\) with \(0<E<d\). Its order selects a
-model, and its parameter point lies in the unit cube, hence in some box of that model's
-cover. On a comparison box every point has a raw row with positive margin, which
+model, and its parameter point lies in the unit cube, hence, by the cover, in some box of
+that model. On a comparison box every point has a raw row with positive margin, which
 contradicts Proposition~\ref{s08:model-ineq}. On an energy box Lemma~\ref{s08:energy}
 fails, and on a known-test box Lemma~\ref{s08:known} fails. Hence no such configuration
 exists.
 \end{proof}
 
-\noindent\textit{The verified version.} Every box is checked by Lean's kernel. The corner
-floors are \(8{,}497\) natural-number certificates (\(1{,}853\), \(2{,}823\) and \(3{,}821\) for
-the three models), in \(1{,}063\) generated modules.
-The interpolation step is the paper's mixed allowance, computed in rational arithmetic. As in
-the previous section, coverage is not derived from volumes: each cover is a recursive binary
-partition of the unit cube whose split nodes are checked by exact subset tests.
-
-\begin{leanremark}\raggedright
-Boxes: \lean{SurrogateBox.boxCheck_sound8}, with the generated modules
-\texttt{Certificates/SurrogateDNat\_*} and \texttt{SurrogateDBox\_*}. Covers
-(\texttt{DropCover.lean}): \lean{DropCover.excluded_of_margin},
-\lean{DropCover.excluded_of_prune}, \lean{DropCover.excluded_split}.
-\end{leanremark}
 
 \subsection{The rise--flat exclusion by reversal}\label{s08:riseflat}
 
@@ -244,11 +227,3 @@ norms uniformly there, so the reflected polynomial carries a configuration at th
 equal gaps followed by a smaller one, which Theorem~\ref{s08:drop-main} excludes at the
 cap \(C_0\ge C'\).
 \end{proof}
-
-\begin{leanremark}\raggedright
-\texttt{LocalKnotsReversal.lean}: \lean{LocalKnots.reversed},
-\lean{LocalKnots.eventually_reversed_capped}, \lean{LocalKnots.exists_reversed}, and the
-corollary \lean{Erdos513.riseFlat_of_drop}, whose statement is
-\lean{Erdos513.RiseFlatExclusion}. Both exclusions of this section enter the final assembly
-in \lean{FinalAssembly.sharp_of_peakExclusion} (\texttt{FinalAssemblyDrop.lean}).
-\end{leanremark}

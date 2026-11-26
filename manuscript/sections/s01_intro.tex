@@ -55,10 +55,14 @@ by the theorem \lean{Erdos513.sharpMaximumTermTheorem}, which depends only on th
 including \(28{,}578\) corner certificates for the local exclusions, are evaluated by
 Lean's kernel; no external computation is trusted (Sections~\ref{s11:anchor}
 and~\ref{s12:anchor}).
-\item \textbf{A more detailed exposition.} The original paper is very compressed. We expand
-the arguments into statements and proofs, and where the verified argument differs from the
-printed one (for example in the two-edge cyclic estimate and the weighted tail bound) we
-present the verified version and say so.
+\item \textbf{New arguments where the verified proof departs from the paper.} At several
+points the formal proof uses a different argument from the one printed in \cite{HHKK}: among
+them the certified Newton--Banach construction of the critical parameters and uniqueness from
+periodic rigidity, the Toeplitz-determinant proof of the Schur inequalities, the two-edge cyclic
+estimate, the weighted tail bound, the algebraic phase synchronization, and the certificate
+formats and recursive covers for the exact comparisons. In each such place this manuscript
+presents only the verified argument, and those arguments are the contribution of this work.
+Steps that follow \cite{HHKK} are credited to them where they occur.
 \end{enumerate}
 
 \subsection{Outline of the proof}

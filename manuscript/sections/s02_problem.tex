@@ -6,7 +6,7 @@
 This section fixes the objects of the problem, states the main theorem in the
 form proved by Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK}, and records the
 notation used in the rest of the paper. The definitions follow \cite[Section~1]{HHKK}
-and are those of the Lean target statement; the only difference from
+and are those of the formally verified statement; the only difference from
 \cite{HHKK} is that we work with the bounded ratio $\mu/M$ instead of the
 possibly infinite ratio $M/\mu$, and Lemma~\ref{s02:lem-reciprocal} shows that
 the two formulations define the same constant.
@@ -103,35 +103,9 @@ $[1,\infty]$, which is the claim.
 \end{proof}
 
 In particular, an inequality $\beta(f)>1/A$ with $A>0$ is the same as
-$Q(f)<A$. We use whichever form is convenient. The formal development never
-manipulates an infinite real limit superior: it works throughout with the
-bounded ratio $\mu/M$, which is the quantity in the problem's definition
-\cite{EP513}.
+$Q(f)<A$. We work throughout with the bounded ratio $\mu/M$, so that no
+infinite limit superior has to be manipulated.
 
-\begin{leanremark}\raggedright
-In the Lean remarks of Sections~\ref{s02:problem}--\ref{s04:reduction},
-declaration names are written relative to the root namespace \lean{Erdos513};
-names beginning with \lean{Mt51a} belong to the namespace of the files
-derived from Tomar's development \cite{Tomar}, and file names are relative
-to \lean{lean/Erdos513/}. The objects of this subsection are defined in
-\lean{Tomar/Statement.lean}, a file derived from Tomar's development \cite{Tomar}:
-\lean{Mt51a.coeff} (the coefficient $f^{(n)}(0)/n!$, defined by iterated derivatives),
-\lean{Mt51a.maxTerm}, \lean{Mt51a.maxModulus} (a supremum over the actual circle),
-\lean{Mt51a.IsTranscendentalEntire} (complex differentiable everywhere and
-different from every polynomial function) and \lean{Mt51a.B}. Maximality is
-\lean{Mt51a.IsMax}. The individual value $\beta(f)$ is
-\lean{Analytic.lowerRatio}, the limit inferior of
-\lean{Analytic.ratio}. Lemma~\ref{s02:lem-basic} is checked by
-\lean{Mt51a.exists_isMax}, \lean{Mt51a.maxTerm_le_maxModulus},
-\lean{Analytic.sum_sq_term_le_maxModulus_sq},
-\lean{Mt51a.isMax_mono}, \lean{Analytic.isMax_between} and
-\lean{Analytic.isMax_unique_between}; boundedness of the ratio is
-\lean{Analytic.ratio_eventually_mem_Ioc}, and $0\le B\le 1$ is
-\lean{Analytic.B_nonneg} and \lean{Analytic.B_le_one}.
-The two order facts used to compute $B$ are
-\lean{Analytic.lowerRatio_le_B} and
-\lean{Analytic.B_le_of_lowerRatio_le}.
-\end{leanremark}
 
 \subsection{Knots, gaps and normalized profiles}\label{s02:knots}
 
@@ -240,9 +214,10 @@ attains the supremum: $\beta(f_*)=\liminf_{r\to\infty}\mu(r,f_*)/M(r,f_*)=1/A_*$
 The enclosure of $A_*$ gives $0.585078817<B<0.585078822$. The theorem,
 the constant and the proof strategy are due to \cite{HHKK}. What this
 manuscript adds is a complete exposition with the correction of the residue
-classification in \cite[Section~9.2]{HHKK}, a complete formal verification in
-Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}, and, at a few places, a
-different verified argument; each such place is identified in the text.
+classification in \cite[Section~9.2]{HHKK} and, at a few places, a
+different argument; each such place is identified in the text. The
+formal verification is described separately in Sections~\ref{s11:anchor}
+and~\ref{s12:anchor} and in the declaration index.
 
 The proof has two halves. The lower bound $B\ge1/A_*$, together with the
 existence, uniqueness and enclosure of the critical triple and the attainment
@@ -254,34 +229,6 @@ the later sections on the plateau bound, the Fourier comparisons at three
 knots, the strict peak, the drop after two equal gaps, the localization on
 arithmetic windows and the sharp arithmetic comparison.
 
-\begin{leanremark}\raggedright
-Theorem~\ref{s02:thm-main} is the proposition
-\lean{Target.SharpMaximumTermTheorem} in
-\lean{Target.lean}, and it is proved, with no hypotheses, as
-\lean{sharpMaximumTermTheorem} in
-\lean{SharpMaximumTerm.lean}. The proposition asserts the
-existence of $(q,t,y)$ with \lean{Target.parameterBox} (the box
-$\mathcal B$ with the exact rational endpoints) and
-\lean{Target.criticalEquations} (the system \eqref{s02:eq-system},
-each partial derivative written as Lean's one-variable \lean{deriv} of the
-corresponding slice of $R$), uniqueness of such a triple in $\mathcal B$, the
-two strict bounds $170917142/10^8<A<170917143/10^8$ for
-$A=$\,\lean{Theta.activeNorm q t}, the equality of \lean{Mt51a.B} with the
-inverse of $A$, transcendence of
-\lean{Theta.entire q t}, and the equality of the limit inferior of
-$\mu/M$ for that function with $A^{-1}$. The theta objects are defined in
-\lean{Theta.lean}: \lean{Theta.triangular} ($T_n$),
-\lean{Theta.arc} ($e(t)$), \lean{Theta.oddCosine} ($S_n$),
-\lean{Theta.squaredValue} ($R$), \lean{Theta.activeNorm} ($A$)
-and \lean{Theta.entire}, whose $n$-th coefficient
-\lean{Theta.coefficient} is $q^{T_n}e(t)^{\binom n2}$, the coefficient
-of $f_{q,e(t)}$. The limit inferior in the target is the original one, the
-same expression that occurs in \lean{Mt51a.B}; no finite truncation of the
-function or of the limit is substituted. Every theorem of the development
-depends only on the axioms \lean{propext}, \lean{Classical.choice} and
-\lean{Quot.sound}. The correspondence between the formal and the informal
-statement is discussed further in the repository note \lean{notes/statement_mapping.md}.
-\end{leanremark}
 
 \subsection{Constants and conventions}\label{s02:constants}
 
@@ -301,5 +248,5 @@ $r$ force $M(r,f)^2\ge3\mu(r,f)^2$.
 All numerical statements are exact inequalities between rational numbers or
 rigorous enclosures of real quantities. Whenever a step relies on a large
 finite computation we describe what is checked and how many cases there are;
-the data themselves are kernel-checked in the Lean development and are not
-reproduced here.
+the exact checks and their data are described in the certificate section
+and the appendices.

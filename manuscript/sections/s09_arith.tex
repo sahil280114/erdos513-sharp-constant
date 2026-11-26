@@ -15,11 +15,15 @@ chain of exact finite comparisons localizes every curvature in the small disk
 |w_j-c_*|\le \tfrac1{40},\qquad c_*=\frac{-191206+204897\,i}{10^6}.
 \]
 The next section, on the sharp arithmetic comparison, shows that a localized
-bilateral model cannot have cap below $A_*$. The theorem, the constants, the angular
-row tables and all the comparisons below are due to Howe, Huffman, Kohlmeyer and
-Kruer \cite{HHKK}. The correction of the residue classification in Section~9.2 of
-\cite{HHKK} does not touch this part of the proof. Where the Lean proof uses a
-different but verified argument, or a different finite certificate, we say so.
+bilateral model cannot have cap below $A_*$. The strategy of localization, the
+virtual-radius comparisons, the angular row tables, the parameter windows and the
+constants are due to Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK}. The correction of the
+residue classification in Section~9.2 of \cite{HHKK} does not touch this part of the
+proof. Three steps are proved here by arguments of this work: the phase synchronization
+(an algebraic estimate with a larger tail allowance), the exact checks of the
+parameter covers (at endpoint scale $2^{80}$, with refined covers that need no slope
+estimate), and the exact check of the adjacent-pair disk (with interval coefficients
+at scale $2^{80}$ and a convex--Lipschitz interpolation lemma).
 
 \subsection{Conventions}\label{s09:conv}
 
@@ -45,8 +49,10 @@ H_j(x)=\sum_{n\ge0}\Bigl(e^{iJ_nx}P_j^+(n)+e^{-iJ_nx}P_j^-(n)\Bigr)
 \end{equation}
 and the \emph{Laurent profile} is
 \begin{equation}\label{s09:eq:laurent}
-\Phi_j(z)=\sum_{m\in\Z}c_j(m)z^m,\qquad
-c_j(0)=c_j(1)=1,\quad c_j(n+1)=P_j^+(n),\quad c_j(-n)=P_j^-(n)\quad(n\ge1).
+\begin{gathered}
+\Phi_j(z)=\sum_{m\in\Z}c_j(m)z^m,\qquad c_j(0)=c_j(1)=1,\\
+c_j(n+1)=P_j^+(n),\qquad c_j(-n)=P_j^-(n)\quad(n\ge1).
+\end{gathered}
 \end{equation}
 One checks termwise that $H_j(x)=e^{-ix}\Phi_j(e^{2ix})$, so
 $\sup_x|H_j(x)|=\sup_{|z|=1}|\Phi_j(z)|$. We write $\|\cdot\|$ for either supremum. The
@@ -58,8 +64,7 @@ In \cite[Section 11]{HHKK} the Laurent profile at the knot between exposed indic
 and $j+1$ is written $H_j(z)=\sum_n b_j(n)z^n$, with
 $b_j(-n)=\prod_{r<n}w_{j-r}^{n-r}$ and $b_j(n+1)=\prod_{r<n}w_{j+1+r}^{n-r}$. Thus
 their $b_j(n)$ is our $c_{j+1}(n)$ and their $H_j$ is our $\Phi_{j+1}$. We use the shifted
-index because it is the one used in \cite[Section 12]{HHKK} and in the Lean
-development, where $H_j(x)$ is \lean{CurvatureProfiles.profile w j x}.
+index because it is the one used in \cite[Section 12]{HHKK}.
 \end{remark}
 
 \begin{definition}\label{s09:def:model}
@@ -85,14 +90,6 @@ claim is Parseval's identity for $\Phi_j$ on the unit circle, retaining the four
 coefficients at degrees $-1,0,1,2$.
 \end{proof}
 
-\begin{leanremark}\raggedright
-\lean{CurvatureProfiles.norm_positiveProduct_le}, \lean{CurvatureProfiles.norm_negativeProduct_le},
-\lean{CurvatureProfiles.norm_profile_sub_truncated_le} (with
-\lean{CurvatureProfiles.tailBound}), \lean{CurvatureLaurent.laurent_character} (the
-identity $H_j(x)=e^{-ix}\Phi_j(e^{2ix})$) and
-\lean{CurvatureBesselLimit.four_mode_bound}, in \texttt{CurvatureProfiles.lean},
-\texttt{CurvatureLaurent.lean}, \texttt{CurvatureBesselLimit.lean}.
-\end{leanremark}
 
 \subsection{Bilateral profiles from long arithmetic runs}\label{s09:bilat}
 
@@ -200,17 +197,6 @@ $w\mapsto(w_{-j-1})_j$ and conjugation $w\mapsto(\bar w_j)_j$ preserve the class
 bilateral models with a given radius and cap: reflection interchanges the two outward
 tails of each profile, and conjugation conjugates every profile and reflects its angle.
 
-\begin{leanremark}\raggedright
-Lemma~\ref{s09:lem:ratio}: \lean{CurvatureCoefficientProducts.positiveProduct_secondRatio}
-and its negative analogue. Proposition~\ref{s09:prop:extract}:
-\lean{LongArithmeticRuns.exists_bilateral_of_arithmetic_runs}, for the actual entire
-function, via \lean{CurvatureCompactLimit.exists_capped_bilateral_limit} and the Fej\'er
-lemmas \lean{Fejer.norm_mean_le}, \lean{Fejer.dualCap_of_tendsto}; the corollary for an
-eventually constant exposed gap is \lean{LongArithmeticRuns.exists_bilateral_of_constant_exposed_gap}.
-Lemma~\ref{s09:lem:max}: \lean{CurvatureMaximum.exists_attained_maximum}. Symmetries:
-\lean{CurvatureReflection.profile_cap_reflect}, \lean{CurvatureConjugate.profile_cap_conjugate}.
-No division by a limiting curvature occurs, and zero curvatures are allowed throughout.
-\end{leanremark}
 
 \subsection{Radial evaluations and virtual radii}\label{s09:virtual}
 
@@ -333,19 +319,6 @@ $\max(R,|w_{j\pm1}|/R)$, and since $|w_{j\pm1}|\ge m$ this is at most $|w_{j\pm1
 \end{equation}
 in the single phase sector.
 
-\begin{leanremark}\raggedright
-Lemma~\ref{s09:lem:adjacent}: \lean{CurvatureLaurent.laurent_recurrence}, iterated in
-\lean{CurvatureKnotTransport.laurent_transport}. Lemma~\ref{s09:lem:envelope}:
-\lean{CurvatureRadial.norm_le_annulus}, \lean{CurvatureRadial.norm_le_unit_disk},
-\lean{CurvatureRadial.norm_virtualLeft_le}; the Lean proof proceeds knot by knot with exact
-finite transport. Identity \eqref{s09:eq:F}, including $x=0$:
-\lean{CurvatureSymmetric.symmetric_formula}. Proposition~\ref{s09:prop:virtual}:
-\lean{CurvatureSymmetric.norm_virtualSymmetric_le}. The majorant $J_{l,r}$:
-\lean{ArithmeticSectorSupport.norm_le_linearMajorant}. Proposition~\ref{s09:prop:corrected}:
-\lean{CurvatureCorrectedVirtual.norm_virtualSymmetric_le_corrected}, at every depth with
-$R^k\le m^{k-1}$. The slack $3/400$ in \eqref{s09:eq:slack}:
-\lean{CurvatureVirtualTwo.norm_virtual_two_source_slack}.
-\end{leanremark}
 
 \subsection{Angular rows and the lower expression}\label{s09:rows}
 
@@ -441,40 +414,34 @@ $R^{2K(N+1)}$ times the negative one, and at smaller depths the two multipliers 
 dominated by the outermost negative one, using $R^6+R^{13}\le1$ ($K=1$) and
 $R^5(1+R^{21})\le1$, $R^{11}(1+R^7)\le1$ ($K=2$).
 
-On a box $[x_l,x_u]\times[t_l,t_u]$, terms with the same power of $x$ are summed before
-taking endpoint ranges, and the complex coordinate intervals are multiplied by enclosures
-of $\xi^n$ (endpoint powers and any cardinal points between them on the lifted arc). For an
-unknown, the largest support over the four corners of the factor rectangle is subtracted,
-which is legitimate by convexity. Square roots are taken upward at scale $2^{56}$.
+\paragraph{Evaluation on a box} We check $\Lambda>C_0$ on a box $[x_l,x_u]\times[t_l,t_u]$
+by exact interval arithmetic, with all endpoints integers over the denominator $2^{80}$.
+The moments $M_{g,j}$ are computed exactly from the Gaussian rational sample points of
+the row list. Since $\xi=\chi(t)$ and, for $0\le s\le t\le1$, $\dRe\chi$ is nonincreasing
+and $\dIm\chi$ is nondecreasing (indeed $\dRe\chi(t)=(1-t^2)/(1+t^2)$, and
+$\dIm\chi(t)-\dIm\chi(s)=2(t-s)(1-st)/((1+s^2)(1+t^2))\ge0$), the phase $\xi$ lies in the
+coordinate rectangle spanned by $\chi(t_u)$ and $\chi(t_l)$; the powers $\xi^n$ are
+enclosed by repeated complex interval multiplication of this rectangle, and powers of
+$x$ by their endpoint values. Every square root (of a radius, or of a squared norm in a
+disk support) is replaced by a proposed rational upper bound, accepted only after its
+square has been compared exactly with the radicand. For an unknown with support
+$\mathcal S$, the factor $-\bar D_n$ lies in a complex rectangle, and since $\mathcal S$ is
+convex (Lemma~\ref{s09:lem:support}) its maximum over the rectangle is attained at one of
+the four corners; the largest corner value is subtracted. The branch decisions of the
+piecewise formula for $\mathcal S$ are themselves decided exactly in rational arithmetic.
+A box is accepted when the resulting lower endpoint of $\Lambda$ is strictly above the cap.
 
-\paragraph{Radial floors} Some covers test only the upper radial boundary $y$ of a
-strip. If the known real slope in $x$ is $B$ and $B_n$ is the coefficient of $x^n$ in the
-unrotated pairing factor, then for $x\le y$
-\begin{equation}\label{s09:eq:slope}
-\Lambda(x)\ge\Lambda(y)+(y-x)\Bigl[-B-\sum_{n=2}^Nny^{n-1}|B_n|\Bigr],
-\end{equation}
-by the Lipschitz property of the supports and $y^n-x^n\le ny^{n-1}(y-x)$. At each phase
-interval one uses a lower bound for the bracket and, if it is negative, multiplies it by
-$y-x_l$ for the whole floor interval.
-
-\begin{leanremark}\raggedright
-Row averages: \lean{ArithmeticRows.average_le}. Lemma~\ref{s09:lem:support}:
-\lean{ArithmeticSectorSupport.point_le_support}, \lean{ArithmeticSectorSupport.exists_attaining},
-\lean{ArithmeticSectorSupport.convexOn_support}, \lean{ArithmeticSectorSupport.lipschitz_support}
-(proved with planar coordinates and conic decompositions). Product sectors:
-\lean{ArithmeticSectorSupport.list_product_sector},
-\lean{CurvatureProductSectors.normalizedOutward_support}; they are certified by positive cross
-products of all intermediate powers of the endpoint rays, with no choice of complex argument.
-Tail $\tau_{N,K}$: \lean{CurvatureVirtualTail.norm_virtual_sub_truncation_le}.
-Lemma~\ref{s09:lem:lower} for A6--A11: \lean{ArithmeticWindowBridge.rowLower_le_cap}.
-\end{leanremark}
 
 \subsection{The arithmetic parameter covers}\label{s09:covers}
 
-The covers A1--A11 are recorded in Table A (see the appendix on tables). Each leaf of a
-cover is a box in $(x,t)$ together with the index of one row list, and on each leaf the
-directed lower value $\Lambda$ exceeds the relevant cap; by Lemma~\ref{s09:lem:lower} the box
-contains no curvature. The compact domain and the cap obtained at the previous step are
+The row lists of the covers A1--A11 are those of Table A of \cite{HHKK} (see the
+appendix on tables), used unchanged. Each leaf of a cover is a rectangle in $(x,t)$
+together with the index of one row list, and on each leaf the lower value $\Lambda$,
+evaluated as described above, exceeds the relevant cap; by Lemma~\ref{s09:lem:lower} the
+rectangle contains no curvature. The covers are refined where the exact evaluation
+needs it: some rectangles are bisected, and A7 and the floor strips of A9 and A10
+are covered by ordinary rectangles, each checked directly. The leaf counts are listed in the proof of
+Theorem~\ref{s09:thm:windows}. The compact domain and the cap obtained at the previous step are
 used for all neighbouring coefficients. Throughout, $w_j=x_j\chi(t_j)^2$ with $x_j=|w_j|$.
 
 \paragraph{A1: a first radius bound} Use the weaker cap $C_1$ and put $T=C_1^2-2$,
@@ -515,7 +482,9 @@ conjugate sectors
 (Indeed $\chi(.6)^2=(-161+240i)/289$.)
 
 \paragraph{Phase synchronization} Before products can be confined to a sector we must
-show that all imaginary parts have the same strict sign. Put $R=.32$, $c=161/289$ and
+show that all imaginary parts have the same strict sign. We use the same two angles
+$\pm\pi/6$ as \cite[Section 11.3]{HHKK}, but the estimates below are an argument of this work
+and differ from those of \cite{HHKK}. Put $R=.32$, $c=161/289$ and
 $s=240/289$, so that every curvature satisfies $|w|\le R$, $\dRe w\le-c|w|$ and
 $|\dIm w|\le Rs$.
 
@@ -525,10 +494,14 @@ $\dRe(u^2v')\le(R/c)(\dIm u)^2$ for every $u\in\C$.
 \end{lemma}
 
 \begin{proof}
-Write $v'=-\varrho e^{i\varphi}$ with $\varrho\le R$, $\cos\varphi\ge c$, and $u=a+ib$. Then
-$\dRe(u^2v')=\varrho\bigl(-a^2\cos\varphi+2ab\sin\varphi+b^2\cos\varphi\bigr)$. As a quadratic
-in $a$ the bracket is maximal at $a=b\tan\varphi$, where it equals $b^2/\cos\varphi$. Hence
-$\dRe(u^2v')\le\varrho b^2/\cos\varphi\le(R/c)b^2$.
+If $v'=0$ both sides are trivial, since $R\ge|v'|\ge0$. Otherwise $p=\dRe v'$ satisfies
+$-p\ge c|v'|>0$. Write $v'=p+iq$ and $u=a+ib$, so that
+$\dRe(u^2v')=(a^2-b^2)p-2abq$. Then
+\[
+|v'|^2b^2-(-p)\,\dRe(u^2v')=(p^2+q^2)b^2+(a^2-b^2)p^2-2abpq=(ap-bq)^2\ge0,
+\]
+so $\dRe(u^2v')\le\dfrac{|v'|^2}{-p}\,b^2$. Finally
+$|v'|^2/(-p)\le|v'|^2/(c|v'|)=|v'|/c\le R/c$, and $b=\dIm u$.
 \end{proof}
 
 \begin{proposition}\label{s09:prop:phase}
@@ -539,57 +512,99 @@ of the model, $\dIm w_j>0$ and $t_j\in[.6,1]$ for every $j$.
 
 \begin{proof}
 Fix a knot $j$ with nearest exterior curvatures $u=w_{j-1}$, $v=w_j$, and put
-$s_1=|\dIm u|$, $s_2=|\dIm v|$. Let $E,O$ be the even and odd parts of $H_j$ at the angle
-$x=\pi/6$, so that $H_j(\pm\pi/6)=E\pm O$ and
+$s_1=|\dIm u|$, $s_2=|\dIm v|$. Since $|w|\le R$ and $\dRe w\le-c|w|$ give
+$(\dIm w)^2=|w|^2-(\dRe w)^2\le(1-c^2)|w|^2=s^2|w|^2$, we have $s_1,s_2\in[0,S]$ with
+$S=Rs$. Let
+\[
+E=\tfrac12\bigl(H_j(\tfrac\pi6)+H_j(-\tfrac\pi6)\bigr),\qquad
+O=\tfrac12\bigl(H_j(\tfrac\pi6)-H_j(-\tfrac\pi6)\bigr),
+\]
+so that
 \[
 E=2\cos\tfrac\pi6+\sum_{n\ge1}\cos\bigl(J_n\tfrac\pi6\bigr)\bigl(P_j^+(n)+P_j^-(n)\bigr),\qquad
 O=i\sum_{n\ge1}\sin\bigl(J_n\tfrac\pi6\bigr)\bigl(P_j^+(n)-P_j^-(n)\bigr).
 \]
-The tied contribution to $E$ is $\sqrt3$. The cosines are $0$ for $n=1$, $-\sqrt3/2$ for
-$n=2,3$, $0$ for $n=4$, and always of modulus $0$ or $\sqrt3/2$. Since
-$P_j^+(2)=v^2w_{j+1}$ and $P_j^-(2)=u^2w_{j-2}$, Lemma~\ref{s09:lem:cubic} and the
-triangular bounds $|P^\pm_j(n)|\le R^{T_n}$ give
+
+\emph{The even part.} The cosines $\cos(J_n\pi/6)$ equal $\sqrt3/2,0,-\sqrt3/2,-\sqrt3/2,0$
+for $n=0,1,2,3,4$. Hence the truncation $E_5$ of $E$ to $n\le4$ is
 \[
-\dRe E\ge\sqrt3\Bigl(1-\frac{R(s_1^2+s_2^2)}{2c}-e\Bigr)>0,\qquad e=R^6+\frac{R^{15}}{1-R^6}.
+E_5=\sqrt3-\tfrac{\sqrt3}2\bigl(P_j^+(2)+P_j^-(2)+P_j^+(3)+P_j^-(3)\bigr).
 \]
-Suppose $\dIm u$ and $\dIm v$ have opposite weak signs. The nearest contribution to $O$ is
-$i(v-u)$, whose real part has absolute value $s_1+s_2$; the next two sines have modulus
-$1/2$, and the rest is bounded by $2R^{10}/(1-R^5)$. Thus $|O|\ge(s_1+s_2-h)_+$ with
-$h=R^3+R^6+2R^{10}/(1-R^5)$. The mean of the two squared values $|E\pm O|^2$ is
-$|E|^2+|O|^2$, so, using $(1-a)^2\ge1-2a$ and $(\sigma-h)_+^2\ge\sigma^2-2\sigma h$, the greater
-of $|H_j(\pm\pi/6)|^2$ is at least
+Since $P_j^+(2)=v^2w_{j+1}$ and $P_j^-(2)=u^2w_{j-2}$, Lemma~\ref{s09:lem:cubic} gives
+$\dRe P_j^+(2)\le(R/c)s_2^2$ and $\dRe P_j^-(2)\le(R/c)s_1^2$, and the triangular bounds
+$|P_j^\pm(3)|\le R^6$ give $\dRe P_j^\pm(3)\le R^6$. By Lemma~\ref{s09:lem:basic} (with $N=5$,
+$T_5=15$) the omitted part satisfies $|E-E_5|\le2R^{15}/(1-R^6)$; we do not use that the
+remaining cosines have modulus at most $\sqrt3/2$. As $\sqrt3\ge1$,
 \[
-3-\Bigl[(3R/c-1)(s_1^2+s_2^2)-2s_1s_2+2h(s_1+s_2)+6e\Bigr].
+\dRe E\ge\sqrt3\Bigl(1-\frac{R}{2c}(s_1^2+s_2^2)-e\Bigr),\qquad e=R^6+\frac{2R^{15}}{1-R^6}.
 \]
-The bracket is separately convex in $s_1,s_2\in[0,Rs]$, since $3R/c>1$. At the four corners,
-substitution bounds it by $3-C_0^2-.003$, so the greater squared value exceeds $C_0^2$, a
-contradiction. This excludes opposite weak signs, including zero imaginary parts. By
-induction along $\Z$ all imaginary parts have the sign of $\dIm w_0$; one common
-conjugation makes them positive, and then A3 gives $t_j\in[.6,1]$. Conjugation preserves the
-cap.
+The right side is positive: $s_i\le S$ and the exact value $1-(R/c)S^2-e>0.958$.
+
+\emph{The odd part.} The sines $\sin(J_n\pi/6)$ equal $1,\tfrac12,-\tfrac12$ for $n=1,2,3$,
+and $P_j^+(1)=v$, $P_j^-(1)=u$. The truncation of $O$ to $n\le3$ therefore differs from
+$i(v-u)$ by $\tfrac i2(P_j^+(2)-P_j^-(2))-\tfrac i2(P_j^+(3)-P_j^-(3))$, of modulus at most
+$R^3+R^6$, and the omitted part has modulus at most $2R^{10}/(1-R^5)$ by
+Lemma~\ref{s09:lem:basic} ($N=4$, $T_4=10$). Thus
+\[
+|O-i(v-u)|\le h,\qquad h=R^3+R^6+\frac{2R^{10}}{1-R^5}.
+\]
+Suppose that $\dIm u\cdot\dIm v\le0$. Then $\dRe\bigl(i(v-u)\bigr)=\dIm u-\dIm v$ has absolute
+value $s_1+s_2$, and so $|\dRe O|\ge s_1+s_2-h$.
+
+\emph{The contradiction.} Since $|H_j(\pm\pi/6)|\le C_0$,
+\[
+(\dRe E)^2+(\dRe O)^2\le|E|^2+|O|^2=\tfrac12\bigl(|H_j(\tfrac\pi6)|^2+|H_j(-\tfrac\pi6)|^2\bigr)\le C_0^2 .
+\]
+Put $a=\frac{R}{2c}(s_1^2+s_2^2)+e$. By the even estimate and positivity,
+$(\dRe E)^2\ge3(1-a)^2\ge3-6a=3-\frac{3R}c(s_1^2+s_2^2)-6e$. If $h\le s_1+s_2$ the odd
+estimate gives $(\dRe O)^2\ge(s_1+s_2-h)^2\ge(s_1+s_2)^2-2h(s_1+s_2)$, and if $h>s_1+s_2$ the
+same lower bound is negative. Adding,
+\[
+C_0^2\ge3-\mathcal Q,\qquad
+\mathcal Q=\Bigl(\frac{3R}c-1\Bigr)(s_1^2+s_2^2)-2s_1s_2+2h(s_1+s_2)+6e .
+\]
+We bound $\mathcal Q$ on $[0,S]^2$. Put $q_0=3R/c-1\ge0$ and $K=q_0S+2h$; exact
+evaluation gives $0\le K\le2S$. Since $s_i^2\le Ss_i$, $\mathcal Q\le K(s_1+s_2)-2s_1s_2+6e$.
+For fixed $s_2$ the function $s_1\mapsto K(s_1+s_2)-2s_1s_2$ is affine with slope $K-2s_2$; if
+$K-2s_2\ge0$ it is at most $KS+(K-2S)s_2\le KS$, and otherwise it is at most $Ks_2\le KS$.
+Hence $\mathcal Q\le KS+6e$, and exact rational evaluation gives
+\[
+3-C_0^2-(KS+6e)>0.00318 .
+\]
+Thus $3-\mathcal Q>C_0^2$, a contradiction. This excludes opposite weak signs, including
+zero imaginary parts, at every knot. By induction along $\Z$ in both directions all
+imaginary parts have the sign of $\dIm w_0$, which is nonzero. If it is negative we
+replace the model by its conjugate, which has the same radius and the same cap; then
+$\dIm w_j>0$ for all $j$, and A3 gives $t_j\in[.6,1]$.
 \end{proof}
 
 \paragraph{A4 and A5} For A4 use the fixed two circles of A3, but apply the product
 sector to the degrees $T_{n-1}$ with $n=2,3$, with inner radius zero; other degrees use
-disks. The cover of $[0,.10]\times[.6,1]$ gives $|w|>.10$. For A5 use depths $k=0,1,2$, with
+disks. The cover of $[0,.10]\times[.6,1]$ gives $|w|>.10$; in it exactly $12$ of the
+$171$ rectangles of \cite{HHKK} are bisected once in phase, so that the interval-power
+enclosure of $\xi^n$ keeps a positive margin. For A5 use depths $k=0,1,2$, with
 only the corrected group at depth $2$ (in the form \eqref{s09:eq:slack}, $\epsilon=.0075$),
 inner radii zero for $n=2,3$ and disks otherwise. The coefficient ceiling factors as
 $R^{(n-2)(n-3)/2}$ with multipliers $R^{T_k-3+(2\pm k)n}$, by moving this radial power out
 of the pairing factor; each power times its moment is enclosed before summing and the
-sharper $K=2$ tail is used. The conclusion is $|w|>.15$ and $t<.76$.
+sharper $K=2$ tail is used. The conclusion is $|w|>.15$ and $t<.76$; here $55$ of the
+$593$ rectangles of \cite{HHKK} are bisected once in phase, for the same reason.
 
 \paragraph{A6--A8} Use depths $k=0,1,2$ and a corrected group at depth $2$ in addition,
 with $R=.32$, $m=.15$ (so $m\ge R^2$), phase window $[.6,.76]$, annular supports for
 $n=2,3,4$ and disks otherwise, the factored multipliers of A5 and the sharper tail. A7
-applies \eqref{s09:eq:slope}. A6, A7 and A8 successively give the lower radius $.17$, the
-lower radius $.19$, and then $.62<t<.72$, $|w|<.31$.
+covers the whole strip $[.17,.19]\times[.6,.76]$ by $105$ rectangles, each checked
+directly; no estimate from the radial boundary of the strip is used. A6, A7 and A8
+successively give the lower radius $.17$, the lower radius $.19$, and then
+$.62<t<.72$, $|w|<.31$.
 
 \paragraph{A9--A11} A9 uses depths $0,1,2,3$, ordinary groups and corrected groups at
 depths $2$ and $3$, with $m=.19$, $R=.31$, annular sectors for $n=2,\dots,5$, disks
 otherwise and $N=8$. A10 uses depths up to $4$ and adds the corrected group at $4$, with
 $m=.215$, $R=.31$, $N=9$ and phase window $[.632,.70]$. In these two checks the general
-tail is $\tau_{N,K}=2R^{15}/(1-R^6)$. Floors in A9 and A10 use \eqref{s09:eq:slope} with the
-lower and upper radial boundaries of the strip. A11 keeps the depth-4 rule, applies the
+tail is $\tau_{N,K}=2R^{15}/(1-R^6)$. The floor strips $[.19,.215]\times[.62,.72]$ of A9 and
+$[.215,.228]\times[.632,.70]$ of A10 are covered entirely by rectangles, each checked
+directly, as in A7. A11 keeps the depth-4 rule, applies the
 attained maximum reduction (Lemma~\ref{s09:lem:max}), and takes $R$ to be the upper endpoint
 of the applicable slab delimited by $.308,.3085,.309,.3095,.31$; it uses $m=.228$ and phases
 $[.633,.696]$. An annular support is used precisely when the $T_{n-1}$-fold sector width is
@@ -608,71 +623,43 @@ conjugate $\bar w$, which has the same cap $C$, satisfies for every $j$
 
 \begin{proof}
 Apply A1--A11 in order; each step uses the conclusions of the previous ones and
-Lemma~\ref{s09:lem:lower}. The excluded rectangles and the numbers of leaves in the stored
-subdivisions of \cite{HHKK} are:
+Lemma~\ref{s09:lem:lower}. The phase synchronization of Proposition~\ref{s09:prop:phase}
+is applied between A3 and A4. The excluded rectangles and the numbers of checked
+rectangles are:
 \[
 \begin{array}{c|l|r}
- &\text{excluded rectangles in }(x,t)&\text{leaves}\\ \hline
+ &\text{excluded rectangles in }(x,t)&\text{rectangles}\\ \hline
 \mathrm{A1}&[.68,.962]\times[0,1]&69\\
 \mathrm{A2}&[.32,.68]\times[0,1]\text{ at the maximum}&1564\\
 \mathrm{A3}&[0,.32]\times[0,.6]&394\\
-\mathrm{A4}&[0,.10]\times[.6,1]&171\\
-\mathrm{A5}&[.10,.15]\times[.6,1],\ [.15,.32]\times[.76,1]&593\\
-\mathrm{A6}&[.15,.17]\times[.6,.76]&43\\
-\mathrm{A7}&[.17,.19]\times[.6,.76]&54\\
-\mathrm{A8}&[.19,.32]\times[.6,.62],\ [.19,.32]\times[.72,.76]&186,\ 421\\
- &[.31,.32]\times[.62,.72]&1139\\
-\mathrm{A9}&[.19,.215]\times[.62,.72]&53\\
- &[.215,.31]\times[.62,.632],\ [.215,.31]\times[.70,.72]&331,\ 591\\
-\mathrm{A10}&[.215,.228]\times[.632,.70]&63\\
- &[.228,.31]\times[.632,.633],\ [.228,.31]\times[.696,.70]&90,\ 501\\
-\mathrm{A11}&[.308,.31]\times[.633,.696]\text{ at the maximum}&489
+\mathrm{A4}&[0,.10]\times[.6,1]&183\\
+\mathrm{A5}&[.10,.15]\times[.6,1],\ [.15,.32]\times[.76,1]&648\\
+\mathrm{A6}&[.15,.17]\times[.6,.76]&50\\
+\mathrm{A7}&[.17,.19]\times[.6,.76]&105\\
+\mathrm{A8}&[.19,.32]\times[.6,.62],\ [.19,.32]\times[.72,.76],&1771\\
+ &[.31,.32]\times[.62,.72]&\\
+\mathrm{A9}&[.19,.215]\times[.62,.72],\ [.215,.31]\times[.62,.632],&1120\\
+ &[.215,.31]\times[.70,.72]&\\
+\mathrm{A10}&[.215,.228]\times[.632,.70],\ [.228,.31]\times[.632,.633],&796\\
+ &[.228,.31]\times[.696,.70]&\\
+\mathrm{A11}&[.308,.31]\times[.633,.696]\text{ at the maximum}&516
 \end{array}
 \]
-Phase-only intervals in the slope cases partition the indicated phase interval at the
-radial boundary. For the rectangular covers one checks inclusion, disjoint interiors and
-volume. Each leaf has a directed lower value strictly above the cap. The phase
-synchronization of Proposition~\ref{s09:prop:phase} is applied between A3 and A4.
+In every group the row lists are those of Table A of \cite{HHKK}, unchanged.
+The refined covers include the bisections in A4 and A5, the direct strip covers
+of A7, A9 and A10, and further subdivisions in the later annular-sector checks.
+For each group one checks,
+by a recursive binary split tree with exact rational endpoints, that the leaf rectangles
+cover the whole closed excluded rectangle (or rectangles), and on each leaf the lower
+value $\Lambda$ of the indicated row list, evaluated in exact interval arithmetic at
+endpoint scale $2^{80}$ as described in \S\ref{s09:rows}, is strictly above the cap
+($C_1$ for A1, $C_0$ afterwards). For A2 and A11 the comparison is applied to the model
+$v$ of Lemma~\ref{s09:lem:max} at its maximal curvature $v_0$, and the bound on
+$\sup_k|w_k|=|v_0|$ then applies to every curvature of $w$. Since all rectangles are
+closed and the covers are complete, the curvatures satisfy the strict inequalities of
+the successive steps, and in particular the inequalities of the theorem.
 \end{proof}
 
-\begin{remark}[Lean certificates for Table A]\label{s09:rem:Alean}
-The Lean proof keeps every original positive row list of Table A unchanged and checks each
-cover by kernel reduction (\texttt{decide +kernel}) at endpoint scale $2^{80}$, finer than
-the $2^{56}$ of the paper. Some covers are refined or replaced:
-\[
-\begin{array}{c|ccccccccccc}
-&\mathrm{A1}&\mathrm{A2}&\mathrm{A3}&\mathrm{A4}&\mathrm{A5}&\mathrm{A6}&\mathrm{A7}&\mathrm{A8}&\mathrm{A9}&\mathrm{A10}&\mathrm{A11}\\\hline
-\text{paper leaves}&69&1564&394&171&593&43&54&1746&975&654&489\\
-\text{Lean rectangles}&69&1564&394&183&648&50&105&1771&1120&796&516
-\end{array}
-\]
-In A4 (A5) exactly $12$ ($55$) source rectangles are bisected once in phase, so that the
-simpler interval-power phase enclosure keeps a positive margin. In A7, and in the floor
-strips of A9 and A10, the Lean proof does not use the slope estimate
-\eqref{s09:eq:slope}: it covers the whole radial strip by refined rectangles, each checked
-directly. In the phase synchronization (Proposition~\ref{s09:prop:phase}) the Lean proof
-uses the algebraic Lemma~\ref{s09:lem:cubic} in place of the paper's trigonometric
-derivation, which completes a square in $\cot\delta$, and it uses the slightly larger
-even-tail allowance $e=R^6+2R^{15}/(1-R^6)$ (not using that the remaining cosines have
-modulus at most $\sqrt3/2$); the exact rational contradiction then still has slack greater
-than $0.00318$.
-\end{remark}
-
-\begin{leanremark}\raggedright
-Certificates: \lean{Certificates.ArithmeticA1.exists_rows_lower_gt} (likewise A2--A5) and
-\lean{Certificates.ArithmeticA6.exists_rows_lower_gt_0} (likewise the parts of A6--A11), each
-cover with a kernel-checked \lean{cover_checked}. Analytic bridges:
-\lean{ArithmeticA1Analytic.rowLower_le_cap} (likewise A2--A6) and
-\lean{ArithmeticWindowBridge.rowLower_le_cap}. Steps: \lean{ArithmeticLocalizationA1.norm_lt},
-\lean{ArithmeticLocalizationA2.norm_lt}, \lean{ArithmeticLocalizationA3.re_le_of_cap};
-Lemma~\ref{s09:lem:cubic} is \lean{CurvaturePhaseSyncAlgebra.re_square_mul_le} and
-Proposition~\ref{s09:prop:phase} is
-\lean{CurvaturePhaseSynchronization.exists_positive_phase_model} (via
-\lean{CurvaturePhaseSynchronization.adjacent_product_pos});
-\lean{ArithmeticLocalizationA4.exists_model} through \lean{ArithmeticLocalizationA11.exists_model}.
-The last is Theorem~\ref{s09:thm:windows} with the strict conclusions $57/250<|w_j|<77/250$,
-$t_j\in(633/1000,87/125)$, the original cap $C$ and one common choice of conjugation.
-\end{leanremark}
 
 \subsection{The final adjacent-pair disk}\label{s09:K}
 
@@ -737,36 +724,103 @@ indeed the same-side exponents are bounded below by $T_{n-3}$, as are the larger
 the base and opposite groups, so every ordinary or corrected row has this common tail
 bound.
 
-\paragraph{Interpolation} The real and imaginary parts of $A_n,B_n,D_n,E_n,C_b,C_x,C_y$
-are floored at scale $2^{48}$, and $118/2^{48}$ is charged for the resulting error (as
-$x,y\le1$). On a box in $(x,t,y,s)$ one takes the minimum directed lower value at the $16$
-corners and deducts the pure-coordinate interpolation error: for each left factor, the
-second-derivative bounds in $x$, $y$ and $t$,
+\paragraph{Interpolation} The comparison on a box in $(x,t,y,s)$ is reduced to its $16$
+corners by the following argument, which differs from \cite[Section 11.4]{HHKK}.
+Write the lower value at a point $p=(x,t,y,s)$ as
+\[
+V(p)=\dRe\bigl(C_b+C_xx+C_yy\bigr)-\sum_{\text{sides}}\sum_{n=1}^{7}\psi_n\bigl(F_n(p)\bigr),
+\]
+where $F_n$ is the left or right factor, $\psi_1(F)=-\dRe F$, $\psi_n(F)$ is the support of
+the product sector of degree $T_{n-1}$ in the direction $-\bar F$ for $2\le n\le6$, and
+$\psi_7(F)=|F|$. Each $\psi_n$ is convex and $1$-Lipschitz on $\C$
+(Lemma~\ref{s09:lem:support}).
+
+\begin{lemma}[Convex--Lipschitz interpolation]\label{s09:lem:cvxlip}
+Let $\psi\colon\C\to\R$ be convex with $\psi(p)-\psi(q)\le|p-q|$ for all $p,q$. If
+$u,v,w\in\C$, $0\le\sigma\le1$ and $|(1-\sigma)u+\sigma v-w|\le\varepsilon$, then
+$\psi(w)\le(1-\sigma)\psi(u)+\sigma\psi(v)+\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+By convexity $\psi((1-\sigma)u+\sigma v)\le(1-\sigma)\psi(u)+\sigma\psi(v)$, and by the
+Lipschitz bound $\psi(w)\le\psi((1-\sigma)u+\sigma v)+\varepsilon$.
+\end{proof}
+
+We apply the lemma along one coordinate at a time. If $f$ is a $C^2$ function of one real
+variable on $[a,b]$ with values in $\C$ and $|f''|\le M$ there, then
+$|(1-\sigma)f(a)+\sigma f(b)-f(a+\sigma(b-a))|\le M(b-a)^2/8$, the usual linear
+interpolation error. The factor $F_n$ depends on $x$ through $x^n(B_n+y^{n+1}D_n)$, on
+$y$ through $x^ny^{n+1}D_n$ and on $t$ through $\chi(t)^{2n}$, so its second derivatives
+are bounded by
 \[
 \begin{gathered}
-n(n-1)x_{\rm hi}^{n-2}\max_\pm\bigl|B_n+y_\pm^{n+1}D_n\bigr|,\qquad
-n(n+1)x_{\rm hi}^ny_{\rm hi}^{n-1}|D_n|,\\
-\Bigl(n^2\bigl(\tfrac4{1+t_{\rm lo}^2}\bigr)^2+3n\Bigr)
-\max_{\pm,\pm}\bigl|A_n+x_\pm^n(B_n+y_\pm^{n+1}D_n)\bigr|
+n(n-1)x_{\rm hi}^{n-2}\,\mathcal M_n,\qquad
+n(n+1)x_{\rm hi}^ny_{\rm hi}^{n-1}\,\mathcal F_n,\qquad
+\Bigl(n^2\bigl(\tfrac4{1+t_{\rm lo}^2}\bigr)^2+3n\Bigr)\mathcal W_n,
 \end{gathered}
 \]
-(zero in the first at $n=1$), each multiplied by the squared width over $8$, are summed, and
-likewise for the right factors. The angular bound uses that the phase $4\arctan t$ of
-$\chi(t)^2$ has second derivative of absolute value at most $3$. Convexity and the unit
-Lipschitz bound of the supports (Lemma~\ref{s09:lem:support}) justify the comparison with
-the corner values.
+in $x$, $y$ and $t$ respectively (zero in the first at $n=1$), where $\mathcal F_n\ge|D_n|$,
+$\mathcal M_n\ge\max_\pm|B_n+y_\pm^{n+1}D_n|$ and
+$\mathcal W_n\ge\max_{\pm,\pm}|A_n+x_\pm^n(B_n+y_\pm^{n+1}D_n)|$ (the last two
+maxima bound the corresponding moduli on the whole box, since a modulus of an affine
+function of $y^{n+1}$, or of $x^n$, is maximal at an endpoint). The angular bound uses
+$|\tfrac{d}{dt}\chi(t)^{2n}|=4n/(1+t^2)$ and that the phase $4\arctan t$ of $\chi(t)^2$ has
+second derivative of absolute value at most $3$ on the window. Multiplying each bound by
+the squared width of its coordinate over $8$ and summing over $n$ and both sides gives an
+allowance $\mathcal E_c$ for each coordinate $c$. The known part is affine in each
+coordinate, so Lemma~\ref{s09:lem:cvxlip} gives, along coordinate $c$,
+$V(p)\ge(1-\sigma)V(p_0)+\sigma V(p_1)-\mathcal E_c$ for the two points $p_0,p_1$ of the box
+that differ from $p$ only in coordinate $c$ and lie at its two endpoints. Applying this
+successively in the four coordinates yields
+\[
+V(p)\ge\min_{\text{corners }q}V(q)-\sum_c\mathcal E_c\qquad\text{on the whole box.}
+\]
+
+\paragraph{Exact evaluation} The moments, and hence $A_n,B_n,D_n,E_n,C_b,C_x,C_y$, are
+enclosed by complex intervals with endpoints over the denominator $2^{80}$; no rounding of
+the coefficients themselves is charged. The bounds $\mathcal F_n,\mathcal M_n,\mathcal W_n$
+are proposed rational numbers, each accepted after an exact comparison of its square with
+the interval squared modulus at the relevant endpoints. At each of the $16$ corners and
+for each $n$ and side, a proposed upper bound for $\psi_n(F_n)$ is accepted by the exact
+corner test for the support (using convexity, as in \S\ref{s09:rows}), and the comparison
+requires that the lower endpoint of the known part minus the sum of these bounds be at
+least
+\[
+C_0+\frac{2R^{15}}{1-R^6}+\sum_c\mathcal E_c+10^{-9},
+\]
+the term $10^{-9}$ being a strictness allowance. Together with Lemma~\ref{s09:lem:lower}
+this shows that no adjacent pair has parameters in the box.
 
 \paragraph{The tree} The subdivision in Table K starts with the box
 $([m,R]\times[.633,.696])^2$ in the order $x,t,y,s$ and is read in preorder (parent before the
 lower and upper child). An entry $0,1,2,3$ bisects the indicated coordinate. An entry $-2$
 marks a box with $x_{\rm lo}>y_{\rm hi}$, excluded by the ordering $x\le y$, which is
 permitted by reflecting the whole model. An entry $-1$ marks a box on which both curvatures
-lie in the closed disk of radius $1/40$ about $c_*$. For this check it suffices to compare
-the four endpoint distances for each curvature: the angle span is below $\pi$ and the dot
-products of $c_*$ with the endpoint rays are positive, so over the arc the dot product with
-$c_*$ is minimal at an endpoint, and the squared distance is convex in the radius. At all
-other leaves the entry $j+4$ points to weight list $j$ (numbered from zero), and the
-comparison exceeds $C_0$ after deducting the errors above.
+lie in the closed disk of radius $1/40$ about $c_*$. For each curvature the check uses
+the four radial and angular endpoints, together with positivity of the cross product
+of the two endpoint rays and nonnegativity of their dot products with $c_*$.
+
+Here is the passage from those four checks to the whole polar rectangle. Write
+$l,r$ for its unit endpoint rays and $u$ for an intermediate unit ray. The
+sector condition gives $u=al+br$ with $a,b\ge0$, and
+$1=|u|\le a+b$. With $d=\min\{\dRe(\bar c_*l),\dRe(\bar c_*r)\}\ge0$, it follows that
+\[
+\dRe(\bar c_*u)=a\dRe(\bar c_*l)+b\dRe(\bar c_*r)\ge(a+b)d\ge d.
+\]
+For every nonnegative radial endpoint $\rho$,
+\[
+|\rho u-c_*|^2=\rho^2+|c_*|^2-2\rho\dRe(\bar c_*u)
+\le\max\{|\rho l-c_*|^2,|\rho r-c_*|^2\}\le(1/40)^2.
+\]
+An intermediate radius is a convex combination of the two endpoints, and
+the triangle inequality keeps its distance at most $1/40$. Thus all points
+in the polar rectangle satisfy the disk bound. Every quantity used in the
+endpoint check is rational, since the rays are $\chi(t)^2$ at rational $t$.
+At all other leaves the entry $j+4$ points to weight list $j$ (numbered from zero),
+and the exact comparison above succeeds. Finally, every internal node's
+two closed children cover its box, and every terminal box is contained in
+the box on which its indicated test was checked. Induction over the tree
+proves coverage of the entire closed root box, including all subdivision boundaries.
 
 \begin{theorem}[{\cite[Section 11.4]{HHKK}}]\label{s09:thm:disk}
 Let $w$ be a bilateral model with some radius $R_0<1$ and cap $C\le C_0$. Then $w$ or its
@@ -783,34 +837,10 @@ the reflected model $(w_{-i-1})_i$; the normalized reversed profiles exchange th
 products and keep the curvature orientation. Every index belongs to an adjacent pair.
 \end{proof}
 
-The tree has $69$ order leaves, $103$ disk leaves and $935$ comparison leaves. In the four
-subtrees determined by the first two splits the lower comparison excesses, in units of
-$10^{-9}$, are $2272,2463,15313,9381$ \cite[Section 11.4]{HHKK}.
-
-\begin{remark}[Lean certificate for Table K]\label{s09:rem:Klean}
-The Lean proof checks all $395$ row tables and all $1{,}107$ original leaves ($69$ order
-prunes, $103$ disk leaves, $935$ comparison leaves) of the exact rational tree with $2{,}213$
-nodes. All comparison decisions are ordinary kernel reductions at scale $2^{80}$ (rather than
-the paper's flooring at $2^{48}$), each with a strictness allowance of $10^{-9}$; the recorded
-minimum surplus after this allowance is
-$2745991690216345269/1208925819614629174706176\approx2.27\cdot10^{-6}$, consistent with the
-smallest subtree excess $2272\cdot10^{-9}$ above. The interpolation step is proved by a
-general convex-Lipschitz interpolation lemma on the four-dimensional box.
-\end{remark}
-
-\begin{leanremark}\raggedright
-Caps of the nine circles: \lean{ArithmeticPairCaps.norm_left_le},
-\lean{ArithmeticPairCaps.norm_left_le_product} (and right analogues),
-\lean{ArithmeticPairRows.corrected_row_le_cap}. Sectors and supports:
-\lean{ArithmeticPairProducts.products_sector}, \lean{ArithmeticPairProducts.real_pair_lower}.
-Tail: \lean{ArithmeticPairTail.norm_circle_sub_truncation_le}. Angular derivatives:
-\lean{ArithmeticChiDerivatives.norm_logarithmicDeriv}. Interpolation:
-\lean{ArithmeticPairInterpolationCore.convex_lipschitz_interpolate}. Disk leaves:
-\lean{ArithmeticPairDisk.polar_rectangle_disk},
-\lean{Certificates.ArithmeticKDiskChecker.disk_check_sound}. Tree:
-\lean{Certificates.ArithmeticKData.cover_checked}, \lean{Certificates.ArithmeticKData.alternative}.
-Meaning of each comparison: \lean{ArithmeticPairBridge.rowLower_le_cap}.
-Theorem~\ref{s09:thm:disk}: \lean{ArithmeticLocalizationK.ordered_pair},
-\lean{ArithmeticLocalizationK.pair}, \lean{ArithmeticLocalizationK.exists_model} (original cap
-retained).
-\end{leanremark}
+The tree has $2{,}213$ nodes: $1{,}106$ splits and $1{,}107$ leaves, namely $69$ order
+leaves, $103$ disk leaves and $935$ comparison leaves, using $395$ row tables. One checks
+exactly that the tree covers the closed root box. Over all comparison leaves, the smallest
+surplus after the strictness allowance $10^{-9}$ is
+\[
+\frac{2745991690216345269}{1208925819614629174706176}\approx2.27\cdot10^{-6}.
+\]
