@@ -2,7 +2,9 @@
 
 **Working status, 26 November 2026: the full target is proved in Lean**
 (`Erdos513.sharpMaximumTermTheorem : Erdos513.Target.SharpMaximumTermTheorem`,
-verified by `scripts/verify_project.py`). **No prize submission has been sent.**
+verified by `scripts/verify_project.py`). The manuscript and proof were submitted
+for review in **[Justin Sun Prize PR #5641](https://github.com/TheJustinSunPrize/awards/pull/5641)**
+on 26 November 2026. Submission is not organizer acceptance or an award.
 See [`HANDOVER_NEXT_AGENT.md`](HANDOVER_NEXT_AGENT.md) for the proof map, the trust
 base and how to reproduce the build. The [verification-record index](notes/verification_records.md)
 identifies the completed run and labels older records. The manuscript is in

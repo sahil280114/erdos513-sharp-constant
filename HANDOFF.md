@@ -6,8 +6,10 @@
 for 5,816 modules and 447,281 theorem declarations, axioms only `propext`,
 `Classical.choice`, `Quot.sound`. Read [`HANDOVER_NEXT_AGENT.md`](HANDOVER_NEXT_AGENT.md)
 first: proof map, trust base, how to reproduce, and what is left. The rest of this
-file describes earlier states and is kept as provenance. Nothing has been pushed
-or submitted. See [the verification-record index](notes/verification_records.md)
+file describes earlier states and is kept as provenance. The original repository
+is public and [PR #5641](https://github.com/TheJustinSunPrize/awards/pull/5641)
+submits the manuscript and proof for review as of 26 November 2026. No award claim
+or organizer acceptance is asserted. See [the verification-record index](notes/verification_records.md)
 for the distinction between the completed run and the older logs.
 
 ## Historical handoff (superseded)

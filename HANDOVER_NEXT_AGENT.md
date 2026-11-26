@@ -22,7 +22,11 @@ theorem Erdos513.sharpMaximumTermTheorem : Erdos513.Target.SharpMaximumTermTheor
   exactly when the verifier sets that flag.
 - Committed on branch `continuation/upper-bound`
   (`git log -1 -- lean/Erdos513/SharpMaximumTerm.lean` shows the commit).
-  **Nothing has been pushed, published or submitted.** That is the owner's decision.
+  Published, with the owner's authorization, at
+  [sahil280114/erdos513-sharp-constant](https://github.com/sahil280114/erdos513-sharp-constant).
+  [Prize PR #5641](https://github.com/TheJustinSunPrize/awards/pull/5641) submits
+  the manuscript and proof for review. See `submission/record.json` for current
+  publication, verification and claim status. No organizer acceptance is claimed.
 - Not done yet (details in §8): an independent from-scratch rebuild on a second
   machine; a human review of the statement against Theorem 1.1 of the paper; the
   separate Formal Conjectures statement adapter (`notes/statement_mapping.md`).
@@ -228,8 +232,11 @@ Quot.sound]`.
    `SurrogateDVertex_order6up_00009.lean`. `audit/certificates/directed_quadrature_kernel.so`
    is an untracked compiled helper. Harmless linter warnings remain: an unused simp
    argument at `CyclicTwoEdgeOrderTwo.lean:27`, and an unused `hp` in some cover nodes.
-6. **Owner's decisions:** pushing, publication, any prize submission
-   (`prize_submission_sent: false`).
+6. **Prize follow-up:** publication and contribution PR #5641 were authorized
+   and completed on 26 November. The personal claim and identity-email stage
+   follows the contribution PR's merge. Historical verification records retain
+   their original pre-submission flags; `submission/record.json` records current
+   submission status.
 
 ## 9. Attribution
 

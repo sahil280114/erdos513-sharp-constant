@@ -1,0 +1,103 @@
+{
+  "checked_at_utc": "2026-11-26T14:35:40.718564+00:00",
+  "repository": "https://github.com/sahil280114/erdos513-sharp-constant",
+  "public": true,
+  "branch": "continuation/upper-bound",
+  "documentation_commit": "ea95c011133a24b08f3b11b38a48916e71d23453",
+  "proof_commit": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+  "manuscript_commit": "9731b5a69705c3dc9f34ff6f22ca91b32f8de18d",
+  "files": [
+    {
+      "ref": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+      "path": "lean/Erdos513/SharpMaximumTerm.lean",
+      "sha": "5f2653728d51ec2c0f0208eed4b4c4599845fd2d",
+      "size": 1100,
+      "type": "file"
+    },
+    {
+      "ref": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+      "path": "lean/Erdos513/Target.lean",
+      "sha": "1361b716d4efb9803b9f703c79d26d725f433199",
+      "size": 1694,
+      "type": "file"
+    },
+    {
+      "ref": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+      "path": "lean/Erdos513/Tomar/Statement.lean",
+      "sha": "1a744363b0b78335ab20677d6f1183392f1f05ae",
+      "size": 2484,
+      "type": "file"
+    },
+    {
+      "ref": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+      "path": "lean/lake-manifest.json",
+      "sha": "105be1b6066bc29a892d3314e8cc915da3f93dfd",
+      "size": 3542,
+      "type": "file"
+    },
+    {
+      "ref": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+      "path": "lean/lean-toolchain",
+      "sha": "12359f928f18e4a89ebd1444a0310b025931b17d",
+      "size": 25,
+      "type": "file"
+    },
+    {
+      "ref": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+      "path": "notes/build_verification.json",
+      "sha": "45125e7d5426dcc030593870b9de0fbaa9e71011",
+      "size": 979207,
+      "type": "file"
+    },
+    {
+      "ref": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+      "path": "notes/continuation_axioms.txt",
+      "sha": "772747289d5030f3aa0f0682cc9f99e4fea48698",
+      "size": 12192,
+      "type": "file"
+    },
+    {
+      "ref": "9731b5a69705c3dc9f34ff6f22ca91b32f8de18d",
+      "path": "HANDOVER_NEXT_AGENT.md",
+      "sha": "99d0af3649facdf73bf4af185aa5695c2fb8c1b8",
+      "size": 15728,
+      "type": "file"
+    },
+    {
+      "ref": "9731b5a69705c3dc9f34ff6f22ca91b32f8de18d",
+      "path": "correction/CORRECTION.md",
+      "sha": "81496ebaa1b283455d7a7a4d40156c1241b1c442",
+      "size": 3163,
+      "type": "file"
+    },
+    {
+      "ref": "9731b5a69705c3dc9f34ff6f22ca91b32f8de18d",
+      "path": "manuscript/main.pdf",
+      "sha": "bb72a4b30a6daecb278ba95765f44630839b51e5",
+      "size": 1143474,
+      "type": "file"
+    },
+    {
+      "ref": "ea95c011133a24b08f3b11b38a48916e71d23453",
+      "path": "ATTRIBUTION.md",
+      "sha": "ba41d88b1ac68b5a22672efbd501f675a7d6d64d",
+      "size": 6376,
+      "type": "file"
+    },
+    {
+      "ref": "ea95c011133a24b08f3b11b38a48916e71d23453",
+      "path": "notes/statement_mapping.md",
+      "sha": "b6defa6cae17e809436e361d82c0ee3fac6916c9",
+      "size": 7552,
+      "type": "file"
+    },
+    {
+      "ref": "ea95c011133a24b08f3b11b38a48916e71d23453",
+      "path": "notes/submission_statement_review_20261126.md",
+      "sha": "dce6786a78f53c596f53532306b7b4a1c0d23dfd",
+      "size": 7804,
+      "type": "file"
+    }
+  ],
+  "priority_limitation": "This establishes observed public availability now, not any earlier public completion date."
+}

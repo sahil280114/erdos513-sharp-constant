@@ -81,8 +81,8 @@ question. Manuscript Lemma 2.4 (printed p.6) explains its mathematical equivalen
 with HHKK's reciprocal extended-real limit superior. The separate
 `Transcendental ℂ[X] f` interface in the Formal Conjectures reference has not
 been connected by a Lean adapter; we do not claim to fill that external
-placeholder. The [detailed statement map](https://github.com/sahil280114/erdos513-sharp-constant/blob/continuation/upper-bound/notes/statement_mapping.md)
-and [source-review report](https://github.com/sahil280114/erdos513-sharp-constant/blob/continuation/upper-bound/notes/submission_statement_review_20261126.md)
+placeholder. The [detailed statement map](https://github.com/sahil280114/erdos513-sharp-constant/blob/ea95c011133a24b08f3b11b38a48916e71d23453/notes/statement_mapping.md)
+and [source-review report](https://github.com/sahil280114/erdos513-sharp-constant/blob/ea95c011133a24b08f3b11b38a48916e71d23453/notes/submission_statement_review_20261126.md)
 give the definitions and checks.
 
 ## Proof submission
@@ -182,7 +182,7 @@ of correctness, priority or attribution by the prize organizers.
   `2c3f8bb7f3e16ef63625bc62760ec8ebd6191db1`, under Apache 2.0. The exact derived
   modules and modifications are documented; this submission does not claim
   authorship of those foundations.
-- **Contribution evidence:** [attribution record](https://github.com/sahil280114/erdos513-sharp-constant/blob/continuation/upper-bound/ATTRIBUTION.md),
+- **Contribution evidence:** [attribution record](https://github.com/sahil280114/erdos513-sharp-constant/blob/ea95c011133a24b08f3b11b38a48916e71d23453/ATTRIBUTION.md),
   original repository history, manuscript author statement and file-level notices.
   Any additional mathematical-solver recognition is requested for the specific
   correction and alternative arguments, without displacing the original authors'
@@ -192,12 +192,12 @@ of correctness, priority or attribution by the prize organizers.
 
 ## Submission checklist
 
-- [ ] The PR diff changes only the permitted JSP-000411 catalog fields.
-- [ ] The public selected commit contains the complete proof, without placeholders
+- [x] The PR diff changes only the permitted JSP-000411 catalog fields.
+- [x] The public selected commit contains the complete proof, without placeholders
   or extra unproved assumptions replacing required steps.
-- [ ] The complete mathematical solution, review status and separate mathematical
+- [x] The complete mathematical solution, review status and separate mathematical
   and formalization contributions are linked above.
-- [ ] The original public repository, named branch, complete SHA, statement map,
+- [x] The original public repository, named branch, complete SHA, statement map,
   build commands, axiom output and contribution evidence are available.
-- [ ] The awards-repository diff contains no proof source, archives, binaries,
+- [x] The awards-repository diff contains no proof source, archives, binaries,
   vendored dependencies or private identity/contact/payment information.

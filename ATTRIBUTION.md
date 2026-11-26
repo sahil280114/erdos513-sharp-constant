@@ -98,7 +98,10 @@ qualifies for any additional mathematical credit is for the organizers to decide
 
 As of 26 November 2026 the package contains a complete, kernel-checked
 formalization of the target statement (`Erdos513.sharpMaximumTermTheorem`). It has
-not been submitted anywhere.
+been submitted for review in
+[Justin Sun Prize PR #5641](https://github.com/TheJustinSunPrize/awards/pull/5641)
+on 26 November 2026. This is not an organizer verification, award claim or
+priority ruling.
 
 The 25-26 November 2026 continuation that completed the formalization (commits
 from `4da8322` on) was prepared with Claude (Anthropic) and parallel agents under

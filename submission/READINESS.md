@@ -1,7 +1,9 @@
 # Submission preparation
 
-Updated 26 November 2026. **The full sharp Lean target is proved; the submission
-package is being prepared.** This supersedes the earlier incomplete-proof status.
+Updated 26 November 2026. **The full sharp Lean target is proved and the contribution is submitted
+for organizer review in [PR #5641](https://github.com/TheJustinSunPrize/awards/pull/5641).**
+The PR opened on 26 November 2026 at 14:37:21 UTC. This supersedes the earlier
+incomplete-proof and preparation status. No organizer acceptance or award is claimed.
 Public actions and their URLs are recorded in `record.json` when they occur.
 
 Problem: **Erdős 513 / JSP-000411**. Applicant: **Sahil Chaudhary**, GitHub
@@ -30,7 +32,7 @@ and reused sources described in `../ATTRIBUTION.md`.
   in `notes/submission_statement_review_20261126.md`. The target directly uses
   the original entire-function supremum of the bounded-ratio limit inferior.
 
-## Current submission route and evidence still to finalize
+## Current submission and verification status
 
 JSP-000411 is outside the inspected MathDB pilot. Follow the
 [current contribution instructions](https://github.com/TheJustinSunPrize/awards/blob/main/CONTRIBUTING.md)
@@ -38,29 +40,31 @@ and [PR template](https://github.com/TheJustinSunPrize/awards/blob/main/.github/
 The full manuscript and Lean evidence can be supplied together; mathematical
 review is required, but the original authors need not first register a claim.
 
-Before the contribution PR is sent:
+Completed:
 
-- Publish the original repository under the applicant's account, preserving
-  attribution, licenses and history, after the publication-safety review.
-  The intended URL is `https://github.com/sahil280114/erdos513-sharp-constant`;
-  existence and public availability must be confirmed before submission.
-- Pin the public proof, manuscript and verification/report links separately.
-  A report for an earlier proof version must not be described as a new build
-  of a later commit.
-- Complete the public PR body in `PR_BODY.md` and update `record.json` with the
-  actual repository URL, selected commit, evidence links and eventual PR URL.
-- Include the exact statement correspondence, clean-build commands, dependency
-  pins and transitive axiom results. The separate Formal Conjectures adapter is
-  not proved and must not be claimed. The statement is proposed for review.
-- Disclose [PR #5640](https://github.com/TheJustinSunPrize/awards/pull/5640),
-  another full sharp formalization claim opened on 26 November. This project
-  has not established priority over it. Compare verified complete versions and
-  corroborating public history, not editable commit dates or PR opening order.
-- Record the actual outcome of the clean reproduction being prepared in an
-  isolated directory on the existing build VM. No fresh pass is claimed here.
-  No independent human review or organizer acceptance is asserted.
+- Published the original repository at
+  [sahil280114/erdos513-sharp-constant](https://github.com/sahil280114/erdos513-sharp-constant),
+  preserving licenses, attribution and branch history after a full-history
+  credential-pattern and publication review.
+- Checked all 13 distinct pinned public file links in the submission through the
+  GitHub API; `publication_evidence.json` records their paths and object hashes.
+- Submitted a catalog-only PR changing exactly the four permitted fields for
+  JSP-000411. The original problem description and eligibility fields are unchanged.
+- Supplied the complete corrected manuscript, proposed statement correspondence,
+  exact proof SHA, dependency pins, build commands, historical transitive axiom
+  evidence and documented AI assistance.
+- Disclosed competing [PR #5640](https://github.com/TheJustinSunPrize/awards/pull/5640),
+  including its overlapping Section 9.2 correction. No earlier public completion
+  date or formalization priority is claimed for our proof.
 
-The PR must contain catalog references only; proof source, archives, binaries
+An additional clean project rebuild is running in a new directory on the
+existing build VM, reusing only pinned library dependencies. Its result will
+be recorded separately from the completed historical incremental verification.
+No fresh pass, independent human review or separate checker implementation is
+claimed until supported by its actual record. The Formal Conjectures adapter
+remains unproved and is not part of this submission's claim.
+
+The PR contains catalog references only; proof source, archives, binaries
 and dependency files stay in the external original repository. Maintainers
 manage the index, eligibility, candidate register and award decisions.
 

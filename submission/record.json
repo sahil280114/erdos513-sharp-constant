@@ -1,9 +1,9 @@
 {
   "problem": "Erdos 513",
   "prize_catalog_id": "JSP-000411",
-  "state": "complete_formalization_submission_preparation",
-  "external_submission_sent": false,
-  "submission_pr_url": null,
+  "state": "submitted_for_organizer_review",
+  "external_submission_sent": true,
+  "submission_pr_url": "https://github.com/TheJustinSunPrize/awards/pull/5641",
   "claim_issue_url": null,
   "identity_email_sent": false,
   "applicant": {
@@ -51,7 +51,8 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
-    ]
+    ],
+    "publication_evidence": "submission/publication_evidence.json"
   },
   "verification": {
     "record": "notes/build_verification.json",
@@ -78,5 +79,8 @@
     "public_completion_date_established": false
   },
   "organizer_acceptance": false,
-  "award_claimed_or_granted": false
+  "award_claimed_or_granted": false,
+  "submission_created_at_utc": "2026-11-26T14:37:21Z",
+  "awards_pr_head_sha": "72905701e4e9fc3ea6c98b6a19ce9a1f0c1562cd",
+  "claim_stage": "waiting_for_contribution_pr_merge"
 }
