@@ -64,8 +64,11 @@
     "fresh_independent_build_record": null,
     "statement_source_review": "notes/submission_statement_review_20261126.md",
     "independent_human_review_claimed": false,
-    "fresh_build_status": "running_clean_project_build_on_existing_vm",
-    "fresh_build_source_sha": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a"
+    "fresh_build_status": "optional_run_stopped_before_completion",
+    "fresh_build_source_sha": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+    "fresh_build_passed": false,
+    "fresh_build_stop_reason": "Optional post-submission follow-up stopped; submission already complete.",
+    "fresh_build_stopped_at_utc": "2026-11-26T15:17:57.694107+00:00"
   },
   "manuscript": {
     "path": "manuscript/main.pdf",

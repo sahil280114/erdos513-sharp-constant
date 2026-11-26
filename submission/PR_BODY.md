@@ -160,7 +160,7 @@ incremental build, the exact full target proved, 5,816 local imported modules,
 The later source review recomputed all 5,816 imported source hashes and found
 them unchanged. This does not turn the historical run into a clean rebuild.
 
-**Fresh reproduction:** A clean rebuild of proof commit `405289feb53fe7f74d7fdd1d3de09a0008deeb7a` is running in a new source directory on the existing build VM. No project `.olean` files were present at the start; only the pinned library dependency cache was reused. This additional run is still in progress, and no successful result is claimed for it yet. Its eventual result will be recorded separately from the successful historical run above.
+**Additional reproduction attempt:** A clean project rebuild was started on the existing build VM using the pinned library cache, then stopped before completion as an optional follow-up. No successful clean-build or replay result is claimed for that attempt. The completed historical verification above remains the submitted proof evidence.
 
 The manuscript audit and source review were AI-assisted. Neither is represented
 as organizer verification, an independent human referee report or a separate

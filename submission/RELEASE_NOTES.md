@@ -12,7 +12,8 @@ maximum-term constant in **Erdős Problem 513 / JSP-000411**.
 
 The completed verification record covers 5,816 local modules and 447,281 project
 theorem declarations, with only `propext`, `Classical.choice` and `Quot.sound`.
-An additional clean project rebuild is in progress and is not claimed as passed.
+An optional additional clean project rebuild was stopped before completion; no
+successful result is claimed for that attempt.
 See the repository's verification and submission records for current results
 and limitations. Submission does not establish organizer acceptance or priority.
 

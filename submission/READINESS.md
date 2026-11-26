@@ -57,12 +57,11 @@ Completed:
   including its overlapping Section 9.2 correction. No earlier public completion
   date or formalization priority is claimed for our proof.
 
-An additional clean project rebuild is running in a new directory on the
-existing build VM, reusing only pinned library dependencies. Its result will
-be recorded separately from the completed historical incremental verification.
-No fresh pass, independent human review or separate checker implementation is
-claimed until supported by its actual record. The Formal Conjectures adapter
-remains unproved and is not part of this submission's claim.
+An optional additional clean project rebuild on the existing VM was stopped
+before completion. Its partial outputs are not a successful verification record;
+the completed historical build remains the submitted evidence. No additional
+verification job remains running. The separate Formal Conjectures adapter is
+unproved and is not claimed. Organizer review remains pending.
 
 The PR contains catalog references only; proof source, archives, binaries
 and dependency files stay in the external original repository. Maintainers
