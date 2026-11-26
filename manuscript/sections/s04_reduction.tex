@@ -118,15 +118,16 @@ with coefficients $h_k(j)$ and phases $A_k=h_k(d_k)$. We also put
 x_k=e^{-d_{k-1}\Delta_{k-1}}=(r_{k-1}/r_k)^{d_{k-1}},\qquad
 y_k=e^{-d_{k+1}\Delta_k}=(r_k/r_{k+1})^{d_{k+1}},
 \]
-both in $(0,1)$.
+with $x_k$ defined for $k\ge2$ and $y_k$ for $k\ge1$, both in $(0,1)$.
 
 \begin{lemma}[Coefficient transport]\label{s04:lem-transport}
 For every $k\ge1$ and $j\in\Z$,
 \[
 h_{k+1}(j)=\overline{A_k}\,e^{j\Delta_k}\,h_k(j+d_k).
 \]
-In particular $h_k(-d_{k-1})=x_k\overline{A_{k-1}}$ and
-$h_k(d_k+d_{k+1})=y_kA_kA_{k+1}$. If $M(r_k,f)\le C\mu(r_k,f)$, then
+In particular $h_k(d_k+d_{k+1})=y_kA_kA_{k+1}$ for $k\ge1$, and
+$h_k(-d_{k-1})=x_k\overline{A_{k-1}}$ for $k\ge2$.
+If $k\ge2$ and $M(r_k,f)\le C\mu(r_k,f)$, then
 $2+x_k^2+y_k^2\le C^2$.
 \end{lemma}
 
@@ -254,8 +255,11 @@ Then $d_k\Delta_k<\log2500$.
 \begin{proof}
 Put $N=n_{k-2}$, $P=d_{k-1}$, $D=d_k$, and $t=r_{k-1}$, $r=r_k$, $s=r_{k+1}$.
 Then $N,N+P$ are maximal at $t$, $N+P,N+P+D$ at $r$, and $N+P+D$ at $s$. Choose
-$m>N+P+D$ as in Lemma~\ref{s04:lem-truncation} for the radii $t,r,s$ with
-$D'=C_0>C$, and let $g=p_m^\sharp$. By Lemma~\ref{s04:lem-reflection}, with
+$m>N+P+D$ as in Lemma~\ref{s04:lem-truncation} for the two capped radii $t,r$
+with $D'=C_0>C$. The index $N+P+D$ also remains maximal for $p_m$ at $s$:
+its nonzero coefficient is retained, and deleting other coefficients cannot
+increase any term beyond its original maximum. Let $g=p_m^\sharp$.
+By Lemma~\ref{s04:lem-reflection}, with
 $N'=m-(N+P+D)$, the index $N'$ is maximal for $g$ at $1/s$ and $1/r$, $N'+D$
 at $1/r$ and $1/t$, and $N'+D+P$ at $1/t$, and $g$ is capped by $C_0$ at $1/r$
 and $1/t$. Since $0<P<D$, Theorem~\ref{s04:thm-plateau} applies to $g$ at

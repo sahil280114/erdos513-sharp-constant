@@ -454,6 +454,12 @@ multiplied by the same factors: the real pairing equals the pairing of the atten
 coefficients with the original test, so the unknown columns still cancel and the known
 columns still give the numerator \(N\). The angular mean of the multiplied test is at most
 that of the original test because the norm is coordinatewise increasing.
+More explicitly, choose the pivot from the artificial frequency and let
+\(\alpha_j\) be the attenuated coefficient there. The artificial transport
+identities give \(s_{i,l}c_l(j)=g_l(j)\alpha_j\) and \(g_{\pi(j)}(j)=1\).
+Attenuation is one at every known anchor pivot, so its amplitude remains
+the prescribed unit phase. These are precisely the model and anchor
+hypotheses of Proposition~\ref{s06:prop-margin}.
 \end{proof}
 
 
@@ -485,8 +491,9 @@ that \(o_H\in\{2,3\}\). Then \(u\le2/3\) by the argument of (1), and \(v\le1\). 
 character of \(G\) out of the scalar test, leaving \(p_G+(p_F+\delta p_H)\chi\), where
 \(\delta=\chi_H\) is a root of unity of order \(o_H\) and \(\chi=\overline{\chi_G}\). Conditional on \(\delta\), the
 character \(\chi\) runs over a rotated polygon of order at least
-\(\operatorname{ord}(o_Hv_0)\ge o_G/3\ge4\): taking a second or third power divides the order
-by at most two or three. This is the two-edge estimate centred at \(G\).
+\(\operatorname{ord}(o_Hv_0)\ge o_G/3\ge10/3>3\): taking a second or third power divides the order
+by at most two or three. Since the order is an integer, it is at least four.
+This is the two-edge estimate centred at \(G\).
 
 Now both orders are at least four and one is at least ten.
 

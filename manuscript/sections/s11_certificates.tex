@@ -326,9 +326,14 @@ increasing in the entry magnitudes. In the ninth model the transport factors
 fractional powers and for \(\Lambda_x\ge-\log x\) (\(0<x<1\)); both are computed by the kernel.
 The bound \(\Lambda_x\) is \(2^{12}(\rho-1)\), where \(\rho\ge x^{-2^{-12}}\) is obtained by
 twelve directed square roots of \(1/x\); it is valid because \(\log y\le y-1\) for \(y>0\) gives
-\(-\log x=2^{12}\log x^{-2^{-12}}\le2^{12}(\rho-1)\). A fractional power is bounded by
-truncating the fractional part of the exponent upward to twelve binary digits and taking
-repeated directed square roots at scale \(2^{50}\), clamped to \(1\) for bases below \(1\). The
+\(-\log x=2^{12}\log x^{-2^{-12}}\le2^{12}(\rho-1)\). For a power \(x^e\), \(e\ge0\),
+the integer part contributes the exact rational factor \(x^{\lfloor e\rfloor}\).
+The fractional part is bounded by the recursion \(B_{12}\) of
+Subsection~\ref{s06:sub-interp}: retain its first twelve binary digits, discard
+the nonnegative remainder, and use directed upper square roots at scale
+\(2^{50}\), clamped to \(1\). Discarding the remainder rounds the exponent
+downward and increases the power for \(0<x\le1\); the induction there proves
+the upper bound with the rounded roots as well. The
 corner floors \(F_v\) are those of the corner certificates; the floors printed in the
 supplementary table are margins of whole boxes after interpolation and are not used as
 \(F_v\).

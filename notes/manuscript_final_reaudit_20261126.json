@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-26",
+  "reviewed_base_commit": "b6fb2de5be64c1abda39dcc20468f6a69c4a14cd",
+  "fresh_full_lean_build": false,
+  "lean_and_protected_files_unchanged": 15722,
+  "all_original_labels_and_citations_preserved": true,
+  "math_sections_have_no_inline_lean": true,
+  "imported_module_hashes_matching_completed_build": 5816,
+  "forbidden_source_tokens": 0,
+  "original_files_matching_in_each_copy": 11,
+  "pinned_clean_dependencies": 9,
+  "appendix_declaration_file_pairs_lexically_checked": 113,
+  "completed_build_record": {
+    "path": "notes/build_verification.json",
+    "sha256": "bf6537cec19067f62645e91b6fea5dea7c1771aa88bab041262e5bc0d4675dc9",
+    "timestamp_utc": "2026-11-26T12:18:31.313272+00:00",
+    "full_sharp_target_proved": true,
+    "audited_theorem_declarations": 447281
+  },
+  "verdict": "All reported findings resolved; no remaining mathematical gap or Lean mismatch identified within the review scope.",
+  "mathematical_checks": {
+    "symbolic_identities": [
+      "shifted Fourier normalization",
+      "unknown-column cancellation at pivot 0",
+      "unknown-column cancellation at pivot 1",
+      "unknown-column cancellation at pivot 2",
+      "known-column unit-phase factor",
+      "cubic square-root loss factorization",
+      "quintic square-root loss factorization",
+      "relation-free moment ratio identity",
+      "two-edge quintic identity",
+      "two-edge first nonnegative decomposition",
+      "two-edge second nonnegative decomposition",
+      "phase synchronization square",
+      "extra-norm Hessian factorization"
+    ],
+    "exact_power_test_cases": 30,
+    "exact_log_root_chains": 5,
+    "directed_root_steps": 200,
+    "fractional_exponent_truncation": "downward"
+  },
+  "latex": {
+    "final_passes": 2,
+    "pages": 91,
+    "errors": 0,
+    "undefined_references_or_citations": 0,
+    "overfull_horizontal_boxes": 0,
+    "overfull_vertical_boxes": 1,
+    "vertical_warning_pt": 1.21187,
+    "all_pages_rendered_and_contact_sheets_inspected": true,
+    "detailed_formula_pages_inspected": [
+      7,
+      28,
+      32,
+      33,
+      39,
+      40,
+      47,
+      53,
+      57,
+      80,
+      88
+    ],
+    "title_pages_inspected": [
+      1,
+      2
+    ],
+    "visible_clipping_or_overlap_found": false
+  },
+  "manuscript_source_hashes": {
+    "manuscript/bibliography.tex": "e86d7c9e50ffa3a7d747753328273e70d2c24440905a3351f19ce513c221b075",
+    "manuscript/main.tex": "2c9dfa270416fecc182b957c1c767117dd3f1b1f48efaec18ad28508129d414e",
+    "manuscript/preamble.tex": "9026fded0ee390b3f95d58e044e932fb291876288903f86713072b054c858669",
+    "manuscript/sections/a1_leanmap.tex": "a528be0e85458550e147067549152b5db1aca8fc3f4da8c631e62f7375be16c1",
+    "manuscript/sections/a2_tables.tex": "e1a36eb713a71c4692feb154d7949833ef9a17fc05133d14c77641f5eda0e34d",
+    "manuscript/sections/abstract.tex": "2dc3e9f838d6194ebfffcb29862336817988f94f8025b9b7e8a19f8b453b2ce2",
+    "manuscript/sections/s01_intro.tex": "8a748acd59953b387787fc6f6c39812fd1446b594251a408d803435825211d6a",
+    "manuscript/sections/s02_problem.tex": "3ec7fb8479653933433d786d73445f0990ffb5cbac48ac9ef1cd72513c74c05a",
+    "manuscript/sections/s03_lower.tex": "5cc2b55f008521c98dc42441c0bf00d8cce8f943d75862a3af9adb2dc2948a7d",
+    "manuscript/sections/s04_reduction.tex": "4ab43a1e1c03f41a4daf079512fde39c7c7935fb086e4db2db6459b0b2f62355",
+    "manuscript/sections/s05_plateau.tex": "bd621d29f1e89778c08977059a9f5e018f14a148e94b9bcaf2530b2cbeb45f97",
+    "manuscript/sections/s06_duality.tex": "9f988d05567919f28bff71cf096b21dc1ce3aa337ed8840cb9e8983116b15150",
+    "manuscript/sections/s07_peak.tex": "78b3e5efeb63199a37866ab2fce46de29ccdf0a816acf9b02a4c9aa933b915f7",
+    "manuscript/sections/s08_drop.tex": "820cb7c81c166855abbcf2a3281bcbcc39e2c82897746e119d37d8086a1811ff",
+    "manuscript/sections/s09_arith.tex": "9dfd5af4fad762eea67756dee7b626084bb63e97ad4c789f1caa4a1412f33206",
+    "manuscript/sections/s10_spectral.tex": "f97ba0594be671600205f9f5d9629134828f25a7968fc970b24b4b6f67b743ef",
+    "manuscript/sections/s11_certificates.tex": "907a3e1eb8d6460adec123816ef1fa7489ea9f15d22c01cea1149043787b8d48",
+    "manuscript/sections/s12_lean.tex": "30b3217e7967097f5ebe63b85288b1de11d4222c193a509217decba48df4b5b2"
+  },
+  "delivered_pdf": {
+    "path": "manuscript/main.pdf",
+    "sha256": "f8844d7c35c357f5db4de3592732ac11be624eafb9bb32e1787724e0ef6675c4",
+    "matches_checked_build": true
+  },
+  "resolved_findings": [
+    "required_1",
+    "required_2",
+    "required_3",
+    "required_4",
+    "required_5",
+    "required_6",
+    "smaller_1",
+    "smaller_2",
+    "smaller_3",
+    "smaller_4",
+    "smaller_5",
+    "smaller_6",
+    "historical_record_clarity"
+  ]
+}

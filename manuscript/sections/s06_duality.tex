@@ -51,13 +51,22 @@ for \(h=E\), \(m=j\), and pivot \(\pi(j)=0,1,2\) in the three cases. All factors
 \end{lemma}
 
 \begin{proof}
-Since \(n_1\) is maximal at \(r_0\) and \(r_1\),
-\(\mu(r_l)=|a_{n_1}|r_l^{n_1}\) for \(l=0,1\), so
-\(c_1(j)/c_0(j)=(r_1/r_0)^{n_1+j}(r_0/r_1)^{n_1}=a^{-j}\). Since \(n_2\) is
-maximal at \(r_1\) and \(r_2\), \(\mu(r_l)=|a_{n_2}|r_l^{n_2}\) for \(l=1,2\), and
-\(c_2(j)/c_1(j)=(r_2/r_1)^{n_1+j}(r_1/r_2)^{n_2}=b^{E-j}\). The case formulas
-follow by dividing by the factor at the pivot. As \(0<a,b<1\), every exponent
-that occurs is nonnegative.
+Since \(n_1\) is maximal at \(r_0\) and \(r_1\), both maximum terms are
+positive and \(\mu(r_1)=\mu(r_0)(r_1/r_0)^{n_1}\). Consequently
+\[
+c_1(j)=\frac{a_{n_1+j}r_0^{n_1+j}(r_1/r_0)^{n_1+j}}
+ {\mu(r_0)(r_1/r_0)^{n_1}}=a^{-j}c_0(j).
+\]
+Similarly, maximality of \(n_2\) at \(r_1,r_2\) gives
+\(\mu(r_2)=\mu(r_1)(r_2/r_1)^{n_2}\), whence
+\[
+c_2(j)=\frac{a_{n_1+j}r_1^{n_1+j}(r_2/r_1)^{n_1+j}}
+ {\mu(r_1)(r_2/r_1)^{n_2}}=b^{E-j}c_1(j).
+\]
+These identities also hold when \(a_{n_1+j}=0\), including negative indices
+under our convention. Solving them for the coefficient at the pivot gives
+the case formulas. As \(0<a,b<1\), every displayed power of \(a\) or \(b\)
+in \eqref{s06:eq-transport} has nonnegative exponent.
 \end{proof}
 
 For a \emph{model denominator} \(h\) put \(a=e^{-L/h}\), \(b=e^{-R/h}\). In an
@@ -124,12 +133,22 @@ the finite test, so unselected Fourier modes simply carry zero test weight.
 
 A table of test weights lists, in every selected coefficient column
 \(j=r_i+Dn\), three raw complex entries \(w_0(j),w_1(j),w_2(j)\), one per
-knot. The test row at knot \(l\) is built as follows.
+knot. We allow componentwise attenuation: choose \(0\le s_{i,l}\le1\), a
+pivot \(\pi(j)\), real model factors \(g_l(j)\), and a complex amplitude
+\(\alpha_j\) for each column, satisfying
+\[
+g_{\pi(j)}(j)=1,\qquad s_{i,l}c_l(j)=g_l(j)\alpha_j\quad(l=0,1,2).
+\]
+On every known column require \(\alpha_j=\phi_j\) with \(|\phi_j|=1\).
+The unattenuated construction takes \(s_{i,l}=1\), the factors and pivots of
+\eqref{s06:eq-transport}, and \(\alpha_j=c_{\pi(j)}(j)\); its known columns
+are the anchors. For any model satisfying the displayed conditions, rebuild
+the test row at knot \(l\) from its model factors as follows.
 \begin{itemize}
 \item For an \emph{unknown} column, keep \(w_l(j)\) for \(l\ne\pi(j)\) and replace
 the pivot entry by \(-\sum_{l\ne\pi(j)}w_l(j)g_l(j)\). Then
 \(\sum_l\overline{t_l(j)}\,g_l(j)=0\), so the total pairing of this column
-with \(c_l(j)=g_l(j)c_{\pi(j)}(j)\) vanishes, whatever \(c_{\pi(j)}(j)\) is.
+with \(s_{i,l}c_l(j)=g_l(j)\alpha_j\) vanishes, whatever \(\alpha_j\) is.
 \item For a \emph{known} column (an anchor with unit value \(\phi_j\)), put
 \(t_l(j)=\phi_jw_l(j)\). The column then contributes
 \(\Re\sum_l\overline{\phi_jw_l(j)}\,g_l(j)\phi_j=\sum_lg_l(j)\Re w_l(j)\).
@@ -139,19 +158,33 @@ Let \(N=\sum_{j\ \rm known}\sum_lg_l(j)\Re w_l(j)\) and let \(P_l\) be the
 polynomial vector of the test row at knot \(l\).
 
 \begin{proposition}[Test margin]\label{s06:prop-margin}
-If the normalized norms at \(r_0,r_1,r_2\) are at most \(C\) and \(\Psi\) is a
-cyclic majorant for the selected residues, then
+Suppose the model factors, amplitudes, pivots and attenuation satisfy the
+conditions above, the normalized norms at \(r_0,r_1,r_2\) are at most \(C\),
+and \(\Psi\) is a cyclic majorant for the selected residues. Then
 \begin{equation}\label{s06:eq-testmargin}
 N-C\sum_{l=0}^2\langle\Psi(P_l)\rangle\le0 .
 \end{equation}
-The same holds if the coefficients \(c_l(j)\) are replaced by \(s_{i,l}c_l(j)\)
-with attenuation factors \(0\le s_{i,l}\le1\) depending on the component.
+In particular this holds for the unattenuated construction.
 \end{proposition}
 
 \begin{proof}
-Sum Proposition~\ref{s06:prop-dual} over \(l\) for \(G_l\). By
-Lemma~\ref{s06:lem-transport} and the two rules above, the sum of the left
-sides is exactly \(N\).
+Apply Proposition~\ref{s06:prop-dual} to \(G_l\), the rebuilt test row and the
+factors \(s_{i,l}\), and sum over \(l\). For an unknown column, reality of the
+\(g_l\) and \(g_{\pi(j)}=1\) give
+\[
+\sum_l\overline{t_l(j)}s_{i,l}c_l(j)
+=\alpha_j\left(-\sum_{l\ne\pi(j)}\overline{w_l(j)}g_l(j)
+                  +\sum_{l\ne\pi(j)}\overline{w_l(j)}g_l(j)\right)=0.
+\]
+For a known column, the unit anchor condition gives
+\[
+\Re\sum_l\overline{t_l(j)}s_{i,l}c_l(j)
+=\Re\sum_l\overline{\phi_jw_l(j)}g_l(j)\phi_j
+=\sum_lg_l(j)\Re w_l(j).
+\]
+Thus the total left side is exactly \(N\), proving
+\eqref{s06:eq-testmargin}. The unattenuated specialization follows from
+Lemma~\ref{s06:lem-transport} and the anchor values.
 \end{proof}
 
 
@@ -580,11 +613,19 @@ proved \(20\)-digit bounds for \(\pi\) in Mathlib \cite{Mathlib} give
 \(|\pi-\pi_0|\le10^{-20}\). Since \(|e^{ia}-e^{ib}|\le|a-b|\), the phase error is at
 most twice the enclosure radius divided by \(2^E\), plus \(10^{-20}|t|\); this
 rational number is computed exactly.
-\item \emph{Samples.} With rational coefficients \(c\) and rational roots, the
-rational sample of each component differs from the exact sample by at most the
-sum over its coefficients of \((|\Re c|+|\Im c|)\) times the root error. Since
-\(\Psi\) is \(1\)-Lipschitz for the Euclidean norm, adding the Euclidean norm of
-these errors to an upper bound for \(\Psi\) at the rational sample bounds \(\Psi\)
+\item \emph{Samples.} Write \(P_j(z)=\sum_n c_{jn}z^n\) and let
+\(\omega_k\) approximate \(e^{2\pi ik/J}\) with certified error \(\epsilon_k\).
+The rational sample is explicitly
+\(\widetilde P_{j,v}=\sum_n c_{jn}\omega_{nv\bmod J}\), so
+\[
+|P_j(e^{2\pi iv/J})-\widetilde P_{j,v}|
+\le\sum_n(|\Re c_{jn}|+|\Im c_{jn}|)\epsilon_{nv\bmod J}.
+\]
+This lookup applies also to negative Laurent frequencies; it uses a separately
+certified root for each monomial. Since
+\(\Psi\) is \(1\)-Lipschitz for the Euclidean norm, adding the sum of these
+component error bounds, which bounds their Euclidean norm, to an upper bound
+for \(\Psi\) at the rational sample bounds \(\Psi\)
 at the exact sample. Upper bounds at rational samples are obtained from the
 squared-component formulas of the norm with directed (upward or downward)
 rational square roots.
@@ -604,8 +645,8 @@ The resulting bound is
 \[
 \langle\Psi(P)\rangle\le\frac1J\sum_{v=0}^{J-1}\bigl(U_v+e_v\bigr)+\frac{(44/(7J))^2D}{12},
 \]
-where \(U_v\) bounds \(\Psi\) at the rational sample and \(e_v\) is the Euclidean
-sample error.
+where \(U_v\) bounds \(\Psi\) at the rational sample and \(e_v\) is the sum of
+the component error bounds above.
 
 
 \subsection{Parameter interpolation}\label{s06:sub-interp}
@@ -650,11 +691,45 @@ the largest value of \(|p(p-1)|\) at the exponent endpoints or at \(p=1/2\), and
 the base endpoint appropriate to the sign of the lower exponent; analogously
 for \(b\). For \(u\) the bound is
 \(a_{\rm hi}^{p_{\min}}b_{\rm hi}^{q_{\min}}(|p'|\Lambda_a+|q'|\Lambda_b)^2\) with
-\(\Lambda_a\ge-\log a_{\rm lo}\) obtained from the series
-\(2\bigl(\sum_{j=0}^5z^{2j+1}/(2j+1)+z^{13}/(13(1-z^2))\bigr)\),
-\(z=(1-a_{\rm lo})/(1+a_{\rm lo})\). Rational endpoint powers are bracketed by
-comparing integer powers or by repeated directed square roots. Corner
-enclosure radii are charged to the numerator or the row error, and all corner
+\(\Lambda_a\ge-\log a_{\rm lo}\). To compute it, start with
+\(\rho_0=1/a_{\rm lo}\), and take twelve directed upper square roots at scale
+\(2^{50}\), so \(\rho_{k+1}\ge\sqrt{\rho_k}\) and
+\(\rho_{12}\ge a_{\rm lo}^{-1/4096}\). Monotonicity of the logarithm and
+\(\log y\le y-1\) for \(y>0\) give
+\[
+-\log a_{\rm lo}=4096\log(a_{\rm lo}^{-1/4096})
+\le4096\log\rho_{12}\le4096(\rho_{12}-1)=:\Lambda_a.
+\]
+The same construction gives \(\Lambda_b\). Rational endpoint powers are
+bracketed by comparing integer powers or by the following directed-root
+recursion. For \(0<x\le1\), let \(R(x)\) be the directed upper square root
+at scale \(2^{50}\), clamped to \(1\); then \(0<R(x)\le1\) and
+\(x\le R(x)^2\). For \(e\ge0\) put
+\[
+B_0(x,e)=1,\qquad
+B_{d+1}(x,e)=
+\begin{cases}
+1,&e=0,\\
+R(x)B_d(R(x),2e-1),&2e\ge1,\\
+B_d(R(x),2e),&0<2e<1.
+\end{cases}
+\]
+Induction proves \(x^e\le B_d(x,e)\): at depth zero use \(x^e\le1\);
+at positive depth first use \(x^e\le R(x)^{2e}\), then split off a factor
+\(R(x)\) when \(2e\ge1\) and apply the induction hypothesis to the remaining
+nonnegative exponent. For a nonnegative endpoint exponent, its integer part
+is handled exactly, and \(B_{12}\) bounds the fractional part. This retains twelve
+binary digits and discards the nonnegative remainder, rounding the exponent
+downward; the directed roots give upper bounds for the retained factors.
+For the derivative factor \(a^{p-2}\), if \(p_{\min}\ge2\), apply this bound
+at \(a_{\rm hi}\) with exponent \(p_{\min}-2\). If \(0\le p_{\min}<2\), use
+\[
+a^{p-2}\le a^{p_{\min}-2}\le a_{\rm lo}^{p_{\min}-2}
+=a_{\rm lo}^{p_{\min}}/a_{\rm lo}^{2},
+\]
+bounding only the nonnegative power in the numerator by the recursion.
+The \(b\)-derivative is treated identically.
+Corner enclosure radii are charged to the numerator or the row error, and all corner
 and interpolation allowances are subtracted before positivity is tested.
 
 \emph{Vertex-dependent rows.} When the raw rows themselves depend on the box

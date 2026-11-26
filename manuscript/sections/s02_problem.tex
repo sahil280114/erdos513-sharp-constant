@@ -30,12 +30,14 @@ entire} if it is entire and is not a polynomial.
 \end{definition}
 
 The supremum defining $\mu$ is a maximum: since $|a_n|(2r)^n\le M(2r,f)$ by
-Cauchy's estimate, $|a_n|r^n\le M(2r,f)2^{-n}\to0$, so only finitely many
-indices can come close to the supremum. If $f$ is transcendental, infinitely
-many coefficients are nonzero and $\mu(r,f)>0$ for every $r>0$.
+Cauchy's estimate, $|a_n|r^n\le M(2r,f)2^{-n}\to0$. If $f\ne0$, some term is
+positive, and only finitely many terms can exceed half that term, so the
+supremum is attained and is positive. If $f=0$, all terms and their maximum
+are zero, and there is no maximal index in the sense of the definition.
+A transcendental entire function has infinitely many nonzero coefficients.
 
 \begin{lemma}\label{s02:lem-basic}
-Let $f$ be transcendental entire and $r>0$.
+Let $f$ be a nonzero entire function and $r>0$.
 \begin{enumerate}
 \item At least one index is maximal at $r$, and $0<\mu(r,f)\le M(r,f)$.
 \item \emph{(Bessel)} For every finite set $S$ of indices,
@@ -68,7 +70,8 @@ $\phi_j(\log\rho)=0$ at an interior point, then the affine function $\phi_j$
 vanishes identically on the interval, which forces $j=n$.
 \end{proof}
 
-The \emph{ratio} $\mu(r,f)/M(r,f)$ therefore lies in $(0,1]$ for all $r>0$.
+For nonzero entire $f$, the \emph{ratio} $\mu(r,f)/M(r,f)$ therefore lies in
+$(0,1]$ for all $r>0$.
 
 \begin{definition}\label{s02:def-B}
 For a transcendental entire function $f$ put
@@ -139,7 +142,7 @@ of them.
 
 At a knot $r_k$ we normalize the circle function by the lower tied term:
 \[
-H_k(\theta)=\frac{f(r_ke^{i\theta})}{a_{n_{k-1}}r_k^{n_{k-1}}}
+H_k(\theta)=e^{-in_{k-1}\theta}\frac{f(r_ke^{i\theta})}{a_{n_{k-1}}r_k^{n_{k-1}}}
 =\sum_{j\in\Z}h_k(j)e^{ij\theta},\qquad
 h_k(j)=\frac{a_{n_{k-1}+j}\,r_k^{\,j}}{a_{n_{k-1}}},
 \]

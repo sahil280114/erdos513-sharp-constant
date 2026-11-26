@@ -94,7 +94,9 @@ coefficients at degrees $-1,0,1,2$.
 \subsection{Bilateral profiles from long arithmetic runs}\label{s09:bilat}
 
 Let $f(z)=\sum a_nz^n$ be entire, with maximum term $\mu(r)$ and maximum modulus $M(r)$. A
-\emph{double knot} at radius $r$ with indices $N<N'$ means that $|a_N|r^N=|a_{N'}|r^{N'}=\mu(r)$.
+\emph{double knot} at radius $r>0$ with indices $N<N'$ means that
+$0<|a_N|r^N=|a_{N'}|r^{N'}=\mu(r)$; thus both indices are maximal in the
+sense of Definition~\ref{s02:def-mu-M}.
 An \emph{arithmetic run} of length $L$ with gap $d\ge1$ is a family of radii
 $r_0<\dots<r_{L-1}$ and an index $n$ such that $r_i$ is a double knot with indices
 $n+di$ and $n+d(i+1)$. The coefficients $a_{n+di}$, $0\le i\le L$, are then nonzero, and we
@@ -138,6 +140,12 @@ radius $\sqrt{C^2-2}$ and cap $C$.
 \end{proposition}
 
 \begin{proof}
+First, $C>0$ since each knot has $0<\mu(r_i)\le M(r_i)\le C\mu(r_i)$.
+A run with at least two knots supplies three distinct nonzero coefficients.
+At its first knot two normalized coefficients have modulus one, while the
+third has positive modulus. Bessel's inequality therefore gives $C^2>2$.
+Thus $0<\sqrt{C^2-2}<1$.
+
 \emph{Projection at one knot.} Let $r$ be a double knot with indices $N,N+d$ and
 $M(r)\le C\mu(r)$. Averaging over rotations by $d$-th roots of unity after shifting the
 lower tied frequency to zero,
@@ -449,7 +457,7 @@ $P=T/2$, $\rho=\sqrt{T-x^2}$. Parseval (Lemma~\ref{s09:lem:basic}) at the two en
 plateau gives $|w_{j\pm1}|\le\rho$, and every adjacent product of moduli is at most $P$. In
 \eqref{s09:eq:F},
 \[
-|b_n|\le\rho\,P^{\lfloor(n-1)^2/4\rfloor}.
+|b_n|\le\rho\,P^{\lfloor(n-1)^2/4\rfloor}\qquad(n\ge2).
 \]
 Indeed an outward product of degree $T_{n-1}$ is the product of the nested products
 $u_0u_1\cdots u_{s-1}$, $1\le s\le n-1$, of the curvatures $u_0,u_1,\dots$ beyond the plateau;

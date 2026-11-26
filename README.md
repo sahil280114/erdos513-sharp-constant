@@ -4,8 +4,13 @@
 (`Erdos513.sharpMaximumTermTheorem : Erdos513.Target.SharpMaximumTermTheorem`,
 verified by `scripts/verify_project.py`). **No prize submission has been sent.**
 See [`HANDOVER_NEXT_AGENT.md`](HANDOVER_NEXT_AGENT.md) for the proof map, the trust
-base, how to reproduce the build, and what is left. The paragraphs below describe
-the state before 26 November and are kept as provenance.
+base and how to reproduce the build. The [verification-record index](notes/verification_records.md)
+identifies the completed run and labels older records. The manuscript is in
+[`manuscript/main.pdf`](manuscript/main.pdf); its repair and re-audit record is
+[`notes/manuscript_final_reaudit_20261126.md`](notes/manuscript_final_reaudit_20261126.md).
+
+<details>
+<summary>Historical checkpoint before the completed proof (superseded)</summary>
 
 The 25 November continuation completes all A/K bilateral localization and its
 sharp spectral comparison, with no remaining localization premise. It also
@@ -20,7 +25,9 @@ genuine Lean proofs of several substantial components. It does not yet contain
 a theorem proving the complete sharp maximum-term result. A successful build of
 the component library is not a proof of the full target.
 
-## The result being formalized
+</details>
+
+## The proved result
 
 For a transcendental entire function `f`, let `μ(r,f)` be the largest Taylor term
 on the circle of radius `r` and let `M(r,f)` be the maximum modulus there. The
@@ -34,13 +41,13 @@ Howe, Huffman, Kohlmeyer and Kruer claim the exact answer as the reciprocal of a
 uniquely specified minimum in the He–Tang theta family, with an attaining entire
 function. Their claimed value is approximately `0.5850788196745`. The independent
 audit supports their argument after the correction in this package; that audit
-is separate from the partial Lean proof.
+is separate from the complete Lean proof.
 
 `lean/Erdos513/Target.lean` defines `Erdos513.Target.SharpMaximumTermTheorem` using
 the actual maximum term, maximum modulus, limit inferior and supremum. It includes
 the minimizer equations, uniqueness in the stated box, the rigorous norm interval,
-the exact value of `B`, and attainment. **This declaration is a proposition
-definition, not a theorem.** No placeholder proof is provided.
+the exact value of `B`, and attainment. This proposition is proved by
+`Erdos513.sharpMaximumTermTheorem` in `lean/Erdos513/SharpMaximumTerm.lean`.
 
 ## Package contents
 
@@ -51,13 +58,14 @@ definition, not a theorem.** No placeholder proof is provided.
 | `references/original/source_manifest.json` | Original source hashes and byte counts |
 | `correction/` | Separate explanation, patch, and explicitly corrected TeX copy |
 | `audit/` | Complete independent Python/C++ audit and exact result records |
-| `lean/` | Pinned Lean project with proved component theorems |
+| `lean/` | Pinned Lean project proving the full sharp theorem |
+| `manuscript/` | Expository manuscript, LaTeX sources and PDF |
 | `notes/` | Scope, provenance, theorem maps and verification logs |
 | `submission/` | Unsent attribution and submission preparation |
 | `work_in_progress/` | Preserved unimported development sources, outside the verified build |
 | `ATTRIBUTION.md` | Original solver, reused-code and new-work attribution |
 
-## Build the Lean components
+## Build and audit the Lean proof
 
 The project pins Lean `leanprover/lean4:v4.34.0` and Mathlib commit
 `5ed2965256430c3649e86755f9576b54eca72435`.
@@ -71,7 +79,12 @@ lake build
 lake env lean Erdos513/AxiomAudit.lean
 ```
 
-`python run_lake.py ...` runs the same Lake command and can use the isolated
+From the repository root, `python3 -u scripts/verify_project.py` also checks
+source integrity, the dependency revisions and the final theorem, and writes
+the verification record. It replaces the generated logs and record, so preserve
+any previous run you need before reproducing it.
+
+`python3 -u run_lake.py ...` runs the same Lake command and can use the isolated
 toolchain in the working environment. Local Mathlib packages, build products and
 toolchain binaries are deliberately excluded from the distributable archive.
 The dependency lock file is included.
@@ -80,9 +93,9 @@ The source audit is reproduced separately:
 
 ```sh
 cd audit
-python -m pip install -r requirements.txt
-python run_checks.py --list
-python run_checks.py
+python3 -u -m pip install -r requirements.txt
+python3 -u run_checks.py --list
+python3 -u run_checks.py
 ```
 
 The numerical audit is not used as an axiom or an external oracle by Lean.
@@ -90,7 +103,10 @@ The separate `work_in_progress/` directory preserves any additional unfinished
 or unintegrated source files. It is outside the verified Lean project and is
 explicitly excluded from the successful aggregate-build and axiom-audit claims.
 
-## Current formalization boundary
+## Historical formalization boundary
+
+<details>
+<summary>Component status before completion on 26 November (superseded)</summary>
 
 The proved modules cover the residue-classification correction, the discrete gap
 argument, finite-window periodic closing, basic maximum-term and Fourier analysis,
@@ -159,6 +175,8 @@ The missing conclusion of the sharp target is the universal upper bound
 exclusions, directed comparison-table soundness, and the bilateral models'
 sector and disk localization.
 These obligations are not filled by assumptions or by an unproved main theorem.
+
+</details>
 
 ## Original sources
 

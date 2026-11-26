@@ -13,7 +13,7 @@ Throughout, for an entire function \(f(z)=\sum_{n\ge0}a_nz^n\) and \(\rho>0\),
 \(\mu(\rho)=\mu(\rho,f)=\max_n|a_n|\rho^n\) is the maximum term,
 \(M(\rho)=M(\rho,f)=\max_{|z|=\rho}|f(z)|\) the maximum modulus, and
 \(M(\rho)/\mu(\rho)\) the \emph{normalized norm} at \(\rho\). An index \(n\) is
-\emph{maximal} at \(\rho\) if \(|a_n|\rho^n=\mu(\rho)\). We fix the two caps
+\emph{maximal} at \(\rho\) if \(a_n\ne0\) and \(|a_n|\rho^n=\mu(\rho)\). We fix the two caps
 \[
 C_0=\frac{85459}{50000},\qquad C_1=\frac{171}{100},\qquad
 C_1-C_0=\frac{41}{50000}.
@@ -407,7 +407,8 @@ self-contained we recall the test. Let \(n_k\) be the exposed indices,
 \(\tau_k\) the logarithms of the double-tie radii, \(d_k=n_k-n_{k-1}\) and
 \(\Delta_k=\tau_{k+1}-\tau_k\), as in the reduction for arbitrary entire
 functions. At the knot \(k\) let \(H_k(\theta)\) be the circle function at radius
-\(e^{\tau_k}\) divided by the lower tied term, so \(H_k=\sum_jh_k(j)e^{ij\theta}\)
+\(e^{\tau_k}\) divided by \(a_{n_{k-1}}e^{n_{k-1}\tau_k}\) and multiplied by
+\(e^{-in_{k-1}\theta}\), so \(H_k=\sum_jh_k(j)e^{ij\theta}\)
 with \(h_k(0)=1\) and \(h_k(d_k)=A_k\), \(|A_k|=1\). Put
 \(z_k=A_ke^{id_k\theta}\), \(x_k=e^{-d_{k-1}\Delta_{k-1}}\) and
 \(y_k=e^{-d_{k+1}\Delta_k}\). The test polynomial and its known pairing are
@@ -506,12 +507,18 @@ from Taylor enclosures of cosine and sine using terms of degree below \(48\) at 
 arguments \(\pi_0\cdot 2k/64\), where \(\pi_0=314159265358979323846/10^{20}\);
 the error \(|\pi-\pi_0|\le10^{-20}\) follows from the proved \(20\)-digit bounds
 for \(\pi\) in Mathlib. The resulting enclosure gives
-\(|e^{2\pi ik/64}-\omega_k|\le2^{-27}\) for every \(k\). Replacing the exact roots
-by \(\omega_k\) changes the \(k\)th sample vector by at most \(2^{-27}\) times the
+\(|e^{2\pi ik/64}-\omega_k|\le2^{-27}\) for every \(k\), with \(\omega_0=1\).
+The rational sample of the first component is
+\[
+\widetilde P_k=\tfrac13\omega_0+\omega_k+\omega_{2k}+\tfrac13\omega_{3k},
+\]
+where the subscripts are read modulo \(64\); the second component is \(q\).
+Each Fourier monomial thus uses its own certified root. Replacing the exact roots
+in this sum changes the \(k\)th sample vector by at most \(2^{-27}\) times the
 sum of the absolute real and imaginary parts of all coefficients, that is by at
 most \((\frac83+q)2^{-27}\) in Euclidean norm, and the Euclidean norm is
 \(1\)-Lipschitz. The rational sample of the first component has an exactly
-computed squared modulus \(e_k\), and a rational \(U_k\ge0\) with
+computed squared modulus \(e_k=|\widetilde P_k|^2\), and a rational \(U_k\ge0\) with
 \(U_k^2\ge e_k+q^2\) bounds the norm of the rational sample. Altogether
 \[
 \Bigl\langle\bigl\|\bigl(zP_0(z),q\bigr)\bigr\|_2\Bigr\rangle\le

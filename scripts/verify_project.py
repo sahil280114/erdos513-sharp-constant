@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Reproduce the Lean component build, kernel-axiom audit and source integrity.
+"""Reproduce the Lean build, kernel-axiom audit and source-integrity checks.
 
-A successful run verifies the imported component library. It does not prove the
-full sharp target, which is intentionally only a proposition definition.
+The aggregate project proves Erdos513.sharpMaximumTermTheorem. The audit checks
+the imported declarations and records whether that theorem proves the exact
+Target.SharpMaximumTermTheorem proposition, with only the allowed axioms.
 """
 from pathlib import Path
 import datetime

@@ -197,6 +197,9 @@ Quot.sound]`.
   `s_prunes`, `arithmetic_k`, ...).
 - `references/original/`: the paper's sources and tables (`source/anc/*.json`).
 - `correction/main_corrected.tex`: corrected paper (Section 9.2 correction).
+- `manuscript/main.pdf`: rebuilt 91-page exposition after the manuscript audit repairs.
+  `notes/manuscript_final_reaudit_20261126.md` records the resolved findings and
+  checks; `notes/verification_records.md` indexes the completed and historical runs.
 - `audit/`: independent exact-arithmetic audit in Python (not used by Lean).
 - `notes/continuation_20261125_push.md`: timeline of the 25-26 November push, with
   milestones. `notes/push_20261125/`: briefs and per-stream notes with every
@@ -215,9 +218,11 @@ Quot.sound]`.
    library's own terms needs a separate, unproved adapter; see
    `notes/statement_mapping.md`. Do not substitute a different transcendence
    predicate or limit expression.
-4. **Documentation.** The long "Current formalization boundary" section of
-   `README.md` and most of `HANDOFF.md` describe earlier states; banners at their
-   tops point here.
+4. **Submission packaging.** The manuscript audit repairs and PDF re-audit are
+   complete; see `notes/manuscript_final_reaudit_20261126.md`. Historical sections
+   of `README.md`, `HANDOFF.md`, and `notes/formal_status.md` are explicitly
+   marked as superseded. Use `notes/verification_records.md` to select the
+   completed verification evidence when preparing a submission package.
 5. **Housekeeping.** Two unverified, unimported prototypes can be deleted:
    `lean/Erdos513/Certificates/SurrogateDFast_order6up_00009.lean` and
    `SurrogateDVertex_order6up_00009.lean`. `audit/certificates/directed_quadrature_kernel.so`

@@ -7,7 +7,10 @@ for 5,816 modules and 447,281 theorem declarations, axioms only `propext`,
 `Classical.choice`, `Quot.sound`. Read [`HANDOVER_NEXT_AGENT.md`](HANDOVER_NEXT_AGENT.md)
 first: proof map, trust base, how to reproduce, and what is left. The rest of this
 file describes earlier states and is kept as provenance. Nothing has been pushed
-or submitted.
+or submitted. See [the verification-record index](notes/verification_records.md)
+for the distinction between the completed run and the older logs.
+
+## Historical handoff (superseded)
 
 **Stopped at user's request, 25 November 2026, 17:48 Amsterdam:** Read
 [`HANDOVER_NEXT_AGENT.md`](HANDOVER_NEXT_AGENT.md) first for the latest complete
