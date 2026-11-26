@@ -1,0 +1,65 @@
+{
+  "reviewed_commit": "581681015a3939b69f8828741ab2299b7bd6904f",
+  "date": "2026-11-26",
+  "verdict": "manuscript corrections required before submission",
+  "manuscript_changed_by_audit": false,
+  "lean_changed_by_audit": false,
+  "fresh_full_lean_build": false,
+  "recorded_verification": "notes/build_verification.json",
+  "recorded_verification_sha256": "bf6537cec19067f62645e91b6fea5dea7c1771aa88bab041262e5bc0d4675dc9",
+  "current_import_closure_hash_comparison": {
+    "checked": 5816,
+    "changed": 0,
+    "missing": 0,
+    "additional": 0
+  },
+  "source_token_scan": {
+    "tokens": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "skipKernelTC",
+      "implemented_by",
+      "unsafe"
+    ],
+    "flagged_modules": 0
+  },
+  "original_source_files_checked_in_each_copy": 11,
+  "dependency_heads_matching_lock": 9,
+  "appendix_declaration_file_pairs_lexically_checked": 113,
+  "exact_symbolic_identity_checks_passed": 8,
+  "exact_rational_margin_checks_passed": 3,
+  "arithmetic_cubes": 192,
+  "arithmetic_vertices": 333,
+  "latex": {
+    "passes": 2,
+    "pages": 90,
+    "errors": 0,
+    "undefined_references": 0,
+    "overfull_horizontal_boxes": 0,
+    "overfull_vertical_boxes": 1,
+    "build_directory": "manuscript/build/final_audit"
+  },
+  "reviewed_manuscript_source_hashes": {
+    "manuscript/bibliography.tex": "e86d7c9e50ffa3a7d747753328273e70d2c24440905a3351f19ce513c221b075",
+    "manuscript/main.tex": "2c9dfa270416fecc182b957c1c767117dd3f1b1f48efaec18ad28508129d414e",
+    "manuscript/preamble.tex": "9026fded0ee390b3f95d58e044e932fb291876288903f86713072b054c858669",
+    "manuscript/sections/a1_leanmap.tex": "211e00f9eabc147db76e02d12c5445c0ff06e707642fcce69c245ba5fbcdebe9",
+    "manuscript/sections/a2_tables.tex": "e1a36eb713a71c4692feb154d7949833ef9a17fc05133d14c77641f5eda0e34d",
+    "manuscript/sections/abstract.tex": "2dc3e9f838d6194ebfffcb29862336817988f94f8025b9b7e8a19f8b453b2ce2",
+    "manuscript/sections/s01_intro.tex": "8a748acd59953b387787fc6f6c39812fd1446b594251a408d803435825211d6a",
+    "manuscript/sections/s02_problem.tex": "419eec2c9ff3cc6b37354c1ed2a8f4a62470ddc10f905405c8ef4864f7f3f751",
+    "manuscript/sections/s03_lower.tex": "5cc2b55f008521c98dc42441c0bf00d8cce8f943d75862a3af9adb2dc2948a7d",
+    "manuscript/sections/s04_reduction.tex": "f7d2c8a568c7da6aabc350973071f86d124e0cffdf0b94aad7f15b2eaeb51ee9",
+    "manuscript/sections/s05_plateau.tex": "73873ceb65dc54bb1e098d9739bcc6684390808d205192eb544a13583a13308e",
+    "manuscript/sections/s06_duality.tex": "91f18ff77bdbee5855355caa0f890047a6ea12d6c4f424e88b870d5d6cde06be",
+    "manuscript/sections/s07_peak.tex": "a2b5a32d7a77a4584833fc9f6278ffc164fbe4a6ab192303b07b0618ea960fef",
+    "manuscript/sections/s08_drop.tex": "9af9f0868fd5e39b468676ce4afa279ec011c8b17a266244c396ada4b9b10686",
+    "manuscript/sections/s09_arith.tex": "95cae57ccc54c0c22b3df2ca98d33a05256cea432445471e9e0d113d90e2a265",
+    "manuscript/sections/s10_spectral.tex": "f97ba0594be671600205f9f5d9629134828f25a7968fc970b24b4b6f67b743ef",
+    "manuscript/sections/s11_certificates.tex": "f332d89d129d416d3e4b09917600875fd34d6f8ec06d4b51edab3a6e18a68ea1",
+    "manuscript/sections/s12_lean.tex": "30b3217e7967097f5ebe63b85288b1de11d4222c193a509217decba48df4b5b2"
+  },
+  "existing_delivered_pdf_sha256": "a5aad4ade924234a754b94434ada2b5f8e3033fd36b0e4e503fc5eba7f264ddd"
+}
