@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-11-26T14:45:15.296071+00:00",
+  "url": "https://github.com/TheJustinSunPrize/awards/pull/5641",
+  "number": 5641,
+  "author": "sahil280114",
+  "created_at_utc": "2026-11-26T14:37:21Z",
+  "state": "open",
+  "draft": false,
+  "merged": false,
+  "head_sha": "72905701e4e9fc3ea6c98b6a19ce9a1f0c1562cd",
+  "base_sha": "f6ef7124a8569d2549c2614c6cf64e8da9b32d5e",
+  "changed_files": [
+    "problems/catalog-0401-0500.md"
+  ],
+  "body_sha256": "0728ade29deba324ca72b07e5a4bb59475f0296bb75fed8885c6fc8485157770",
+  "body_matches_local_file": true,
+  "claim_issue_opened": false,
+  "identity_email_sent": false,
+  "claim_deferred_reason": "The published legacy process requires the contribution PR to merge first."
+}
