@@ -25,6 +25,19 @@ elab "#audit_erdos513_axioms" : command => do
         throwError "Unexpected project axiom declaration: {name}"
       | _ => pure ()
   logInfo m!"PASS: audited {count} imported project theorem declarations."
-  logInfo "Full sharp target is a proposition definition, not a proved theorem."
+  -- The full target counts as proved only if this exact constant is a theorem
+  -- whose statement is literally the target proposition.
+  let final : Name := `Erdos513.sharpMaximumTermTheorem
+  match env.find? final with
+  | some (.thmInfo val) =>
+    unless val.type == mkConst `Erdos513.Target.SharpMaximumTermTheorem do
+      throwError "{final} does not state Erdos513.Target.SharpMaximumTermTheorem"
+    let axioms ← Lean.collectAxioms final
+    for ax in axioms do
+      unless allowed.contains ax do
+        throwError "Unapproved axiom dependency in {final}: {ax}"
+    logInfo m!"PASS: full sharp target proved by {final} with axioms {axioms}."
+  | _ =>
+    logInfo "Full sharp target is a proposition definition, not a proved theorem."
 
 #audit_erdos513_axioms

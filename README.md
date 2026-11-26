@@ -1,6 +1,11 @@
 # Erdős 513 / JSP-000411: corrected proof and Lean development
 
-**Working status: incomplete formalization. No prize submission has been sent.**
+**Working status, 26 November 2026: the full target is proved in Lean**
+(`Erdos513.sharpMaximumTermTheorem : Erdos513.Target.SharpMaximumTermTheorem`,
+verified by `scripts/verify_project.py`). **No prize submission has been sent.**
+See [`HANDOVER_NEXT_AGENT.md`](HANDOVER_NEXT_AGENT.md) for the proof map, the trust
+base, how to reproduce the build, and what is left. The paragraphs below describe
+the state before 26 November and are kept as provenance.
 
 The 25 November continuation completes all A/K bilateral localization and its
 sharp spectral comparison, with no remaining localization premise. It also

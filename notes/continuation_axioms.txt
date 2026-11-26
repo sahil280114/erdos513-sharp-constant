@@ -141,5 +141,12 @@ Erdos513.sharp_of_two : Erdos513.CyclicPeakEstimates.TwoEdgeEstimate →
 'Erdos513.CyclicRelationFree.relationFreeEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos513.PeakWeighted.weightedTailBound_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos513.sharp_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos513.CyclicTwoEdge.twoEdgeEstimate : Erdos513.CyclicPeakEstimates.TwoEdgeEstimate
+Erdos513.PeakWeighted.weightedTailBound : Erdos513.PeakWeighted.WeightedTailBound
+Erdos513.sharpMaximumTermTheorem : Erdos513.Target.SharpMaximumTermTheorem
+'Erdos513.CyclicTwoEdge.twoEdgeEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.PeakWeighted.weightedTailBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.peakExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.sharpMaximumTermTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 [run_lake] exit=0
 AXIOMS_EXIT=0

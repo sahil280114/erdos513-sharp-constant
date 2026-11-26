@@ -88,8 +88,14 @@ must distinguish the new Lean proofs from the imported Tomar infrastructure and
 identify the actual formalizer and repository owner. Whether the local correction
 qualifies for any additional mathematical credit is for the organizers to decide.
 
-The present package is not a complete formalization and is not being submitted
-as one.
+As of 26 November 2026 the package contains a complete, kernel-checked
+formalization of the target statement (`Erdos513.sharpMaximumTermTheorem`). It has
+not been submitted anywhere.
+
+The 25-26 November 2026 continuation that completed the formalization (commits
+from `4da8322` on) was prepared with Claude (Anthropic) and parallel agents under
+the repository owner's direction. It is formalization work; the mathematics
+remains attributed to the original authors.
 
 The Section 6 formalization derives the source's Schur inequalities through
 exact Toeplitz multiplier determinants. The extra two-component surrogate

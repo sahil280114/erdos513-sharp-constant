@@ -21,6 +21,7 @@ import Erdos513.Certificates.SurrogateDCornerFast
 import Erdos513.FinalAssemblyDrop
 import Erdos513.PeakExclusionFinal
 import Erdos513.PeakExclusionReduced
+import Erdos513.SharpMaximumTerm
 
 #check Erdos513.ArithmeticLocalizationA5.exists_model
 #check Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons
@@ -107,3 +108,13 @@ import Erdos513.PeakExclusionReduced
 #print axioms Erdos513.CyclicRelationFree.relationFreeEstimate
 #print axioms Erdos513.PeakWeighted.weightedTailBound_of_profile
 #print axioms Erdos513.sharp_of_two
+
+-- 26 November 2026, 13:15: the two-edge estimate and the weighted tail bound
+-- are proved; the target is a theorem with no hypotheses.
+#check @Erdos513.CyclicTwoEdge.twoEdgeEstimate
+#check @Erdos513.PeakWeighted.weightedTailBound
+#check @Erdos513.sharpMaximumTermTheorem
+#print axioms Erdos513.CyclicTwoEdge.twoEdgeEstimate
+#print axioms Erdos513.PeakWeighted.weightedTailBound
+#print axioms Erdos513.peakExclusion
+#print axioms Erdos513.sharpMaximumTermTheorem

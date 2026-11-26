@@ -1,0 +1,19 @@
+Checking source integrity and proof tokens in 5816 local modules.
+START lean_version: ['env', 'lean', '--version']; log=/home/ubuntu/erdos513/logs/lean_version.log
+PASS lean_version
+PASS dependency mathlib: 5ed2965256430c3649e86755f9576b54eca72435
+PASS dependency plausible: 118aa17ee84656b8bd727fef7c458ee8c833385c
+PASS dependency LeanSearchClient: ddf04cf3949fa556442341e87d47f9f6e6074707
+PASS dependency importGraph: e928b72544873815af278d38681b31c0293588e3
+PASS dependency proofwidgets: 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
+PASS dependency aesop: 355695d523e41d0554926416cba2a2b3544fbbc9
+PASS dependency Qq: 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
+PASS dependency batteries: f2effa3d803fda822b1f97b806c47cf2adfbcbc2
+PASS dependency Cli: e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204
+START lean_build: ['build']; log=/home/ubuntu/erdos513/logs/lean_build.log
+PASS lean_build
+START project_axioms: ['env', 'lean', 'Erdos513/AxiomAudit.lean']; log=/home/ubuntu/erdos513/logs/project_axioms.log
+PASS project_axioms
+Verified 5816 local modules and 447281 theorem declarations.
+The full sharp target is proved: Erdos513.sharpMaximumTermTheorem.
+VERIFY_EXIT=0

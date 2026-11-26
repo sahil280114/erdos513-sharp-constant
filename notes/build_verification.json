@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-26T11:33:06.862239+00:00",
+  "timestamp_utc": "2026-11-26T12:18:31.313272+00:00",
   "lean_version": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
   "mathlib_commit": "5ed2965256430c3649e86755f9576b54eca72435",
   "verified_dependency_checkouts": {
@@ -14,15 +14,15 @@
     "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
   },
   "original_source_files_checked_in_each_copy": 11,
-  "imported_local_modules": 5802,
-  "imported_project_theorem_declarations_audited": 447107,
+  "imported_local_modules": 5816,
+  "imported_project_theorem_declarations_audited": 447281,
   "allowed_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "component_build_passed": true,
-  "full_sharp_target_proved": false,
+  "full_sharp_target_proved": true,
   "prize_submission_sent": false,
   "modules": [
     {
@@ -21722,6 +21722,30 @@
       "sha256": "9aee9274880c488f9633372633e86c888e06d7c68a7689bf2c5019da474322df"
     },
     {
+      "path": "lean/Erdos513/CyclicTwoEdge.lean",
+      "sha256": "3ca27eb1cfb35606d16e3a650adaf9a1de4578289c5e41dc9aba7cb88ec358a9"
+    },
+    {
+      "path": "lean/Erdos513/CyclicTwoEdgeAlgebra.lean",
+      "sha256": "76eac38586d6b03d4e61975aa0e0be2abd37a5c72ea8c56c5fca3237fc915219"
+    },
+    {
+      "path": "lean/Erdos513/CyclicTwoEdgeMoments.lean",
+      "sha256": "30d7c69fefe0b343a147a7a4ae4efff96b511ad939fe519ef2a963343bcdf337"
+    },
+    {
+      "path": "lean/Erdos513/CyclicTwoEdgeOrderThree.lean",
+      "sha256": "94b9c37760ef440be25f38fce02bb5efbd53b25967ce98b5014dc3dc7aa90ba7"
+    },
+    {
+      "path": "lean/Erdos513/CyclicTwoEdgeOrderTwo.lean",
+      "sha256": "823c1b4ea386f6cfdf20c8be49ce9bde4e412c1b43c3a46c38097a45b4e63fdd"
+    },
+    {
+      "path": "lean/Erdos513/CyclicTwoEdgeShift.lean",
+      "sha256": "991233aee9383f8081ab5629f7bb9694adb86cf8d38bfd3874d4a3c7ed106f4f"
+    },
+    {
       "path": "lean/Erdos513/DropCover.lean",
       "sha256": "57cad645090bb63bb9556c2873221600c9cbab474e5000dbc13886fd59227755"
     },
@@ -22310,12 +22334,24 @@
       "sha256": "0a33fd3886dd62c7e0de8532cbd69d7bcc930c04c32b1e24e2f568a4d9b932d1"
     },
     {
+      "path": "lean/Erdos513/PeakWeightedCauchy.lean",
+      "sha256": "d4666a17e8d6d3f82efb8c4b8d6cfa414c45298dbaa9555fdc9957dd33e60932"
+    },
+    {
       "path": "lean/Erdos513/PeakWeightedDilation.lean",
       "sha256": "d92aefe9f4bcc358c5e7be1d38463b344f59bfbea967fc664241c796e21155c2"
     },
     {
       "path": "lean/Erdos513/PeakWeightedEnergy.lean",
       "sha256": "860f8c55da95357c8ce7c65c4a9902979201d703fb58b2640c91c329848e4dcb"
+    },
+    {
+      "path": "lean/Erdos513/PeakWeightedFinal.lean",
+      "sha256": "0096eec2744d1145be7afd619d0712ccf00547336648697f1a20ab472a1ab16b"
+    },
+    {
+      "path": "lean/Erdos513/PeakWeightedGramCoeff.lean",
+      "sha256": "592086bdd023062675ac204436b0baf3a4acbb32a31ecb399a1128449bd7b221"
     },
     {
       "path": "lean/Erdos513/PeakWeightedIdentity.lean",
@@ -22330,8 +22366,24 @@
       "sha256": "3d28c1c5a16f8944106f50a9739754880fb4ff13410cccdb9e48ed68d97f9112"
     },
     {
+      "path": "lean/Erdos513/PeakWeightedParts.lean",
+      "sha256": "f93a23c9aa0d81730797cb61a1a39afa0378a10e51b8a2f799eb3d47e4a5e6e5"
+    },
+    {
       "path": "lean/Erdos513/PeakWeightedRegions.lean",
       "sha256": "7521b935645e283035b7ce9053bbf13df8254928bdb587267e0266d4cf9f8a29"
+    },
+    {
+      "path": "lean/Erdos513/PeakWeightedSchur.lean",
+      "sha256": "26555dba30d7c4bd9d7e2f87b987b6e97c8b304ed3eb4fd96c2c9dcda95f50f3"
+    },
+    {
+      "path": "lean/Erdos513/PeakWeightedTail.lean",
+      "sha256": "86fab06c2d1d7556a027e499e449f35952eadca556ad69be3001d67633ce15d5"
+    },
+    {
+      "path": "lean/Erdos513/PeakWeightedVCoeff.lean",
+      "sha256": "e562d961a5b8cbf9df1ea7ec55d4a8c06941d41b2291146d7eff8d9a3c5da5d1"
     },
     {
       "path": "lean/Erdos513/Periodic.lean",
@@ -22500,6 +22552,10 @@
     {
       "path": "lean/Erdos513/ScalarComparison.lean",
       "sha256": "46dd7e9a5265b6d8b96b60ef92ae6c98232132a6020a5a7ae800b35df6832307"
+    },
+    {
+      "path": "lean/Erdos513/SharpMaximumTerm.lean",
+      "sha256": "34a4c0b789dc7f97470660919ab1d40c0f55096f2b916a9705909b43fef98bb8"
     },
     {
       "path": "lean/Erdos513/SpectralCoercivity.lean",
@@ -23231,7 +23287,7 @@
     },
     {
       "path": "lean/Erdos513.lean",
-      "sha256": "a2576ca2edb29e53e31a4b1d271a3e1adeb50a3f93c4bf2e9fbcb4738a5d8521"
+      "sha256": "d2759914fc2d980b7e67b4052247a6dfc81e6b534cae9b2542eea84e55c1199e"
     }
   ]
 }

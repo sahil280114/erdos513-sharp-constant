@@ -305,3 +305,29 @@ on the VM, not counted by the verifier): axiom-report and test modules, the
 alternative prune-cover route `PeakPruneCover*`, and the weighted-bound support
 modules `PeakWeightedCauchy`, `PeakWeightedSchur`, `PeakWeightedGramCoeff`,
 `PeakWeightedParts`, `PeakWeightedVCoeff` that the remaining stream builds on.
+
+# Milestone 4 (26 November 2026, 13:19 CET): the full target is proved
+
+`Erdos513.sharpMaximumTermTheorem : Target.SharpMaximumTermTheorem`
+(`lean/Erdos513/SharpMaximumTerm.lean`), with no hypotheses.
+`scripts/verify_project.py` passed on the VM: **5,816 local modules, 447,281
+theorem declarations**, axioms only `propext`, `Classical.choice`, `Quot.sound`;
+`notes/build_verification.json` has `full_sharp_target_proved: true`
+(`notes/push_20261125/verify_milestone4.log`,
+`notes/push_20261125/continuation_axioms_milestone4.log`).
+
+New since milestone 3:
+- `CyclicTwoEdge.twoEdgeEstimate` (stream `estte`; seven `CyclicTwoEdge*.lean` files).
+- `PeakWeighted.profileTailBound`, `PeakWeighted.weightedTailBound` (stream `w2`;
+  `PeakWeightedTail.lean`, `PeakWeightedFinal.lean`, report `PeakWeightedAxioms.lean`).
+- `peakExclusion` and `sharpMaximumTermTheorem` (`SharpMaximumTerm.lean`).
+- The verifier now sets `full_sharp_target_proved` from an exact check in
+  `AxiomAudit.lean`: a theorem named `Erdos513.sharpMaximumTermTheorem` whose type is
+  the constant `Erdos513.Target.SharpMaximumTermTheorem`, with standard axioms only.
+- Every Lean file of the supplied checkpoint `7bbc1c3` is unchanged except
+  `lean/Erdos513.lean`, `lean/Erdos513/AxiomAudit.lean`, `lean/run_lake.py`.
+- Handover for the next person: `HANDOVER_NEXT_AGENT.md`.
+
+Not done: an independent from-scratch rebuild on a second machine; a review of the
+statement; the Formal Conjectures adapter (`notes/statement_mapping.md`). Nothing
+pushed or submitted.

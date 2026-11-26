@@ -1,5 +1,14 @@
 # Erdős 513 / JSP-000411: Lean formalization handoff
 
+**26 November 2026: the full target is proved.**
+`Erdos513.sharpMaximumTermTheorem : Erdos513.Target.SharpMaximumTermTheorem`
+(`lean/Erdos513/SharpMaximumTerm.lean`), verified by `scripts/verify_project.py`
+for 5,816 modules and 447,281 theorem declarations, axioms only `propext`,
+`Classical.choice`, `Quot.sound`. Read [`HANDOVER_NEXT_AGENT.md`](HANDOVER_NEXT_AGENT.md)
+first: proof map, trust base, how to reproduce, and what is left. The rest of this
+file describes earlier states and is kept as provenance. Nothing has been pushed
+or submitted.
+
 **Stopped at user's request, 25 November 2026, 17:48 Amsterdam:** Read
 [`HANDOVER_NEXT_AGENT.md`](HANDOVER_NEXT_AGENT.md) first for the latest complete
 handover, verified commit, unfinished builds, exact current errors, and next

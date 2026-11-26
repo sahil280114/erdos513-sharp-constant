@@ -147,6 +147,8 @@ def main():
     match = re.search(r'PASS: audited (\d+) imported project theorem declarations\.', axlog.read_text())
     if not match:
         raise RuntimeError('Axiom audit did not report a successful complete project scan')
+    sharp_proved = ('PASS: full sharp target proved by Erdos513.sharpMaximumTermTheorem'
+                    in axlog.read_text())
     if paths != import_closure() or any(
         hashlib.sha256(p.read_bytes()).hexdigest() != initial_hashes[p] for p in paths
     ):
@@ -161,7 +163,7 @@ def main():
         'imported_project_theorem_declarations_audited': int(match.group(1)),
         'allowed_axioms': ['propext', 'Classical.choice', 'Quot.sound'],
         'component_build_passed': True,
-        'full_sharp_target_proved': False,
+        'full_sharp_target_proved': sharp_proved,
         'prize_submission_sent': False,
         'modules': [{'path': str(p.relative_to(ROOT)),
                      'sha256': initial_hashes[p]}
@@ -169,7 +171,10 @@ def main():
     }
     (ROOT/'notes/build_verification.json').write_text(json.dumps(report, indent=2)+'\n')
     print(f'Verified {len(paths)} local modules and {match.group(1)} theorem declarations.')
-    print('The full sharp target remains unproved; this is not a submission-ready build.')
+    if sharp_proved:
+        print('The full sharp target is proved: Erdos513.sharpMaximumTermTheorem.')
+    else:
+        print('The full sharp target remains unproved; this is not a submission-ready build.')
 
 
 if __name__ == '__main__':
