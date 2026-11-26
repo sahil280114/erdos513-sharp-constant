@@ -41,9 +41,17 @@ while the critical equations, constants and sharp-value claim remain attributed
 to the original authors.
 Neither finding the paper nor replaying its certificates establishes authorship
 of its theorem. No external recognition, author endorsement, priority ruling or
-prize entitlement is asserted here. The actual human contributor's name and
-repository identity must be supplied truthfully at publication; no identity has
-been inferred or invented in this package.
+prize entitlement is asserted here.
+
+**Human contributor and repository maintainer:** Sahil Chaudhary,
+GitHub [`sahil280114`](https://github.com/sahil280114). This formalization and
+manuscript were developed under his direction with the AI assistance described
+here and in the preserved commit history. The authenticated GitHub account
+identifies Sahil Chaudhary; this account connection is not an organizer's identity
+verification or a ruling on award credit. Commits attributed to Codex or other
+AI tooling record that assistance, and their original attribution is preserved.
+The original public repository is
+[`sahil280114/erdos513-sharp-constant`](https://github.com/sahil280114/erdos513-sharp-constant).
 
 ## Reused Lean analysis
 

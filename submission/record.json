@@ -1,11 +1,27 @@
 {
   "problem": "Erdos 513",
   "prize_catalog_id": "JSP-000411",
-  "state": "incomplete_formalization_do_not_submit",
+  "state": "complete_formalization_submission_preparation",
   "external_submission_sent": false,
+  "submission_pr_url": null,
+  "claim_issue_url": null,
+  "identity_email_sent": false,
+  "applicant": {
+    "name": "Sahil Chaudhary",
+    "github_account": "sahil280114",
+    "ai_assistance": [
+      "ChatGPT/OpenAI",
+      "Claude/Anthropic"
+    ]
+  },
   "mathematical_source": {
     "title": "The sharp constant in the Erdos maximum-term problem",
-    "authors": ["Will Howe", "Grant Huffman", "Jensen Kohlmeyer", "Liam Kruer"],
+    "authors": [
+      "Will Howe",
+      "Grant Huffman",
+      "Jensen Kohlmeyer",
+      "Liam Kruer"
+    ],
     "url": "https://hexagonmath.org/2611.00583v1",
     "version": "v1",
     "license": "CC-BY-4.0",
@@ -14,15 +30,53 @@
   "new_contribution": [
     "Section 9.2 sparse-case correction",
     "Independent exact-arithmetic audit",
-    "Partial Lean formalization with explicitly identified reused infrastructure"
+    "Complete Lean formalization with explicitly identified reused infrastructure",
+    "Alternative verified mathematical arguments and corrected exposition"
   ],
   "formalization": {
     "lean": "leanprover/lean4:v4.34.0",
     "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
     "target_proposition": "Erdos513.Target.SharpMaximumTermTheorem",
-    "complete_target_theorem": null,
-    "formalizer_identity": null,
-    "owned_public_repository": null,
-    "verified_commit_sha": null
-  }
+    "complete_target_theorem": "Erdos513.sharpMaximumTermTheorem",
+    "statement_file": "lean/Erdos513/Target.lean",
+    "proof_file": "lean/Erdos513/SharpMaximumTerm.lean",
+    "formalizer_identity": "Sahil Chaudhary, with disclosed AI assistance and reused Tomar foundations",
+    "owned_public_repository": "https://github.com/sahil280114/erdos513-sharp-constant",
+    "intended_public_repository": "https://github.com/sahil280114/erdos513-sharp-constant",
+    "branch": "continuation/upper-bound",
+    "verified_commit_sha": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a",
+    "statement_origin": "proposed_statement_for_organizer_review",
+    "formal_conjectures_adapter_proved": false,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": {
+    "record": "notes/build_verification.json",
+    "record_timestamp_utc": "2026-11-26T12:18:31.313272+00:00",
+    "full_target_proved": true,
+    "imported_local_modules": 5816,
+    "audited_project_theorems": 447281,
+    "build_kind": "recorded_incremental_build",
+    "fresh_independent_build_record": null,
+    "statement_source_review": "notes/submission_statement_review_20261126.md",
+    "independent_human_review_claimed": false,
+    "fresh_build_status": "running_clean_project_build_on_existing_vm",
+    "fresh_build_source_sha": "405289feb53fe7f74d7fdd1d3de09a0008deeb7a"
+  },
+  "manuscript": {
+    "path": "manuscript/main.pdf",
+    "revision_commit": "9731b5a69705c3dc9f34ff6f22ca91b32f8de18d",
+    "theorem": "Theorem 2.7, printed page 7",
+    "pages": 91
+  },
+  "priority": {
+    "related_full_submission": "https://github.com/TheJustinSunPrize/awards/pull/5640",
+    "earliest_formalization_claim_established": false,
+    "public_completion_date_established": false
+  },
+  "organizer_acceptance": false,
+  "award_claimed_or_granted": false
 }

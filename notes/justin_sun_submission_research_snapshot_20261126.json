@@ -1,0 +1,220 @@
+{
+  "compiled_at_utc": "2026-11-26T14:18:33.675640+00:00",
+  "rules_repository": "https://github.com/TheJustinSunPrize/awards",
+  "rules_commit": "f6ef7124a8569d2549c2614c6cf64e8da9b32d5e",
+  "research_window_utc": "2026-11-26 14:11 through compilation time; PR5640 refreshed at end",
+  "erdos_problem": 513,
+  "jsp_problem": "JSP-000411",
+  "route": "legacy_github_pr_then_claim",
+  "pilot_member": false,
+  "submission_sent": false,
+  "publications_pushes_messages_sent": false,
+  "competitor_proof_independently_verified": false,
+  "pull_requests": [
+    {
+      "number": 5640,
+      "url": "https://github.com/TheJustinSunPrize/awards/pull/5640",
+      "title": "JSP-000411: Formalize the sharp maximum-term constant for Erd\u0151s Problem #513 in Lean",
+      "author_login": "ChanTinPing",
+      "state": "open",
+      "created_at": "2026-11-26T13:51:37Z",
+      "updated_at": "2026-11-26T13:51:37Z",
+      "merged_at": null,
+      "visible_comments": []
+    },
+    {
+      "number": 289,
+      "url": "https://github.com/TheJustinSunPrize/awards/pull/289",
+      "title": "Submit Erdos 97 solution with combined Erdos 96-97 proof (JSP-000110)",
+      "author_login": "lkruer",
+      "state": "closed",
+      "created_at": "2026-09-16T21:52:05Z",
+      "updated_at": "2026-10-28T08:12:26Z",
+      "merged_at": "2026-10-28T07:42:53Z",
+      "visible_comments": [
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/289#issuecomment-5768019909",
+          "author_login": "Leeham06972452",
+          "created_at": "2026-09-21T21:51:30Z",
+          "updated_at": "2026-09-21T21:51:30Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/289#issuecomment-6094259916",
+          "author_login": "JENW1N",
+          "created_at": "2026-10-10T05:35:11Z",
+          "updated_at": "2026-10-10T05:35:11Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/289#issuecomment-6094319413",
+          "author_login": "JENW1N",
+          "created_at": "2026-10-10T05:43:45Z",
+          "updated_at": "2026-10-10T05:46:11Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/289#issuecomment-6192193976",
+          "author_login": "lkruer",
+          "created_at": "2026-10-15T12:36:30Z",
+          "updated_at": "2026-10-15T12:36:30Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/289#issuecomment-6463083838",
+          "author_login": "Federico2014",
+          "created_at": "2026-10-28T07:16:29Z",
+          "updated_at": "2026-10-28T07:20:48Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/289#issuecomment-6464015044",
+          "author_login": "Federico2014",
+          "created_at": "2026-10-28T08:12:26Z",
+          "updated_at": "2026-10-28T08:12:26Z"
+        }
+      ]
+    },
+    {
+      "number": 445,
+      "url": "https://github.com/TheJustinSunPrize/awards/pull/445",
+      "title": "JSP-000697 / Erd\u0151s 841: original density-zero question in Lean",
+      "author_login": "peilinliu66-dev",
+      "state": "closed",
+      "created_at": "2026-09-17T03:58:00Z",
+      "updated_at": "2026-11-02T03:19:06Z",
+      "merged_at": "2026-10-28T07:38:32Z",
+      "visible_comments": [
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/445#issuecomment-6463087130",
+          "author_login": "Federico2014",
+          "created_at": "2026-10-28T07:16:39Z",
+          "updated_at": "2026-10-28T07:20:53Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/445#issuecomment-6464017589",
+          "author_login": "Federico2014",
+          "created_at": "2026-10-28T08:12:35Z",
+          "updated_at": "2026-10-28T08:12:35Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/445#issuecomment-6568220103",
+          "author_login": "Federico2014",
+          "created_at": "2026-11-02T03:19:06Z",
+          "updated_at": "2026-11-02T03:19:06Z"
+        }
+      ]
+    },
+    {
+      "number": 846,
+      "url": "https://github.com/TheJustinSunPrize/awards/pull/846",
+      "title": "JSP-000204: pinned Lean proof intake for the entire-function maximum-term counterexample",
+      "author_login": "chiewoscar",
+      "state": "open",
+      "created_at": "2026-09-17T17:50:17Z",
+      "updated_at": "2026-09-17T17:52:21Z",
+      "merged_at": null,
+      "visible_comments": []
+    },
+    {
+      "number": 2298,
+      "url": "https://github.com/TheJustinSunPrize/awards/pull/2298",
+      "title": "catalog: record Lean formalization for JSP-000411",
+      "author_login": "dcdreamy-code",
+      "state": "closed",
+      "created_at": "2026-09-21T05:33:33Z",
+      "updated_at": "2026-09-22T07:11:30Z",
+      "merged_at": null,
+      "visible_comments": []
+    },
+    {
+      "number": 3182,
+      "url": "https://github.com/TheJustinSunPrize/awards/pull/3182",
+      "title": "JSP-000411: register Lean formalization",
+      "author_login": "dcdreamy-code",
+      "state": "closed",
+      "created_at": "2026-09-22T07:11:33Z",
+      "updated_at": "2026-09-24T05:29:23Z",
+      "merged_at": null,
+      "visible_comments": [
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/pull/3182#issuecomment-5792555741",
+          "author_login": "Federico2014",
+          "created_at": "2026-09-23T09:41:54Z",
+          "updated_at": "2026-09-23T09:41:54Z"
+        }
+      ]
+    }
+  ],
+  "claims_and_disputes": [
+    {
+      "number": 447,
+      "url": "https://github.com/TheJustinSunPrize/awards/issues/447",
+      "title": "[Award claim] JSP-000697: Lean formalization",
+      "state": "closed",
+      "closed_at": "2026-11-19T06:50:49Z",
+      "comments": [
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/issues/447#issuecomment-6568219484",
+          "author_login": "Federico2014",
+          "created_at": "2026-11-02T03:19:03Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/issues/447#issuecomment-6568342445",
+          "author_login": "peilinliu66-dev",
+          "created_at": "2026-11-02T03:28:20Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/issues/447#issuecomment-6570474242",
+          "author_login": "Federico2014",
+          "created_at": "2026-11-02T06:15:21Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/issues/447#issuecomment-7002017498",
+          "author_login": "Federico2014",
+          "created_at": "2026-11-19T06:50:47Z"
+        }
+      ]
+    },
+    {
+      "number": 5506,
+      "url": "https://github.com/TheJustinSunPrize/awards/issues/5506",
+      "title": "[Award claim] JSP-000110",
+      "state": "closed",
+      "closed_at": "2026-11-19T06:50:45Z",
+      "comments": [
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/issues/5506#issuecomment-7002016676",
+          "author_login": "Federico2014",
+          "created_at": "2026-11-19T06:50:44Z"
+        }
+      ]
+    },
+    {
+      "number": 5617,
+      "url": "https://github.com/TheJustinSunPrize/awards/issues/5617",
+      "title": "[Dispute] JSP-000381 Lean formalization priority",
+      "state": "open",
+      "closed_at": null,
+      "comments": [
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/issues/5617#issuecomment-7051167379",
+          "author_login": "ZachL111",
+          "created_at": "2026-11-20T21:34:37Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/issues/5617#issuecomment-7051368987",
+          "author_login": "ZachL111",
+          "created_at": "2026-11-20T21:45:24Z"
+        },
+        {
+          "url": "https://github.com/TheJustinSunPrize/awards/issues/5617#issuecomment-7051914834",
+          "author_login": "ZachL111",
+          "created_at": "2026-11-20T22:15:08Z"
+        }
+      ]
+    }
+  ],
+  "pr5640_submitted_review_count": 0,
+  "limitations": [
+    "Public comments and metadata are not a Lean verification.",
+    "No full competing-proof archive downloaded or built.",
+    "No public completion date established for our local proof.",
+    "No payout delivery independently established for award records."
+  ]
+}

@@ -1,4 +1,4 @@
-# Erdős 513 / JSP-000411: corrected proof and Lean development
+# Erdős 513 / JSP-000411: corrected proof and complete Lean formalization
 
 **Working status, 26 November 2026: the full target is proved in Lean**
 (`Erdos513.sharpMaximumTermTheorem : Erdos513.Target.SharpMaximumTermTheorem`,
@@ -8,6 +8,22 @@ base and how to reproduce the build. The [verification-record index](notes/verif
 identifies the completed run and labels older records. The manuscript is in
 [`manuscript/main.pdf`](manuscript/main.pdf); its repair and re-audit record is
 [`notes/manuscript_final_reaudit_20261126.md`](notes/manuscript_final_reaudit_20261126.md).
+
+Maintained by **Sahil Chaudhary** ([sahil280114](https://github.com/sahil280114)),
+with disclosed AI assistance. The original sharp theorem and proof strategy are
+due to **Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer**; reused Lean
+foundations and interval machinery are due to **Tejasvi Singh Tomar**.
+See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact contributions and licenses.
+This repository supplies the complete formalization, the Section 9.2 correction
+and a detailed manuscript of the verified mathematical arguments.
+
+The completed proof is pinned at
+`405289feb53fe7f74d7fdd1d3de09a0008deeb7a`; the revised manuscript is at
+`9731b5a69705c3dc9f34ff6f22ca91b32f8de18d`. Later documentation and verification
+reports identify the proof version they describe. The proposed statement directly
+formalizes the original problem; the separate Formal Conjectures adapter is not
+claimed. [Submission status](submission/READINESS.md) distinguishes preparation,
+review and any eventual award decision.
 
 <details>
 <summary>Historical checkpoint before the completed proof (superseded)</summary>
@@ -61,7 +77,7 @@ the exact value of `B`, and attainment. This proposition is proved by
 | `lean/` | Pinned Lean project proving the full sharp theorem |
 | `manuscript/` | Expository manuscript, LaTeX sources and PDF |
 | `notes/` | Scope, provenance, theorem maps and verification logs |
-| `submission/` | Unsent attribution and submission preparation |
+| `submission/` | Submission status, attribution and reproducibility evidence |
 | `work_in_progress/` | Preserved unimported development sources, outside the verified build |
 | `ATTRIBUTION.md` | Original solver, reused-code and new-work attribution |
 

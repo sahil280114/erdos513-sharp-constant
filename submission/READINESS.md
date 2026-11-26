@@ -1,51 +1,82 @@
 # Submission preparation
 
-**Current state: not ready. No PR, issue, email or award claim has been sent.**
+Updated 26 November 2026. **The full sharp Lean target is proved; the submission
+package is being prepared.** This supersedes the earlier incomplete-proof status.
+Public actions and their URLs are recorded in `record.json` when they occur.
 
-Target: Erdős 513, catalog JSP-000411.
+Problem: **Erdős 513 / JSP-000411**. Applicant: **Sahil Chaudhary**, GitHub
+[`sahil280114`](https://github.com/sahil280114), with the AI-assisted contribution
+and reused sources described in `../ATTRIBUTION.md`.
 
-Official participation instructions:
-https://www.hejustinsun.com/prize/participation
+## Completed proof and manuscript
 
-Catalog:
-https://github.com/TheJustinSunPrize/awards/blob/main/problems/catalog-0401-0500.md#JSP-000411
+- Full theorem: `Erdos513.sharpMaximumTermTheorem`,
+  `lean/Erdos513/SharpMaximumTerm.lean`; statement:
+  `Erdos513.Target.SharpMaximumTermTheorem`, `lean/Erdos513/Target.lean`.
+- Completed proof commit: `405289feb53fe7f74d7fdd1d3de09a0008deeb7a`, on
+  `continuation/upper-bound`. The theorem has no mathematical hypotheses.
+- Saved successful verification: `notes/build_verification.json`, generated
+  26 November 2026 at 12:18:31 UTC. It records 5,816 local modules,
+  447,281 project theorem declarations and only the axioms `propext`,
+  `Classical.choice`, `Quot.sound`. This was an incremental build, not a new
+  cold build on a second machine. Any later reproduction must have its own record.
+- Manuscript: `manuscript/main.pdf`, 91 pages; exact statement is Theorem 2.7
+  (printed p.7). The audit repairs and PDF are at
+  `9731b5a69705c3dc9f34ff6f22ca91b32f8de18d`.
+- Mathematical source: Howe–Huffman–Kohlmeyer–Kruer, Hexagon 2611.00583v1,
+  Theorem 1.1, with the separately identified Section 9.2 correction. The
+  original source and attribution are retained; no author endorsement is claimed.
+- Statement correspondence: `notes/statement_mapping.md` and the source review
+  in `notes/submission_statement_review_20261126.md`. The target directly uses
+  the original entire-function supremum of the bounded-ratio limit inferior.
 
-The rules checked on 24 November 2026 require a complete Lean proof for a
-formalization submission; intermediate lemmas and conditional proofs with
-missing assumptions are not accepted. A complete mathematical paper does not
-make an incomplete formalization eligible. Mathematical attribution may be
-registered separately before formalization. The requested combined preparation
-is therefore still development work. A passing component build does not change
-this status.
+## Current submission route and evidence still to finalize
 
-For a future valid formalization registration, the submitting account must own
-the proof repository. The record needs a full commit SHA, target theorem names
-and paths, precise statement mapping, dependency pins, reproducible build and
-axiom audit. Original solver attribution and formalizer attribution must remain
-distinct. Verification, public review and award confirmation are separate from
-submission. Current catalog status is Open / Lean proof No / Eligible to claim No.
+JSP-000411 is outside the inspected MathDB pilot. Follow the
+[current contribution instructions](https://github.com/TheJustinSunPrize/awards/blob/main/CONTRIBUTING.md)
+and [PR template](https://github.com/TheJustinSunPrize/awards/blob/main/.github/PULL_REQUEST_TEMPLATE.md).
+The full manuscript and Lean evidence can be supplied together; mathematical
+review is required, but the original authors need not first register a claim.
 
-## Prepared
+Before the contribution PR is sent:
 
-- Unchanged original paper and source, with author/version/license provenance.
-- Separate correction note, concrete counterexample and source patch.
-- Exact audit programs and records, including qualified numerical differences.
-- Pinned Lean project and true component proofs.
-- Explicit full target proposition, without a placeholder theorem.
-- Attribution statement distinguishing source mathematics, reused code and new work.
+- Publish the original repository under the applicant's account, preserving
+  attribution, licenses and history, after the publication-safety review.
+  The intended URL is `https://github.com/sahil280114/erdos513-sharp-constant`;
+  existence and public availability must be confirmed before submission.
+- Pin the public proof, manuscript and verification/report links separately.
+  A report for an earlier proof version must not be described as a new build
+  of a later commit.
+- Complete the public PR body in `PR_BODY.md` and update `record.json` with the
+  actual repository URL, selected commit, evidence links and eventual PR URL.
+- Include the exact statement correspondence, clean-build commands, dependency
+  pins and transitive axiom results. The separate Formal Conjectures adapter is
+  not proved and must not be claimed. The statement is proposed for review.
+- Disclose [PR #5640](https://github.com/TheJustinSunPrize/awards/pull/5640),
+  another full sharp formalization claim opened on 26 November. This project
+  has not established priority over it. Compare verified complete versions and
+  corroborating public history, not editable commit dates or PR opening order.
+- Record the actual outcome of the clean reproduction being prepared in an
+  isolated directory on the existing build VM. No fresh pass is claimed here.
+  No independent human review or organizer acceptance is asserted.
 
-## Still required
+The PR must contain catalog references only; proof source, archives, binaries
+and dependency files stay in the external original repository. Maintainers
+manage the index, eligibility, candidate register and award decisions.
 
-- Discharge the remaining substantive mathematical formalization stages listed
-  in `notes/analytic_dependency_map.md`, then assemble the actual target theorem.
-- Rebuild that full theorem from the pinned dependency state and inspect its
-  kernel axioms. `sorryAx`, added assumptions and native evaluation axioms are
-  not an acceptable substitute for the proof.
-- Record the actual formalizer identity, an owned public proof repository and
-  the verified full commit SHA. No identity or repository has been invented.
-- Recheck the current public submission history before registration. An earlier
-  unsuccessful public search is not a guarantee about other contributors.
+## Attribution and later claim
 
-The user has already authorized preparing and eventually submitting the complete,
-properly attributed result. This document does not request another permission
-step; it records the evidence still needed to make that submission truthful.
+The mathematical theorem, constant, extremal family and overall strategy retain
+their original attribution. Sahil's contribution is completion of this
+AI-assisted formalization, the documented Section 9.2 correction, the alternative
+verified arguments and the exposition. Imported Tomar analysis and interval
+machinery remain credited and licensed. Any additional mathematical-solver
+recognition is requested for the specified contribution, not presumed to replace
+the original authors' credit.
+
+After the contribution PR merges, the applicant uses the personal claim form
+and completes the required identity email. A role's 14-day review starts when
+maintainers publish its candidate notice. Submission, successful verification,
+merge and a completed review period are distinct from an award. The
+[submission playbook](../notes/justin_sun_submission_playbook_20261126.md)
+records the detailed procedure and comparisons with previous submissions.
