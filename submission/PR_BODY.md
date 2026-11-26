@@ -28,6 +28,8 @@ priority or an award entitlement.
   Revision 2, 26 November 2026, 91 pages. Theorem 2.7 (printed p.7) is the exact
   target. The Section 9.2 correction and the alternative arguments actually used
   by Lean are presented in detail; original mathematical credit is retained.
+  The [direct PDF download](https://github.com/sahil280114/erdos513-sharp-constant/releases/download/submission-2026-11-26/main.pdf)
+  was checked byte-for-byte against the manuscript commit above.
 - **Correction documentation:** [counterexample and repair](https://github.com/sahil280114/erdos513-sharp-constant/blob/9731b5a69705c3dc9f34ff6f22ca91b32f8de18d/correction/CORRECTION.md).
   The same-sign residue relation routes to a sparse pattern rather than an
   arithmetic progression. The correction is not presented as approved by HHKK.

@@ -10,6 +10,8 @@ base and how to reproduce the build. The [verification-record index](notes/verif
 identifies the completed run and labels older records. The manuscript is in
 [`manuscript/main.pdf`](manuscript/main.pdf); its repair and re-audit record is
 [`notes/manuscript_final_reaudit_20261126.md`](notes/manuscript_final_reaudit_20261126.md).
+The [submission release](https://github.com/sahil280114/erdos513-sharp-constant/releases/tag/submission-2026-11-26)
+provides a direct PDF download and source archives.
 
 Maintained by **Sahil Chaudhary** ([sahil280114](https://github.com/sahil280114)),
 with disclosed AI assistance. The original sharp theorem and proof strategy are

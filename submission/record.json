@@ -71,7 +71,9 @@
     "path": "manuscript/main.pdf",
     "revision_commit": "9731b5a69705c3dc9f34ff6f22ca91b32f8de18d",
     "theorem": "Theorem 2.7, printed page 7",
-    "pages": 91
+    "pages": 91,
+    "public_pdf_url": "https://github.com/sahil280114/erdos513-sharp-constant/releases/download/submission-2026-11-26/main.pdf",
+    "sha256": "f8844d7c35c357f5db4de3592732ac11be624eafb9bb32e1787724e0ef6675c4"
   },
   "priority": {
     "related_full_submission": "https://github.com/TheJustinSunPrize/awards/pull/5640",
@@ -82,5 +84,6 @@
   "award_claimed_or_granted": false,
   "submission_created_at_utc": "2026-11-26T14:37:21Z",
   "awards_pr_head_sha": "72905701e4e9fc3ea6c98b6a19ce9a1f0c1562cd",
-  "claim_stage": "waiting_for_contribution_pr_merge"
+  "claim_stage": "waiting_for_contribution_pr_merge",
+  "public_release_url": "https://github.com/sahil280114/erdos513-sharp-constant/releases/tag/submission-2026-11-26"
 }

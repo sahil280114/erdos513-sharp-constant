@@ -99,5 +99,15 @@
       "type": "file"
     }
   ],
-  "priority_limitation": "This establishes observed public availability now, not any earlier public completion date."
+  "priority_limitation": "This establishes observed public availability now, not any earlier public completion date.",
+  "release": {
+    "url": "https://github.com/sahil280114/erdos513-sharp-constant/releases/tag/submission-2026-11-26",
+    "published_at_utc": "2026-11-26T14:40:34Z",
+    "tag_target": "aadec8c090fb0c8c0612bed7321fa6d1bbc1c44b",
+    "pdf_url": "https://github.com/sahil280114/erdos513-sharp-constant/releases/download/submission-2026-11-26/main.pdf",
+    "pdf_bytes": 1143474,
+    "pdf_sha256": "f8844d7c35c357f5db4de3592732ac11be624eafb9bb32e1787724e0ef6675c4",
+    "matches_manuscript_commit": "9731b5a69705c3dc9f34ff6f22ca91b32f8de18d",
+    "checked_at_utc": "2026-11-26T14:42:06.273205+00:00"
+  }
 }
