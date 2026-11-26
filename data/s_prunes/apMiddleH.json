@@ -1,0 +1,112 @@
+{
+ "table_model": "AP-middle-H",
+ "lean_model": "Erdos513.SurrogateSModels.Three.Model.apMiddleH",
+ "index": "0-based position in the model's `boxes` list of S-peaks.json",
+ "box_field": "[a_lo,a_hi,b_lo,b_hi]",
+ "boxes_total": 83,
+ "prune_boxes": 6,
+ "counts": {
+  "energy": 6
+ },
+ "umbrella_module": "Erdos513.PeakPruneBoxes",
+ "statement_by_kind": {
+  "energy": "∀ {f : ℂ → ℂ}, Differentiable ℂ f → ∀ K : LocalKnots f, K.gap 0*Three.height μ≤Three.ceilingH μ*K.gap 1 → K.gap 2*Three.height μ≤Three.ceilingG μ*K.gap 1 → K.Capped (171/100) → ¬(((a_lo:ℚ):ℝ)≤pointThree μ K 0 ∧ pointThree μ K 0≤((a_hi:ℚ):ℝ) ∧ ((b_lo:ℚ):ℝ)≤pointThree μ K 1 ∧ pointThree μ K 1≤((b_hi:ℚ):ℝ))"
+ },
+ "cover_umbrella_module": "Erdos513.PeakPruneCovers",
+ "cover_statement": "∀ {f : ℂ → ℂ},Differentiable ℂ f → ∀ K : LocalKnots f,PeakCover.Peak K → PeakCover.Class3 μ K → ¬(∀ i,((lo i:ℚ):ℝ)≤PeakCover.point3 μ K i ∧ PeakCover.point3 μ K i≤((hi i:ℚ):ℝ))   -- lo hi : Fin 2 → ℚ = ![a_lo,b_lo], ![a_hi,b_hi]",
+ "cover_naming": "Erdos513.PeakPrune.Cover.prune_<model>_<index:05d> for every prune box that is not a reflection box; feed it to PeakCover.excluded3_of_prune",
+ "entries": {
+  "0": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxApMiddleHPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_apMiddleH_00000",
+   "box": [
+    "17/20",
+    "1",
+    "17/20",
+    "1"
+   ],
+   "lo": "![17/20,17/20]",
+   "hi": "![1,1]",
+   "cover_module": "Erdos513.PeakPruneCoverApMiddleHPart0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_apMiddleH_00000"
+  },
+  "1": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxApMiddleHPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_apMiddleH_00001",
+   "box": [
+    "17/20",
+    "1",
+    "7/10",
+    "17/20"
+   ],
+   "lo": "![17/20,7/10]",
+   "hi": "![1,17/20]",
+   "cover_module": "Erdos513.PeakPruneCoverApMiddleHPart0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_apMiddleH_00001"
+  },
+  "2": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxApMiddleHPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_apMiddleH_00002",
+   "box": [
+    "17/20",
+    "1",
+    "14/25",
+    "7/10"
+   ],
+   "lo": "![17/20,14/25]",
+   "hi": "![1,7/10]",
+   "cover_module": "Erdos513.PeakPruneCoverApMiddleHPart0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_apMiddleH_00002"
+  },
+  "9": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxApMiddleHPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_apMiddleH_00009",
+   "box": [
+    "7/10",
+    "17/20",
+    "17/20",
+    "1"
+   ],
+   "lo": "![7/10,17/20]",
+   "hi": "![17/20,1]",
+   "cover_module": "Erdos513.PeakPruneCoverApMiddleHPart0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_apMiddleH_00009"
+  },
+  "10": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxApMiddleHPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_apMiddleH_00010",
+   "box": [
+    "7/10",
+    "17/20",
+    "7/10",
+    "17/20"
+   ],
+   "lo": "![7/10,7/10]",
+   "hi": "![17/20,17/20]",
+   "cover_module": "Erdos513.PeakPruneCoverApMiddleHPart0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_apMiddleH_00010"
+  },
+  "18": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxApMiddleHPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_apMiddleH_00018",
+   "box": [
+    "14/25",
+    "7/10",
+    "17/20",
+    "1"
+   ],
+   "lo": "![14/25,17/20]",
+   "hi": "![7/10,1]",
+   "cover_module": "Erdos513.PeakPruneCoverApMiddleHPart0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_apMiddleH_00018"
+  }
+ },
+ "prunes_theorem": "Erdos513.PeakPrune.Cover.prunes_apMiddleH",
+ "prunes_module": "Erdos513.PeakPrunePrunes"
+}

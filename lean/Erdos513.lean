@@ -116,3 +116,5 @@ import Erdos513.PeakWeightedIdentity
 import Erdos513.FinalAssembly
 import Erdos513.DropExclusionProof
 import Erdos513.FinalAssemblyDrop
+import Erdos513.PeakExclusionFinal
+import Erdos513.PeakExclusionReduced

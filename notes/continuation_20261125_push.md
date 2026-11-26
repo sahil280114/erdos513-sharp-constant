@@ -170,3 +170,138 @@ Remaining: `PeakExclusion` only. In progress (uncommitted, built on the VM,
 not in the aggregate): `SurrogateSModels*`, `PeakModel*`, `PeakRadial*`,
 `PeakWeighted*`, `CyclicPeak*`, `ResidueClass*`, `SurrogateS9*`,
 `SurrogateSNatBounds`. Stream notes and briefs: `notes/push_20261125/`.
+
+## Stream roster at 02:50 CET, 26 November (for resuming inside the same session)
+
+Committed: `8ec0c8e`. VM job `sbatch` (tmux): 704 Table S corner-certificate
+modules for the eight integer models, log `~/buildlogs/sbatch.log`.
+Second-generation streams (fresh agents working from the notes of the first):
+- `snum` done: `Certificates/SurrogateSNatCorner.lean`, generator
+  `scripts/certificates/generate_s_corners_nat.py`, manifests `data/s_corners/`.
+- `s9` (corner certificates of the ninth model): agent ad9ba324891343f65.
+- `smodels` (PeakModelTwo, PeakModelNine): agent abff544549c74d445.
+- `sbox` (Table S box interpolation): agent a380dc9ccc15bac02.
+- `w2` (weighted bound, bootstrap): agent adeece200328dbd2b.
+- `cyc` (classification): agent a8cb05c937a8e0359.
+- `sprune` (Table S prune boxes): agent ac13a45f8a3a3dfd3.
+Not yet assigned: the nine Table S covers and the final assembly of
+`PeakExclusion` (generator to adapt: `scripts/certificates/generate_d_cover.py`;
+symmetric models need the reflection disjunct handled by reversal).
+- 02:53 CET: `s9` done (generator `scripts/certificates/generate_s9_corners.py`,
+  manifest `data/s9_corners/coincident4.json`, 1,809 modules, import list
+  `Certificates/SurrogateS9NatAll.lean`); VM job `s9batch` (tmux) builds them
+  after `sbatch`, log `~/buildlogs/s9batch.log`.
+- `peakfinal` (covers and assembly of `PeakExclusion`, brief `briefs/peakfinal.md`):
+  agent a95e8bdf408e6d563.
+
+## State at 07:27 CET, 26 November
+
+Committed: `8ec0c8e`. Verified on the VM since then (built, zero failures, not
+yet in the aggregate or the verifier): ALL Table S corner certificates
+(`sbatch`: 704 modules, 5,615 certificates; `s9batch`: 1,809 modules, 14,466
+certificates); the nine model inequalities (`PeakModelThree/Two/Nine`,
+`PeakModelCaps`, `PeakModelCycBridge`, `PeakModelExclusion`, axioms report in
+`PeakModelAxioms`); Table S box interpolation Part 1 (`SurrogateSBoxCheck`).
+Resumed at 07:25 (same agent ids as in the roster above): `sbox` Part 2
+(ninth-model box check), `sprune`, `cyc`, `w2`, `peakfinal`.
+Open for `PeakExclusion`: ninth-model box check; prune boxes of Table S;
+non-coincident classification theorem; weighted tail bound and bootstrap;
+box batches and covers for the nine models; final assembly.
+- 07:40 CET: `scover` VM job passed (box checks and cover trees of the eight
+  integer Table S models; covers take the energy prune boxes as `Prunes`).
+  `cyc` done: `ResidueClassGap.gap_classification` targets `PeakCover.GapClass3`
+  but assumes two unproved Section 8.1 estimates, now their own streams:
+  `estrf` (`CyclicPeakEstimates.RelationFreeEstimate`, brief `briefs/est_rf.md`,
+  agent a34d8ab221cf43b93) and `estte` (`TwoEdgeEstimate`, brief
+  `briefs/est_te.md`, agent aec8c512790370b72).
+
+## State at 07:46 CET, 26 November (stopped by the usage limit)
+
+Committed: `8ec0c8e` only. Built on the VM since, zero failures, NOT yet in the
+aggregate or through the verifier:
+- all Table S corner certificates (20,081); the nine model inequalities;
+- box checks and cover trees of the eight integer models, with all their prune
+  boxes (`PeakPrune.Cover.prunes_<tag>`): those eight covers are unconditional;
+- `SurrogateSBox9.boxCheck_sound16` (ninth-model box check);
+- all 734 Table S prune-box theorems (4 weighted boxes take
+  `PeakWeighted.WeightedTailBound` as a hypothesis);
+- `ResidueClassGap.gap_classification` (assumes `RelationFreeEstimate`,
+  `TwoEdgeEstimate`);
+- `Erdos513.peakExclusion_of_estimates_and_ninth (hrf) (hte)
+  (h9 : ∀ x,nineBox.Contains x → Excluded9 x) (hamb : NineAmbient) : PeakExclusion`.
+VM job `s9cover` (tmux, no agent needed): the ninth model's 76 box modules and
+its cover `Certificates/SurrogateSCover_coincident4`, log `~/buildlogs/s9cover.log`.
+
+Exactly what is left for an unconditional `PeakExclusion`:
+1. `CyclicPeakEstimates.RelationFreeEstimate` (stream `estrf`, agent a34d8ab221cf43b93);
+2. `CyclicPeakEstimates.TwoEdgeEstimate` (stream `estte`, agent aec8c512790370b72);
+3. `PeakWeighted.WeightedTailBound` (stream `w2`, agent adeece200328dbd2b);
+4. stream `peakfinal` (agent a95e8bdf408e6d563): `NineAmbient` and the weighted
+   boxes from `WeightedTailBound`, then `PeakExclusionProof.lean` with
+   `peakExclusion_of (hrf) (hte) (hW)`, and `peakExclusion` once 1-3 are proved.
+Then: add `PeakExclusionProof` and a final file proving
+`Target.SharpMaximumTermTheorem` via `FinalAssembly.sharp_of_peakExclusion` to
+the aggregate, run `scripts/verify_project.py`, set the verifier's
+`full_sharp_target_proved` only if that theorem is hypothesis-free, commit.
+
+# Milestone 3 (26 November 2026, 12:33 CET): Section 9 is assembled; two statements remain
+
+`scripts/verify_project.py` passed on the VM: **5,802 local modules, 447,107
+theorem declarations**, axioms only `propext`, `Classical.choice`, `Quot.sound`
+(`notes/build_verification.json`, `notes/push_20261125/verify_milestone3.log`,
+`notes/push_20261125/continuation_axioms_milestone3.log`).
+
+In the aggregate and verified (namespace `Erdos513`):
+
+    theorem peakExclusion_of (hrf : CyclicPeakEstimates.RelationFreeEstimate)
+        (hte : CyclicPeakEstimates.TwoEdgeEstimate) (hW : PeakWeighted.WeightedTailBound) :
+        PeakExclusion                                           -- PeakExclusionProof.lean
+    theorem CyclicRelationFree.relationFreeEstimate :
+        CyclicPeakEstimates.RelationFreeEstimate                -- proved, no hypotheses
+    theorem PeakWeighted.weightedTailBound_of_profile (h : ProfileTailBound) :
+        WeightedTailBound                                       -- PeakWeightedKnot.lean
+    theorem sharp_of_two (hte : CyclicPeakEstimates.TwoEdgeEstimate)
+        (hP : PeakWeighted.ProfileTailBound) :
+        Target.SharpMaximumTermTheorem                          -- PeakExclusionReduced.lean
+
+The full sharp target is **still unproved**. It now depends on exactly two named
+statements and on nothing else:
+1. `CyclicPeakEstimates.TwoEdgeEstimate` (Section 8.1, tex 397-405): the
+   two-edge estimate with loss `A(B+C)/5`. Stream `estte`, plan in
+   `notes/push_20261125/estte.md`, prefix `CyclicTwoEdge`.
+2. `PeakWeighted.ProfileTailBound` (Section 9.1, tex 465-497, `eq:weighted`):
+   the weighted tail bound for one continuous capped profile with two ties.
+   Stream `w2`, notes `notes/push_20261125/w2.md`; remaining stages
+   `PeakWeightedTail` (projection, weighted Cauchy--Schwarz, Gram bounds) and
+   `PeakWeightedFinal` (monotonicity up to `Bw Y c`).
+When both exist as theorems the last step is
+`peakExclusion_of_two twoEdgeEstimate profileTailBound` and
+`FinalAssembly.sharp_of_peakExclusion`.
+
+How Section 9 is assembled (`PeakCover*.lean`, `PeakExclusion*.lean`):
+- Model inequalities: for each of the nine Table S models the model margin at
+  the parameter point of a capped peak configuration is nonpositive
+  (`PeakModelThree/Two/Nine`, `PeakModelExclusion`).
+- Corner certificates: 20,081 kernel-checked lower bounds
+  (`Certificates/SurrogateSNat_*`, 704 modules, 5,615 certificates;
+  `Certificates/SurrogateS9Nat_*`, 1,809 modules, 14,466 certificates;
+  manifests `data/s_corners/`, `data/s9_corners/`).
+- Box interpolation: `Three.boxCheck_sound4`, `Two.boxCheck_sound8`,
+  `SurrogateSBox9.boxCheck_sound16`; 2,289 comparison boxes
+  (`Certificates/SurrogateSBoxes_*`, 146 modules).
+- Prunes: 509 prune boxes (`PeakPrune.Box.*`; the four weighted two-point boxes
+  of the ninth table use `WeightedTailBound`), 225 reflection boxes removed by
+  finite reversal (`PeakCoverModels.Peak.reversed`).
+- Covers: nine recursive binary partitions, 3,014 split nodes
+  (`Certificates/SurrogateSCover_*`), every check by `decide +kernel`.
+- Classification of the non-coincident case: `ResidueClassGap.gap_classification`
+  (uses the two Section 8.1 estimates); coincident split in `PeakCoverModels`.
+- Ninth-model ambient box: `a,b ≥ 3/8` (`PeakRadial`), `a,b ≤ 199/200` (middle
+  energy at the cap `C_0`), `u ≥ 1/46` (`PeakWeighted.bootstrap`, which uses
+  `WeightedTailBound`).
+
+Committed with this milestone but outside the aggregate's import closure (built
+on the VM, not counted by the verifier): axiom-report and test modules, the
+alternative prune-cover route `PeakPruneCover*`, and the weighted-bound support
+modules `PeakWeightedCauchy`, `PeakWeightedSchur`, `PeakWeightedGramCoeff`,
+`PeakWeightedParts`, `PeakWeightedVCoeff` that the remaining stream builds on.

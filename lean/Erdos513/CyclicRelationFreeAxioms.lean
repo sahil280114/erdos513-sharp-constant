@@ -1,0 +1,9 @@
+import Erdos513.CyclicRelationFree
+
+#print axioms Erdos513.CyclicRelationFreeAlgebra.normSq_three_test
+#print axioms Erdos513.CyclicRelationFreeAlgebra.two_phase_square
+#print axioms Erdos513.CyclicRelationFreeAlgebra.two_phase_cube
+#print axioms Erdos513.CyclicRelationFreeMoments.weighted_two_phase_moments
+#print axioms Erdos513.CyclicRelationFreeMoments.weighted_relation_free_mean_bound
+#print axioms Erdos513.CyclicRelationFree.cyclic_relation_free_mean_bound
+#print axioms Erdos513.CyclicRelationFree.relationFreeEstimate

@@ -128,5 +128,18 @@ Erdos513.FinalAssembly.sharp_of_peakExclusion : Erdos513.PeakExclusion → Erdos
 'Erdos513.dropExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos513.FinalAssembly.riseFlatExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos513.FinalAssembly.sharp_of_peakExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos513.peakExclusion_of : Erdos513.CyclicPeakEstimates.RelationFreeEstimate →
+  Erdos513.CyclicPeakEstimates.TwoEdgeEstimate → Erdos513.PeakWeighted.WeightedTailBound → Erdos513.PeakExclusion
+Erdos513.sharp_of_three : Erdos513.CyclicPeakEstimates.RelationFreeEstimate →
+  Erdos513.CyclicPeakEstimates.TwoEdgeEstimate →
+    Erdos513.PeakWeighted.WeightedTailBound → Erdos513.Target.SharpMaximumTermTheorem
+'Erdos513.peakExclusion_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.sharp_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos513.CyclicRelationFree.relationFreeEstimate : Erdos513.CyclicPeakEstimates.RelationFreeEstimate
+Erdos513.sharp_of_two : Erdos513.CyclicPeakEstimates.TwoEdgeEstimate →
+  Erdos513.PeakWeighted.ProfileTailBound → Erdos513.Target.SharpMaximumTermTheorem
+'Erdos513.CyclicRelationFree.relationFreeEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.PeakWeighted.weightedTailBound_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.sharp_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 [run_lake] exit=0
 AXIOMS_EXIT=0

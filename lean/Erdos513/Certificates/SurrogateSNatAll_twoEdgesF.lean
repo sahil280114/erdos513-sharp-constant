@@ -1,0 +1,20 @@
+/- All Table S corner certificates of the Two-edges-F model.
+Generated list of imports; see scripts/certificates/generate_s_corners_nat.py. -/
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00000
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00001
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00002
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00003
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00004
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00005
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00006
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00007
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00008
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00009
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00010
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00011
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00012
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00013
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00014
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00015
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00016
+import Erdos513.Certificates.SurrogateSNat_twoEdgesF_00017

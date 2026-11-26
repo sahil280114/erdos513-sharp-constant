@@ -1,0 +1,624 @@
+{
+ "table_model": "Euclidean",
+ "lean_model": "Erdos513.SurrogateSModels.Three.Model.euclidean",
+ "index": "0-based position in the model's `boxes` list of S-peaks.json",
+ "box_field": "[a_lo,a_hi,b_lo,b_hi]",
+ "boxes_total": 143,
+ "prune_boxes": 46,
+ "counts": {
+  "energy": 1,
+  "reflection": 45
+ },
+ "umbrella_module": "Erdos513.PeakPruneBoxes",
+ "statement_by_kind": {
+  "energy": "∀ {f : ℂ → ℂ}, Differentiable ℂ f → ∀ K : LocalKnots f, K.gap 0*Three.height μ≤Three.ceilingH μ*K.gap 1 → K.gap 2*Three.height μ≤Three.ceilingG μ*K.gap 1 → K.Capped (171/100) → ¬(((a_lo:ℚ):ℝ)≤pointThree μ K 0 ∧ pointThree μ K 0≤((a_hi:ℚ):ℝ) ∧ ((b_lo:ℚ):ℝ)≤pointThree μ K 1 ∧ pointThree μ K 1≤((b_hi:ℚ):ℝ))",
+  "reflection": "∀ p : Fin 3 → ℝ,((a_lo:ℚ):ℝ)≤p 0 → p 0≤((a_hi:ℚ):ℝ) → ((b_lo:ℚ):ℝ)≤p 1 → p 1≤((b_hi:ℚ):ℝ) → p 1<p 0"
+ },
+ "cover_umbrella_module": "Erdos513.PeakPruneCovers",
+ "cover_statement": "∀ {f : ℂ → ℂ},Differentiable ℂ f → ∀ K : LocalKnots f,PeakCover.Peak K → PeakCover.Class3 μ K → ¬(∀ i,((lo i:ℚ):ℝ)≤PeakCover.point3 μ K i ∧ PeakCover.point3 μ K i≤((hi i:ℚ):ℝ))   -- lo hi : Fin 2 → ℚ = ![a_lo,b_lo], ![a_hi,b_hi]",
+ "cover_naming": "Erdos513.PeakPrune.Cover.prune_<model>_<index:05d> for every prune box that is not a reflection box; feed it to PeakCover.excluded3_of_prune",
+ "entries": {
+  "0": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00000",
+   "box": [
+    "24/25",
+    "1",
+    "24/25",
+    "1"
+   ],
+   "lo": "![24/25,24/25]",
+   "hi": "![1,1]",
+   "cover_module": "Erdos513.PeakPruneCoverEuclideanPart0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_euclidean_00000"
+  },
+  "2": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00002",
+   "box": [
+    "24/25",
+    "1",
+    "9/10",
+    "93/100"
+   ],
+   "lo": "![24/25,9/10]",
+   "hi": "![1,93/100]"
+  },
+  "3": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00003",
+   "box": [
+    "24/25",
+    "1",
+    "22/25",
+    "9/10"
+   ],
+   "lo": "![24/25,22/25]",
+   "hi": "![1,9/10]"
+  },
+  "4": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00004",
+   "box": [
+    "24/25",
+    "1",
+    "43/50",
+    "22/25"
+   ],
+   "lo": "![24/25,43/50]",
+   "hi": "![1,22/25]"
+  },
+  "5": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00005",
+   "box": [
+    "24/25",
+    "1",
+    "21/25",
+    "43/50"
+   ],
+   "lo": "![24/25,21/25]",
+   "hi": "![1,43/50]"
+  },
+  "6": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00006",
+   "box": [
+    "24/25",
+    "1",
+    "4/5",
+    "21/25"
+   ],
+   "lo": "![24/25,4/5]",
+   "hi": "![1,21/25]"
+  },
+  "7": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00007",
+   "box": [
+    "24/25",
+    "1",
+    "7/10",
+    "4/5"
+   ],
+   "lo": "![24/25,7/10]",
+   "hi": "![1,4/5]"
+  },
+  "8": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00008",
+   "box": [
+    "24/25",
+    "1",
+    "1/2",
+    "7/10"
+   ],
+   "lo": "![24/25,1/2]",
+   "hi": "![1,7/10]"
+  },
+  "9": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00009",
+   "box": [
+    "24/25",
+    "1",
+    "1/4",
+    "1/2"
+   ],
+   "lo": "![24/25,1/4]",
+   "hi": "![1,1/2]"
+  },
+  "10": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00010",
+   "box": [
+    "24/25",
+    "1",
+    "0",
+    "1/4"
+   ],
+   "lo": "![24/25,0]",
+   "hi": "![1,1/4]"
+  },
+  "14": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00014",
+   "box": [
+    "93/100",
+    "24/25",
+    "22/25",
+    "9/10"
+   ],
+   "lo": "![93/100,22/25]",
+   "hi": "![24/25,9/10]"
+  },
+  "15": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00015",
+   "box": [
+    "93/100",
+    "24/25",
+    "43/50",
+    "22/25"
+   ],
+   "lo": "![93/100,43/50]",
+   "hi": "![24/25,22/25]"
+  },
+  "16": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00016",
+   "box": [
+    "93/100",
+    "24/25",
+    "21/25",
+    "43/50"
+   ],
+   "lo": "![93/100,21/25]",
+   "hi": "![24/25,43/50]"
+  },
+  "17": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00017",
+   "box": [
+    "93/100",
+    "24/25",
+    "4/5",
+    "21/25"
+   ],
+   "lo": "![93/100,4/5]",
+   "hi": "![24/25,21/25]"
+  },
+  "18": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00018",
+   "box": [
+    "93/100",
+    "24/25",
+    "7/10",
+    "4/5"
+   ],
+   "lo": "![93/100,7/10]",
+   "hi": "![24/25,4/5]"
+  },
+  "19": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00019",
+   "box": [
+    "93/100",
+    "24/25",
+    "1/2",
+    "7/10"
+   ],
+   "lo": "![93/100,1/2]",
+   "hi": "![24/25,7/10]"
+  },
+  "20": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00020",
+   "box": [
+    "93/100",
+    "24/25",
+    "1/4",
+    "1/2"
+   ],
+   "lo": "![93/100,1/4]",
+   "hi": "![24/25,1/2]"
+  },
+  "21": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00021",
+   "box": [
+    "93/100",
+    "24/25",
+    "0",
+    "1/4"
+   ],
+   "lo": "![93/100,0]",
+   "hi": "![24/25,1/4]"
+  },
+  "27": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00027",
+   "box": [
+    "9/10",
+    "93/100",
+    "43/50",
+    "22/25"
+   ],
+   "lo": "![9/10,43/50]",
+   "hi": "![93/100,22/25]"
+  },
+  "28": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00028",
+   "box": [
+    "9/10",
+    "93/100",
+    "21/25",
+    "43/50"
+   ],
+   "lo": "![9/10,21/25]",
+   "hi": "![93/100,43/50]"
+  },
+  "29": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00029",
+   "box": [
+    "9/10",
+    "93/100",
+    "4/5",
+    "21/25"
+   ],
+   "lo": "![9/10,4/5]",
+   "hi": "![93/100,21/25]"
+  },
+  "30": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00030",
+   "box": [
+    "9/10",
+    "93/100",
+    "7/10",
+    "4/5"
+   ],
+   "lo": "![9/10,7/10]",
+   "hi": "![93/100,4/5]"
+  },
+  "31": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00031",
+   "box": [
+    "9/10",
+    "93/100",
+    "1/2",
+    "7/10"
+   ],
+   "lo": "![9/10,1/2]",
+   "hi": "![93/100,7/10]"
+  },
+  "32": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00032",
+   "box": [
+    "9/10",
+    "93/100",
+    "1/4",
+    "1/2"
+   ],
+   "lo": "![9/10,1/4]",
+   "hi": "![93/100,1/2]"
+  },
+  "33": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00033",
+   "box": [
+    "9/10",
+    "93/100",
+    "0",
+    "1/4"
+   ],
+   "lo": "![9/10,0]",
+   "hi": "![93/100,1/4]"
+  },
+  "40": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00040",
+   "box": [
+    "22/25",
+    "9/10",
+    "21/25",
+    "43/50"
+   ],
+   "lo": "![22/25,21/25]",
+   "hi": "![9/10,43/50]"
+  },
+  "41": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00041",
+   "box": [
+    "22/25",
+    "9/10",
+    "4/5",
+    "21/25"
+   ],
+   "lo": "![22/25,4/5]",
+   "hi": "![9/10,21/25]"
+  },
+  "42": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00042",
+   "box": [
+    "22/25",
+    "9/10",
+    "7/10",
+    "4/5"
+   ],
+   "lo": "![22/25,7/10]",
+   "hi": "![9/10,4/5]"
+  },
+  "43": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00043",
+   "box": [
+    "22/25",
+    "9/10",
+    "1/2",
+    "7/10"
+   ],
+   "lo": "![22/25,1/2]",
+   "hi": "![9/10,7/10]"
+  },
+  "44": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00044",
+   "box": [
+    "22/25",
+    "9/10",
+    "1/4",
+    "1/2"
+   ],
+   "lo": "![22/25,1/4]",
+   "hi": "![9/10,1/2]"
+  },
+  "45": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00045",
+   "box": [
+    "22/25",
+    "9/10",
+    "0",
+    "1/4"
+   ],
+   "lo": "![22/25,0]",
+   "hi": "![9/10,1/4]"
+  },
+  "53": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00053",
+   "box": [
+    "43/50",
+    "22/25",
+    "4/5",
+    "21/25"
+   ],
+   "lo": "![43/50,4/5]",
+   "hi": "![22/25,21/25]"
+  },
+  "54": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00054",
+   "box": [
+    "43/50",
+    "22/25",
+    "7/10",
+    "4/5"
+   ],
+   "lo": "![43/50,7/10]",
+   "hi": "![22/25,4/5]"
+  },
+  "55": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00055",
+   "box": [
+    "43/50",
+    "22/25",
+    "1/2",
+    "7/10"
+   ],
+   "lo": "![43/50,1/2]",
+   "hi": "![22/25,7/10]"
+  },
+  "56": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00056",
+   "box": [
+    "43/50",
+    "22/25",
+    "1/4",
+    "1/2"
+   ],
+   "lo": "![43/50,1/4]",
+   "hi": "![22/25,1/2]"
+  },
+  "57": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00057",
+   "box": [
+    "43/50",
+    "22/25",
+    "0",
+    "1/4"
+   ],
+   "lo": "![43/50,0]",
+   "hi": "![22/25,1/4]"
+  },
+  "66": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00066",
+   "box": [
+    "21/25",
+    "43/50",
+    "7/10",
+    "4/5"
+   ],
+   "lo": "![21/25,7/10]",
+   "hi": "![43/50,4/5]"
+  },
+  "67": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00067",
+   "box": [
+    "21/25",
+    "43/50",
+    "1/2",
+    "7/10"
+   ],
+   "lo": "![21/25,1/2]",
+   "hi": "![43/50,7/10]"
+  },
+  "68": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00068",
+   "box": [
+    "21/25",
+    "43/50",
+    "1/4",
+    "1/2"
+   ],
+   "lo": "![21/25,1/4]",
+   "hi": "![43/50,1/2]"
+  },
+  "69": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00069",
+   "box": [
+    "21/25",
+    "43/50",
+    "0",
+    "1/4"
+   ],
+   "lo": "![21/25,0]",
+   "hi": "![43/50,1/4]"
+  },
+  "80": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00080",
+   "box": [
+    "4/5",
+    "21/25",
+    "1/2",
+    "7/10"
+   ],
+   "lo": "![4/5,1/2]",
+   "hi": "![21/25,7/10]"
+  },
+  "81": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00081",
+   "box": [
+    "4/5",
+    "21/25",
+    "1/4",
+    "1/2"
+   ],
+   "lo": "![4/5,1/4]",
+   "hi": "![21/25,1/2]"
+  },
+  "82": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00082",
+   "box": [
+    "4/5",
+    "21/25",
+    "0",
+    "1/4"
+   ],
+   "lo": "![4/5,0]",
+   "hi": "![21/25,1/4]"
+  },
+  "105": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00105",
+   "box": [
+    "7/10",
+    "4/5",
+    "1/4",
+    "1/2"
+   ],
+   "lo": "![7/10,1/4]",
+   "hi": "![4/5,1/2]"
+  },
+  "106": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00106",
+   "box": [
+    "7/10",
+    "4/5",
+    "0",
+    "1/4"
+   ],
+   "lo": "![7/10,0]",
+   "hi": "![4/5,1/4]"
+  },
+  "120": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxEuclideanPart0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_euclidean_00120",
+   "box": [
+    "1/2",
+    "7/10",
+    "0",
+    "1/4"
+   ],
+   "lo": "![1/2,0]",
+   "hi": "![7/10,1/4]"
+  }
+ },
+ "prunes_theorem": "Erdos513.PeakPrune.Cover.prunes_euclidean",
+ "prunes_module": "Erdos513.PeakPrunePrunes"
+}

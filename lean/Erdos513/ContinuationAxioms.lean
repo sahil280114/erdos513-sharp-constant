@@ -19,6 +19,8 @@ import Erdos513.LocalKnotsReversal
 import Erdos513.LocalKnotsDuality
 import Erdos513.Certificates.SurrogateDCornerFast
 import Erdos513.FinalAssemblyDrop
+import Erdos513.PeakExclusionFinal
+import Erdos513.PeakExclusionReduced
 
 #check Erdos513.ArithmeticLocalizationA5.exists_model
 #check Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons
@@ -90,3 +92,18 @@ import Erdos513.FinalAssemblyDrop
 #print axioms Erdos513.dropExclusion
 #print axioms Erdos513.FinalAssembly.riseFlatExclusion
 #print axioms Erdos513.FinalAssembly.sharp_of_peakExclusion
+
+-- 26 November 2026, midday: Section 9 assembled. The full target follows from
+-- three named analytic statements; nothing else is assumed.
+#check @Erdos513.peakExclusion_of
+#check @Erdos513.sharp_of_three
+#print axioms Erdos513.peakExclusion_of
+#print axioms Erdos513.sharp_of_three
+
+-- 26 November 2026, 12:30: the relation-free estimate is proved and the
+-- weighted tail bound is reduced to its profile form. Two statements remain.
+#check @Erdos513.CyclicRelationFree.relationFreeEstimate
+#check @Erdos513.sharp_of_two
+#print axioms Erdos513.CyclicRelationFree.relationFreeEstimate
+#print axioms Erdos513.PeakWeighted.weightedTailBound_of_profile
+#print axioms Erdos513.sharp_of_two

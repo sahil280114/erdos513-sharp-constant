@@ -1,0 +1,20 @@
+/- All Table S corner certificates of the All-pairs model.
+Generated list of imports; see scripts/certificates/generate_s_corners_nat.py. -/
+import Erdos513.Certificates.SurrogateSNat_allPairs_00000
+import Erdos513.Certificates.SurrogateSNat_allPairs_00001
+import Erdos513.Certificates.SurrogateSNat_allPairs_00002
+import Erdos513.Certificates.SurrogateSNat_allPairs_00003
+import Erdos513.Certificates.SurrogateSNat_allPairs_00004
+import Erdos513.Certificates.SurrogateSNat_allPairs_00005
+import Erdos513.Certificates.SurrogateSNat_allPairs_00006
+import Erdos513.Certificates.SurrogateSNat_allPairs_00007
+import Erdos513.Certificates.SurrogateSNat_allPairs_00008
+import Erdos513.Certificates.SurrogateSNat_allPairs_00009
+import Erdos513.Certificates.SurrogateSNat_allPairs_00010
+import Erdos513.Certificates.SurrogateSNat_allPairs_00011
+import Erdos513.Certificates.SurrogateSNat_allPairs_00012
+import Erdos513.Certificates.SurrogateSNat_allPairs_00013
+import Erdos513.Certificates.SurrogateSNat_allPairs_00014
+import Erdos513.Certificates.SurrogateSNat_allPairs_00015
+import Erdos513.Certificates.SurrogateSNat_allPairs_00016
+import Erdos513.Certificates.SurrogateSNat_allPairs_00017

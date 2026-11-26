@@ -184,3 +184,112 @@ Mathematical plan (checked on paper):
 - Two: residues F `-9E`, J `-9E-d`; no attenuation (`d·h = r·E` exactly);
   anchors (0,9)=φ₁, (0,10)=φ₂, (1,9)=φ₀, (1,11)=φ₃ (needs `d+D=E`); gauge `w=φ₂/φ₁`,
   `c₀=φ₁/w⁹`, `c₁=φ₀/w⁹`, and `φ₀w²·ν=φ₃`; conjugation when `Im ν<0`.
+
+---
+
+# Second agent (brief `briefs/peaksem_b.md`), started 2026-11-26 02:25 CET
+
+Status of the predecessor's Part B files, checked against the sources: `PeakModelParameters.lean`,
+`PeakModelTransport.lean`, `PeakModelThree.lean` are **STABLE** (the signatures listed above
+for `PeakModelThree` are exactly those in the file: `classResidue`, `residues`,
+`peak_margin_nonpos`, `peak_margin_nonpos_of_eq`; nothing was changed).
+
+## `PeakModelTwo.lean` — BUILT, **STABLE** (332 lines, no warnings)
+
+`[remote] exit=0 log=/home/ubuntu/buildlogs/20261126-023623-11036.log lines=733`
+
+    namespace Erdos513.PeakModelTwo        -- opens SurrogateSModels.Two
+    def residues (K : LocalKnots f) (i : Fin 2) : ℤ :=
+      if i=0 then -9*(K.gap 1:ℤ) else -9*(K.gap 1:ℤ)-(K.gap 0:ℤ)        -- F ↦ -9E, J ↦ -9E-d
+    theorem residues_sub (K : LocalKnots f) : residues K 1-residues K 0=-(K.gap 0:ℤ)
+
+    /-- FINAL: the two coincident integer models (order2: h=2,r=1; order3: h=3,r=1). -/
+    theorem peak_margin_nonpos (hf : Differentiable ℂ f) (K : LocalKnots f) (μ : Model)
+        (hcyc : CyclicCap (D:=K.gap 1) (sampleNorm μ) (residues K))
+        (hord : K.gap 0*height μ=ceiling μ*K.gap 1) (hsum : K.gap 0+K.gap 2=K.gap 1)
+        (hcap : K.Capped (171/100)) :
+        ∀ raw : Fin 3 → Index → ℂ, complexMargin μ raw (pointTwo μ K)≤0
+
+`hord` is `2d=E` for `order2` and `3d=E` for `order3` (the exact ratio `d/E=r/h`; a ceiling
+inequality is not enough here because `J` has anchors at both ends, so it cannot be attenuated).
+Point in the unit cube: `PeakModelParameters.pointTwo_mem μ K i : pointTwo μ K i ∈ Set.Icc 0 1`
+(no hypothesis), `pointTwo μ K = ![a K (height μ),b K (height μ),t K]`.
+
+Model-independent lemmas in the same file, reused by the ninth model (`v : Fin 2 × Fin 19`):
+
+    theorem freq_F (K) (v) (hc : v.1=0) :
+        frequencies (D:=K.gap 1) (residues K) v=(K.gap 1:ℤ)*((v.2.val:ℤ)-9)
+    theorem freq_J (K) (v) (hc : v.1≠0) :
+        frequencies (D:=K.gap 1) (residues K) v=(K.gap 1:ℤ)*((v.2.val:ℤ)-9)-(K.gap 0:ℤ)
+    theorem coeff_F0 / coeff_F1 / coeff_J0 / coeff_J2    -- tied coefficients φ₁,φ₂,φ₀,φ₃ at knots 0,1,0,2
+    def gaugeConst (K) (i : Fin 2) : ℂ      -- φ₁/w⁹ on F, φ₀/w⁹ on J, w = PeakModelThree.rot K
+    theorem norm_gaugeConst (K) (i) : ‖gaugeConst K i‖=1
+    def flagPhase (ph : Fin 2 × Fin 19 → Bool) (z : ℂ) (v) : ℂ := if ph v then z else 1
+    theorem flagPhase_of_true / flagPhase_of_not / norm_flagPhase / flagPhase_conj / norm_gaugePhase
+    theorem gauge_known (K) (hsum : K.gap 0+K.gap 2=K.gap 1) (ph) (piv : Fin 2 × Fin 19 → Fin 3) (v)
+        (hph : ph v=true ↔ (v.1=1 ∧ v.2.val=11))
+        (hv : (v.1=0 ∧ (v.2.val=9 ∨ v.2.val=10)) ∨ (v.1=1 ∧ (v.2.val=9 ∨ v.2.val=11)))
+        (hp9 : v.2.val=9 → piv v=0) (hp10 : v.1=0 → v.2.val=10 → piv v=1)
+        (hp11 : v.1=1 → v.2.val=11 → piv v=2) :
+        knotCoefficients K (frequencies (D:=K.gap 1) (residues K) v) (piv v)=
+          gaugeConst K v.1*Fejer.character (v.2.val:ℤ) (Complex.arg (PeakModelThree.rot K))*
+            flagPhase ph (nu K) v
+
+Model-specific: `mode_F`, `mode_J`, `mode_scaled` (needs `hord`), `pivot_nine/ten/eleven`,
+`atten_unit`, `known_phase`, `complexMargin_eq` (rfl), `nu_margin`.
+
+In progress next: `PeakModelNine.lean`, then `PeakModelAxioms.lean`.
+
+## `PeakModelNine.lean` — BUILT, **STABLE** (341 lines, no warnings)
+
+`[remote] exit=0 log=/home/ubuntu/buildlogs/20261126-024327-15909.log lines=733`
+
+    namespace Erdos513.PeakModelNine       -- opens SurrogateS9Model, PeakModelTwo
+    def u (K : LocalKnots f) : ℝ := (K.gap 0:ℝ)/(K.gap 1:ℝ)
+    def point (K : LocalKnots f) : Fin 4 → ℝ := ![a K 8,b K 8,u K,t K]
+        -- a K 8 = (r₀/r₁)^(E/8), b K 8 = (r₁/r₂)^(E/8)  (PeakModelParameters.a/b), t K = PeakModelParameters.t K
+    theorem gap_mul_u (K) : (K.gap 1:ℝ)*u K=(K.gap 0:ℝ)
+    theorem u_pos (K) : 0<u K
+    theorem u_lt_one (K) (hsum : K.gap 0+K.gap 2=K.gap 1) : u K<1
+    theorem u_le_half (K) (h : 2*K.gap 0≤K.gap 1) : u K≤1/2
+    theorem point_mem (K) (hsum : K.gap 0+K.gap 2=K.gap 1) (i : Fin 4) : point K i ∈ Set.Icc (0:ℝ) 1
+
+    /-- FINAL: the ninth model (coincident, h=8, real exponents). -/
+    theorem peak_margin_nonpos (hf : Differentiable ℂ f) (K : LocalKnots f)
+        (hcyc : CyclicCap (D:=K.gap 1) SurrogateS9Model.sampleNorm (PeakModelTwo.residues K))
+        (hsum : K.gap 0+K.gap 2=K.gap 1) (hcap : K.Capped (171/100)) :
+        ∀ raw : Fin 3 → Index → ℂ, complexMargin9 raw (point K)≤0
+
+No order or orientation hypothesis is needed by the inequality itself (`u<1/2`, order ≥ 4 enter
+only through the cyclic cap and the box cover); the residues are the SAME function
+`PeakModelTwo.residues` as for the integer coincident models.
+
+Supporting statements (all proved):
+
+    theorem a_rpow (K) {s : ℝ} {m : ℤ} (h : (K.gap 1:ℝ)/8*s=(m:ℝ)) : (a K 8)^s=(K.radius 0/K.radius 1)^m
+    theorem b_rpow (K) {s : ℝ} {m : ℤ} (h : (K.gap 1:ℝ)/8*s=(m:ℝ)) : (b K 8)^s=(K.radius 1/K.radius 2)^m
+    theorem factors_scaled {A B α β : ℝ} {E : ℕ}
+        (hα : ∀ (s : ℝ) (m : ℤ), (E:ℝ)/8*s=(m:ℝ) → α^s=A^m)
+        (hβ : ∀ (s : ℝ) (m : ℤ), (E:ℝ)/8*s=(m:ℝ) → β^s=B^m)
+        (x : ℝ) (c d j : ℤ) (hj : (E:ℝ)/8*((c:ℝ)+(d:ℝ)*x)=(j:ℝ))
+        (h0 : 4*c+d≤0 ↔ j≤0) (h1 : 4*c+d≤32 ↔ j≤(E:ℤ)) (k : Fin 3) :
+        α^(((exponents c d k).p:ℝ)+((exponents c d k).dp:ℝ)*x)*
+            β^(((exponents c d k).q:ℝ)+((exponents c d k).dq:ℝ)*x)=
+          ThreeKnotTransport.factors A B E j k
+    theorem pivot_scaled (E : ℕ) (c d j : ℤ) (h0 : 4*c+d≤0 ↔ j≤0) (h1 : 4*c+d≤32 ↔ j≤(E:ℤ)) :
+        SurrogateS9Model.pivot c d=ThreeKnotTransport.pivot E j
+    theorem scaled_mode (K) (v : Index) : (K.gap 1:ℝ)/8*((modeConst v:ℝ)+(modeSlope v:ℝ)*u K)=
+        (frequencies (D:=K.gap 1) (residues K) v:ℝ)
+    theorem regimes (K) (v) (hlt : K.gap 0<K.gap 1) :
+        (4*modeConst v+modeSlope v≤0 ↔ frequencies (D:=K.gap 1) (residues K) v≤0) ∧
+          (4*modeConst v+modeSlope v≤32 ↔ frequencies (D:=K.gap 1) (residues K) v≤(K.gap 1:ℤ))
+    theorem pivot_eq (K) (v) (hlt : K.gap 0<K.gap 1) : (columns v).pivot=
+        ThreeKnotTransport.pivot (K.gap 1) (frequencies (D:=K.gap 1) (residues K) v)
+    theorem factors_eq (K) (v) (hlt : K.gap 0<K.gap 1) (l : Fin 3) :
+        factors (columns v) (a K 8) (b K 8) (u K) l=
+          ThreeKnotTransport.factors (K.radius 0/K.radius 1) (K.radius 1/K.radius 2) (K.gap 1)
+            (frequencies (D:=K.gap 1) (residues K) v) l
+    theorem complexMargin9_eq (raw) (p : Fin 4 → ℝ) : complexMargin9 raw p= … (testRows form, rfl)
+    theorem margin_nu …            -- the margin with anchor phases 1,1,1,ν
+
+In progress next: `PeakModelAxioms.lean`.

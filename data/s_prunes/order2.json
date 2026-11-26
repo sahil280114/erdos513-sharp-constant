@@ -1,0 +1,1867 @@
+{
+ "table_model": "Coincident-2",
+ "lean_model": "Erdos513.SurrogateSModels.Two.Model.order2",
+ "index": "0-based position in the model's `boxes` list of S-peaks.json",
+ "box_field": "[a_lo,a_hi,b_lo,b_hi,t_lo,t_hi]",
+ "boxes_total": 446,
+ "prune_boxes": 117,
+ "counts": {
+  "energy": 44,
+  "reflection": 73
+ },
+ "umbrella_module": "Erdos513.PeakPruneBoxes",
+ "statement_by_kind": {
+  "energy": "∀ {f : ℂ → ℂ}, Differentiable ℂ f → ∀ K : LocalKnots f, K.gap 0*Two.height μ=Two.ceiling μ*K.gap 1 → K.gap 0+K.gap 2=K.gap 1 → K.Capped (171/100) → ¬(∀ i,((lo i:ℚ):ℝ)≤pointTwo μ K i ∧ pointTwo μ K i≤((hi i:ℚ):ℝ))",
+  "reflection": "∀ p : Fin 3 → ℝ,(∀ i,((lo i:ℚ):ℝ)≤p i ∧ p i≤((hi i:ℚ):ℝ)) → p 1<p 0"
+ },
+ "cover_umbrella_module": "Erdos513.PeakPruneCovers",
+ "cover_statement": "∀ {f : ℂ → ℂ},Differentiable ℂ f → ∀ K : LocalKnots f,PeakCover.Peak K → PeakCover.Class2 μ K → ¬(∀ i,((lo i:ℚ):ℝ)≤pointTwo μ K i ∧ pointTwo μ K i≤((hi i:ℚ):ℝ))",
+ "cover_naming": "Erdos513.PeakPrune.Cover.prune_<model>_<index:05d> for every prune box that is not a reflection box; feed it to PeakCover.excluded2_of_prune",
+ "entries": {
+  "0": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00000",
+   "box": [
+    "17/20",
+    "1",
+    "17/20",
+    "1",
+    "13/20",
+    "1"
+   ],
+   "lo": "![17/20,17/20,13/20]",
+   "hi": "![1,1,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00000"
+  },
+  "1": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00001",
+   "box": [
+    "17/20",
+    "1",
+    "17/20",
+    "1",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![17/20,17/20,2/5]",
+   "hi": "![1,1,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00001"
+  },
+  "2": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00002",
+   "box": [
+    "17/20",
+    "1",
+    "17/20",
+    "1",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![17/20,17/20,1/5]",
+   "hi": "![1,1,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00002"
+  },
+  "3": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00003",
+   "box": [
+    "17/20",
+    "1",
+    "17/20",
+    "1",
+    "0",
+    "1/5"
+   ],
+   "lo": "![17/20,17/20,0]",
+   "hi": "![1,1,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00003"
+  },
+  "4": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00004",
+   "box": [
+    "17/20",
+    "1",
+    "73/100",
+    "17/20",
+    "13/20",
+    "1"
+   ],
+   "lo": "![17/20,73/100,13/20]",
+   "hi": "![1,17/20,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00004"
+  },
+  "5": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00005",
+   "box": [
+    "17/20",
+    "1",
+    "73/100",
+    "17/20",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![17/20,73/100,2/5]",
+   "hi": "![1,17/20,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00005"
+  },
+  "6": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00006",
+   "box": [
+    "17/20",
+    "1",
+    "73/100",
+    "17/20",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![17/20,73/100,1/5]",
+   "hi": "![1,17/20,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00006"
+  },
+  "7": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00007",
+   "box": [
+    "17/20",
+    "1",
+    "73/100",
+    "17/20",
+    "0",
+    "1/5"
+   ],
+   "lo": "![17/20,73/100,0]",
+   "hi": "![1,17/20,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00007"
+  },
+  "8": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00008",
+   "box": [
+    "17/20",
+    "1",
+    "31/50",
+    "73/100",
+    "13/20",
+    "1"
+   ],
+   "lo": "![17/20,31/50,13/20]",
+   "hi": "![1,73/100,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00008"
+  },
+  "9": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00009",
+   "box": [
+    "17/20",
+    "1",
+    "31/50",
+    "73/100",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![17/20,31/50,2/5]",
+   "hi": "![1,73/100,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00009"
+  },
+  "10": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00010",
+   "box": [
+    "17/20",
+    "1",
+    "31/50",
+    "73/100",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![17/20,31/50,1/5]",
+   "hi": "![1,73/100,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00010"
+  },
+  "11": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00011",
+   "box": [
+    "17/20",
+    "1",
+    "31/50",
+    "73/100",
+    "0",
+    "1/5"
+   ],
+   "lo": "![17/20,31/50,0]",
+   "hi": "![1,73/100,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00011"
+  },
+  "12": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00012",
+   "box": [
+    "17/20",
+    "1",
+    "27/50",
+    "31/50",
+    "13/20",
+    "1"
+   ],
+   "lo": "![17/20,27/50,13/20]",
+   "hi": "![1,31/50,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00012"
+  },
+  "13": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00013",
+   "box": [
+    "17/20",
+    "1",
+    "27/50",
+    "31/50",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![17/20,27/50,2/5]",
+   "hi": "![1,31/50,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00013"
+  },
+  "14": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00014",
+   "box": [
+    "17/20",
+    "1",
+    "27/50",
+    "31/50",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![17/20,27/50,1/5]",
+   "hi": "![1,31/50,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00014"
+  },
+  "15": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00015",
+   "box": [
+    "17/20",
+    "1",
+    "27/50",
+    "31/50",
+    "0",
+    "1/5"
+   ],
+   "lo": "![17/20,27/50,0]",
+   "hi": "![1,31/50,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00015"
+  },
+  "16": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00016",
+   "box": [
+    "17/20",
+    "1",
+    "47/100",
+    "27/50",
+    "13/20",
+    "1"
+   ],
+   "lo": "![17/20,47/100,13/20]",
+   "hi": "![1,27/50,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00016"
+  },
+  "17": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00017",
+   "box": [
+    "17/20",
+    "1",
+    "47/100",
+    "27/50",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![17/20,47/100,2/5]",
+   "hi": "![1,27/50,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00017"
+  },
+  "18": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00018",
+   "box": [
+    "17/20",
+    "1",
+    "47/100",
+    "27/50",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![17/20,47/100,1/5]",
+   "hi": "![1,27/50,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00018"
+  },
+  "19": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00019",
+   "box": [
+    "17/20",
+    "1",
+    "47/100",
+    "27/50",
+    "0",
+    "1/5"
+   ],
+   "lo": "![17/20,47/100,0]",
+   "hi": "![1,27/50,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00019"
+  },
+  "20": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00020",
+   "box": [
+    "17/20",
+    "1",
+    "9/25",
+    "47/100",
+    "13/20",
+    "1"
+   ],
+   "lo": "![17/20,9/25,13/20]",
+   "hi": "![1,47/100,1]"
+  },
+  "21": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00021",
+   "box": [
+    "17/20",
+    "1",
+    "9/25",
+    "47/100",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![17/20,9/25,2/5]",
+   "hi": "![1,47/100,13/20]"
+  },
+  "22": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00022",
+   "box": [
+    "17/20",
+    "1",
+    "9/25",
+    "47/100",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![17/20,9/25,1/5]",
+   "hi": "![1,47/100,2/5]"
+  },
+  "23": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00023",
+   "box": [
+    "17/20",
+    "1",
+    "9/25",
+    "47/100",
+    "0",
+    "1/5"
+   ],
+   "lo": "![17/20,9/25,0]",
+   "hi": "![1,47/100,1/5]"
+  },
+  "24": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00024",
+   "box": [
+    "17/20",
+    "1",
+    "1/5",
+    "9/25",
+    "13/20",
+    "1"
+   ],
+   "lo": "![17/20,1/5,13/20]",
+   "hi": "![1,9/25,1]"
+  },
+  "25": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00025",
+   "box": [
+    "17/20",
+    "1",
+    "1/5",
+    "9/25",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![17/20,1/5,2/5]",
+   "hi": "![1,9/25,13/20]"
+  },
+  "26": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00026",
+   "box": [
+    "17/20",
+    "1",
+    "1/5",
+    "9/25",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![17/20,1/5,1/5]",
+   "hi": "![1,9/25,2/5]"
+  },
+  "27": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00027",
+   "box": [
+    "17/20",
+    "1",
+    "1/5",
+    "9/25",
+    "0",
+    "1/5"
+   ],
+   "lo": "![17/20,1/5,0]",
+   "hi": "![1,9/25,1/5]"
+  },
+  "28": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00028",
+   "box": [
+    "17/20",
+    "1",
+    "0",
+    "1/5",
+    "13/20",
+    "1"
+   ],
+   "lo": "![17/20,0,13/20]",
+   "hi": "![1,1/5,1]"
+  },
+  "29": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00029",
+   "box": [
+    "17/20",
+    "1",
+    "0",
+    "1/5",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![17/20,0,2/5]",
+   "hi": "![1,1/5,13/20]"
+  },
+  "30": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00030",
+   "box": [
+    "17/20",
+    "1",
+    "0",
+    "1/5",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![17/20,0,1/5]",
+   "hi": "![1,1/5,2/5]"
+  },
+  "31": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00031",
+   "box": [
+    "17/20",
+    "1",
+    "0",
+    "1/5",
+    "0",
+    "1/5"
+   ],
+   "lo": "![17/20,0,0]",
+   "hi": "![1,1/5,1/5]"
+  },
+  "32": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00032",
+   "box": [
+    "73/100",
+    "17/20",
+    "17/20",
+    "1",
+    "13/20",
+    "1"
+   ],
+   "lo": "![73/100,17/20,13/20]",
+   "hi": "![17/20,1,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00032"
+  },
+  "33": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00033",
+   "box": [
+    "73/100",
+    "17/20",
+    "17/20",
+    "1",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![73/100,17/20,2/5]",
+   "hi": "![17/20,1,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00033"
+  },
+  "34": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00034",
+   "box": [
+    "73/100",
+    "17/20",
+    "17/20",
+    "1",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![73/100,17/20,1/5]",
+   "hi": "![17/20,1,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00034"
+  },
+  "35": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00035",
+   "box": [
+    "73/100",
+    "17/20",
+    "17/20",
+    "1",
+    "0",
+    "1/5"
+   ],
+   "lo": "![73/100,17/20,0]",
+   "hi": "![17/20,1,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00035"
+  },
+  "36": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00036",
+   "box": [
+    "73/100",
+    "17/20",
+    "73/100",
+    "17/20",
+    "13/20",
+    "1"
+   ],
+   "lo": "![73/100,73/100,13/20]",
+   "hi": "![17/20,17/20,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00036"
+  },
+  "37": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00037",
+   "box": [
+    "73/100",
+    "17/20",
+    "73/100",
+    "17/20",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![73/100,73/100,2/5]",
+   "hi": "![17/20,17/20,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00037"
+  },
+  "38": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00038",
+   "box": [
+    "73/100",
+    "17/20",
+    "73/100",
+    "17/20",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![73/100,73/100,1/5]",
+   "hi": "![17/20,17/20,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00038"
+  },
+  "39": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00039",
+   "box": [
+    "73/100",
+    "17/20",
+    "73/100",
+    "17/20",
+    "0",
+    "1/5"
+   ],
+   "lo": "![73/100,73/100,0]",
+   "hi": "![17/20,17/20,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00039"
+  },
+  "40": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00040",
+   "box": [
+    "73/100",
+    "17/20",
+    "27/50",
+    "31/50",
+    "13/20",
+    "1"
+   ],
+   "lo": "![73/100,27/50,13/20]",
+   "hi": "![17/20,31/50,1]"
+  },
+  "41": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00041",
+   "box": [
+    "73/100",
+    "17/20",
+    "27/50",
+    "31/50",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![73/100,27/50,2/5]",
+   "hi": "![17/20,31/50,13/20]"
+  },
+  "42": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00042",
+   "box": [
+    "73/100",
+    "17/20",
+    "27/50",
+    "31/50",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![73/100,27/50,1/5]",
+   "hi": "![17/20,31/50,2/5]"
+  },
+  "43": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00043",
+   "box": [
+    "73/100",
+    "17/20",
+    "27/50",
+    "31/50",
+    "0",
+    "1/5"
+   ],
+   "lo": "![73/100,27/50,0]",
+   "hi": "![17/20,31/50,1/5]"
+  },
+  "44": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00044",
+   "box": [
+    "73/100",
+    "17/20",
+    "47/100",
+    "27/50",
+    "13/20",
+    "1"
+   ],
+   "lo": "![73/100,47/100,13/20]",
+   "hi": "![17/20,27/50,1]"
+  },
+  "45": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00045",
+   "box": [
+    "73/100",
+    "17/20",
+    "47/100",
+    "27/50",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![73/100,47/100,2/5]",
+   "hi": "![17/20,27/50,13/20]"
+  },
+  "46": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00046",
+   "box": [
+    "73/100",
+    "17/20",
+    "47/100",
+    "27/50",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![73/100,47/100,1/5]",
+   "hi": "![17/20,27/50,2/5]"
+  },
+  "47": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00047",
+   "box": [
+    "73/100",
+    "17/20",
+    "47/100",
+    "27/50",
+    "0",
+    "1/5"
+   ],
+   "lo": "![73/100,47/100,0]",
+   "hi": "![17/20,27/50,1/5]"
+  },
+  "48": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00048",
+   "box": [
+    "73/100",
+    "17/20",
+    "9/25",
+    "47/100",
+    "13/20",
+    "1"
+   ],
+   "lo": "![73/100,9/25,13/20]",
+   "hi": "![17/20,47/100,1]"
+  },
+  "49": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00049",
+   "box": [
+    "73/100",
+    "17/20",
+    "9/25",
+    "47/100",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![73/100,9/25,2/5]",
+   "hi": "![17/20,47/100,13/20]"
+  },
+  "50": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00050",
+   "box": [
+    "73/100",
+    "17/20",
+    "9/25",
+    "47/100",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![73/100,9/25,1/5]",
+   "hi": "![17/20,47/100,2/5]"
+  },
+  "51": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00051",
+   "box": [
+    "73/100",
+    "17/20",
+    "9/25",
+    "47/100",
+    "0",
+    "1/5"
+   ],
+   "lo": "![73/100,9/25,0]",
+   "hi": "![17/20,47/100,1/5]"
+  },
+  "52": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00052",
+   "box": [
+    "73/100",
+    "17/20",
+    "1/5",
+    "9/25",
+    "13/20",
+    "1"
+   ],
+   "lo": "![73/100,1/5,13/20]",
+   "hi": "![17/20,9/25,1]"
+  },
+  "53": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00053",
+   "box": [
+    "73/100",
+    "17/20",
+    "1/5",
+    "9/25",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![73/100,1/5,2/5]",
+   "hi": "![17/20,9/25,13/20]"
+  },
+  "54": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00054",
+   "box": [
+    "73/100",
+    "17/20",
+    "1/5",
+    "9/25",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![73/100,1/5,1/5]",
+   "hi": "![17/20,9/25,2/5]"
+  },
+  "55": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00055",
+   "box": [
+    "73/100",
+    "17/20",
+    "1/5",
+    "9/25",
+    "0",
+    "1/5"
+   ],
+   "lo": "![73/100,1/5,0]",
+   "hi": "![17/20,9/25,1/5]"
+  },
+  "56": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00056",
+   "box": [
+    "73/100",
+    "17/20",
+    "0",
+    "1/5",
+    "13/20",
+    "1"
+   ],
+   "lo": "![73/100,0,13/20]",
+   "hi": "![17/20,1/5,1]"
+  },
+  "57": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00057",
+   "box": [
+    "73/100",
+    "17/20",
+    "0",
+    "1/5",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![73/100,0,2/5]",
+   "hi": "![17/20,1/5,13/20]"
+  },
+  "58": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00058",
+   "box": [
+    "73/100",
+    "17/20",
+    "0",
+    "1/5",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![73/100,0,1/5]",
+   "hi": "![17/20,1/5,2/5]"
+  },
+  "59": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part0",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00059",
+   "box": [
+    "73/100",
+    "17/20",
+    "0",
+    "1/5",
+    "0",
+    "1/5"
+   ],
+   "lo": "![73/100,0,0]",
+   "hi": "![17/20,1/5,1/5]"
+  },
+  "60": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00060",
+   "box": [
+    "31/50",
+    "73/100",
+    "17/20",
+    "1",
+    "13/20",
+    "1"
+   ],
+   "lo": "![31/50,17/20,13/20]",
+   "hi": "![73/100,1,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00060"
+  },
+  "61": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00061",
+   "box": [
+    "31/50",
+    "73/100",
+    "17/20",
+    "1",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![31/50,17/20,2/5]",
+   "hi": "![73/100,1,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00061"
+  },
+  "62": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00062",
+   "box": [
+    "31/50",
+    "73/100",
+    "17/20",
+    "1",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![31/50,17/20,1/5]",
+   "hi": "![73/100,1,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00062"
+  },
+  "63": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00063",
+   "box": [
+    "31/50",
+    "73/100",
+    "17/20",
+    "1",
+    "0",
+    "1/5"
+   ],
+   "lo": "![31/50,17/20,0]",
+   "hi": "![73/100,1,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00063"
+  },
+  "64": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00064",
+   "box": [
+    "31/50",
+    "73/100",
+    "47/100",
+    "27/50",
+    "13/20",
+    "1"
+   ],
+   "lo": "![31/50,47/100,13/20]",
+   "hi": "![73/100,27/50,1]"
+  },
+  "65": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00065",
+   "box": [
+    "31/50",
+    "73/100",
+    "47/100",
+    "27/50",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![31/50,47/100,2/5]",
+   "hi": "![73/100,27/50,13/20]"
+  },
+  "66": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00066",
+   "box": [
+    "31/50",
+    "73/100",
+    "47/100",
+    "27/50",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![31/50,47/100,1/5]",
+   "hi": "![73/100,27/50,2/5]"
+  },
+  "67": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00067",
+   "box": [
+    "31/50",
+    "73/100",
+    "47/100",
+    "27/50",
+    "0",
+    "1/5"
+   ],
+   "lo": "![31/50,47/100,0]",
+   "hi": "![73/100,27/50,1/5]"
+  },
+  "68": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00068",
+   "box": [
+    "31/50",
+    "73/100",
+    "9/25",
+    "47/100",
+    "13/20",
+    "1"
+   ],
+   "lo": "![31/50,9/25,13/20]",
+   "hi": "![73/100,47/100,1]"
+  },
+  "69": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00069",
+   "box": [
+    "31/50",
+    "73/100",
+    "9/25",
+    "47/100",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![31/50,9/25,2/5]",
+   "hi": "![73/100,47/100,13/20]"
+  },
+  "70": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00070",
+   "box": [
+    "31/50",
+    "73/100",
+    "9/25",
+    "47/100",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![31/50,9/25,1/5]",
+   "hi": "![73/100,47/100,2/5]"
+  },
+  "71": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00071",
+   "box": [
+    "31/50",
+    "73/100",
+    "9/25",
+    "47/100",
+    "0",
+    "1/5"
+   ],
+   "lo": "![31/50,9/25,0]",
+   "hi": "![73/100,47/100,1/5]"
+  },
+  "72": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00072",
+   "box": [
+    "31/50",
+    "73/100",
+    "1/5",
+    "9/25",
+    "13/20",
+    "1"
+   ],
+   "lo": "![31/50,1/5,13/20]",
+   "hi": "![73/100,9/25,1]"
+  },
+  "73": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00073",
+   "box": [
+    "31/50",
+    "73/100",
+    "1/5",
+    "9/25",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![31/50,1/5,2/5]",
+   "hi": "![73/100,9/25,13/20]"
+  },
+  "74": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00074",
+   "box": [
+    "31/50",
+    "73/100",
+    "1/5",
+    "9/25",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![31/50,1/5,1/5]",
+   "hi": "![73/100,9/25,2/5]"
+  },
+  "75": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00075",
+   "box": [
+    "31/50",
+    "73/100",
+    "1/5",
+    "9/25",
+    "0",
+    "1/5"
+   ],
+   "lo": "![31/50,1/5,0]",
+   "hi": "![73/100,9/25,1/5]"
+  },
+  "76": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00076",
+   "box": [
+    "31/50",
+    "73/100",
+    "0",
+    "1/5",
+    "13/20",
+    "1"
+   ],
+   "lo": "![31/50,0,13/20]",
+   "hi": "![73/100,1/5,1]"
+  },
+  "77": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00077",
+   "box": [
+    "31/50",
+    "73/100",
+    "0",
+    "1/5",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![31/50,0,2/5]",
+   "hi": "![73/100,1/5,13/20]"
+  },
+  "78": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00078",
+   "box": [
+    "31/50",
+    "73/100",
+    "0",
+    "1/5",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![31/50,0,1/5]",
+   "hi": "![73/100,1/5,2/5]"
+  },
+  "79": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00079",
+   "box": [
+    "31/50",
+    "73/100",
+    "0",
+    "1/5",
+    "0",
+    "1/5"
+   ],
+   "lo": "![31/50,0,0]",
+   "hi": "![73/100,1/5,1/5]"
+  },
+  "80": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00080",
+   "box": [
+    "27/50",
+    "31/50",
+    "17/20",
+    "1",
+    "13/20",
+    "1"
+   ],
+   "lo": "![27/50,17/20,13/20]",
+   "hi": "![31/50,1,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00080"
+  },
+  "81": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00081",
+   "box": [
+    "27/50",
+    "31/50",
+    "17/20",
+    "1",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![27/50,17/20,2/5]",
+   "hi": "![31/50,1,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00081"
+  },
+  "82": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00082",
+   "box": [
+    "27/50",
+    "31/50",
+    "17/20",
+    "1",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![27/50,17/20,1/5]",
+   "hi": "![31/50,1,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00082"
+  },
+  "83": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00083",
+   "box": [
+    "27/50",
+    "31/50",
+    "17/20",
+    "1",
+    "0",
+    "1/5"
+   ],
+   "lo": "![27/50,17/20,0]",
+   "hi": "![31/50,1,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00083"
+  },
+  "84": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00084",
+   "box": [
+    "27/50",
+    "31/50",
+    "9/25",
+    "47/100",
+    "13/20",
+    "1"
+   ],
+   "lo": "![27/50,9/25,13/20]",
+   "hi": "![31/50,47/100,1]"
+  },
+  "85": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00085",
+   "box": [
+    "27/50",
+    "31/50",
+    "9/25",
+    "47/100",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![27/50,9/25,2/5]",
+   "hi": "![31/50,47/100,13/20]"
+  },
+  "86": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00086",
+   "box": [
+    "27/50",
+    "31/50",
+    "9/25",
+    "47/100",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![27/50,9/25,1/5]",
+   "hi": "![31/50,47/100,2/5]"
+  },
+  "87": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00087",
+   "box": [
+    "27/50",
+    "31/50",
+    "9/25",
+    "47/100",
+    "0",
+    "1/5"
+   ],
+   "lo": "![27/50,9/25,0]",
+   "hi": "![31/50,47/100,1/5]"
+  },
+  "88": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00088",
+   "box": [
+    "27/50",
+    "31/50",
+    "1/5",
+    "9/25",
+    "13/20",
+    "1"
+   ],
+   "lo": "![27/50,1/5,13/20]",
+   "hi": "![31/50,9/25,1]"
+  },
+  "89": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00089",
+   "box": [
+    "27/50",
+    "31/50",
+    "1/5",
+    "9/25",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![27/50,1/5,2/5]",
+   "hi": "![31/50,9/25,13/20]"
+  },
+  "90": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00090",
+   "box": [
+    "27/50",
+    "31/50",
+    "1/5",
+    "9/25",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![27/50,1/5,1/5]",
+   "hi": "![31/50,9/25,2/5]"
+  },
+  "91": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00091",
+   "box": [
+    "27/50",
+    "31/50",
+    "1/5",
+    "9/25",
+    "0",
+    "1/5"
+   ],
+   "lo": "![27/50,1/5,0]",
+   "hi": "![31/50,9/25,1/5]"
+  },
+  "92": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00092",
+   "box": [
+    "27/50",
+    "31/50",
+    "0",
+    "1/5",
+    "13/20",
+    "1"
+   ],
+   "lo": "![27/50,0,13/20]",
+   "hi": "![31/50,1/5,1]"
+  },
+  "93": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00093",
+   "box": [
+    "27/50",
+    "31/50",
+    "0",
+    "1/5",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![27/50,0,2/5]",
+   "hi": "![31/50,1/5,13/20]"
+  },
+  "94": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00094",
+   "box": [
+    "27/50",
+    "31/50",
+    "0",
+    "1/5",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![27/50,0,1/5]",
+   "hi": "![31/50,1/5,2/5]"
+  },
+  "95": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00095",
+   "box": [
+    "27/50",
+    "31/50",
+    "0",
+    "1/5",
+    "0",
+    "1/5"
+   ],
+   "lo": "![27/50,0,0]",
+   "hi": "![31/50,1/5,1/5]"
+  },
+  "96": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00096",
+   "box": [
+    "47/100",
+    "27/50",
+    "17/20",
+    "1",
+    "13/20",
+    "1"
+   ],
+   "lo": "![47/100,17/20,13/20]",
+   "hi": "![27/50,1,1]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00096"
+  },
+  "97": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00097",
+   "box": [
+    "47/100",
+    "27/50",
+    "17/20",
+    "1",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![47/100,17/20,2/5]",
+   "hi": "![27/50,1,13/20]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00097"
+  },
+  "98": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00098",
+   "box": [
+    "47/100",
+    "27/50",
+    "17/20",
+    "1",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![47/100,17/20,1/5]",
+   "hi": "![27/50,1,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00098"
+  },
+  "99": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00099",
+   "box": [
+    "47/100",
+    "27/50",
+    "17/20",
+    "1",
+    "0",
+    "1/5"
+   ],
+   "lo": "![47/100,17/20,0]",
+   "hi": "![27/50,1,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00099"
+  },
+  "100": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00100",
+   "box": [
+    "47/100",
+    "27/50",
+    "1/5",
+    "9/25",
+    "13/20",
+    "1"
+   ],
+   "lo": "![47/100,1/5,13/20]",
+   "hi": "![27/50,9/25,1]"
+  },
+  "101": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00101",
+   "box": [
+    "47/100",
+    "27/50",
+    "1/5",
+    "9/25",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![47/100,1/5,2/5]",
+   "hi": "![27/50,9/25,13/20]"
+  },
+  "102": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00102",
+   "box": [
+    "47/100",
+    "27/50",
+    "1/5",
+    "9/25",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![47/100,1/5,1/5]",
+   "hi": "![27/50,9/25,2/5]"
+  },
+  "103": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00103",
+   "box": [
+    "47/100",
+    "27/50",
+    "1/5",
+    "9/25",
+    "0",
+    "1/5"
+   ],
+   "lo": "![47/100,1/5,0]",
+   "hi": "![27/50,9/25,1/5]"
+  },
+  "104": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00104",
+   "box": [
+    "47/100",
+    "27/50",
+    "0",
+    "1/5",
+    "13/20",
+    "1"
+   ],
+   "lo": "![47/100,0,13/20]",
+   "hi": "![27/50,1/5,1]"
+  },
+  "105": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00105",
+   "box": [
+    "47/100",
+    "27/50",
+    "0",
+    "1/5",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![47/100,0,2/5]",
+   "hi": "![27/50,1/5,13/20]"
+  },
+  "106": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00106",
+   "box": [
+    "47/100",
+    "27/50",
+    "0",
+    "1/5",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![47/100,0,1/5]",
+   "hi": "![27/50,1/5,2/5]"
+  },
+  "107": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00107",
+   "box": [
+    "47/100",
+    "27/50",
+    "0",
+    "1/5",
+    "0",
+    "1/5"
+   ],
+   "lo": "![47/100,0,0]",
+   "hi": "![27/50,1/5,1/5]"
+  },
+  "108": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00108",
+   "box": [
+    "9/25",
+    "47/100",
+    "0",
+    "1/5",
+    "13/20",
+    "1"
+   ],
+   "lo": "![9/25,0,13/20]",
+   "hi": "![47/100,1/5,1]"
+  },
+  "109": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00109",
+   "box": [
+    "9/25",
+    "47/100",
+    "0",
+    "1/5",
+    "2/5",
+    "13/20"
+   ],
+   "lo": "![9/25,0,2/5]",
+   "hi": "![47/100,1/5,13/20]"
+  },
+  "110": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00110",
+   "box": [
+    "9/25",
+    "47/100",
+    "0",
+    "1/5",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![9/25,0,1/5]",
+   "hi": "![47/100,1/5,2/5]"
+  },
+  "111": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00111",
+   "box": [
+    "9/25",
+    "47/100",
+    "0",
+    "1/5",
+    "0",
+    "1/5"
+   ],
+   "lo": "![9/25,0,0]",
+   "hi": "![47/100,1/5,1/5]"
+  },
+  "273": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00273",
+   "box": [
+    "7/25",
+    "9/25",
+    "37/40",
+    "1",
+    "0",
+    "1/5"
+   ],
+   "lo": "![7/25,37/40,0]",
+   "hi": "![9/25,1,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00273"
+  },
+  "280": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00280",
+   "box": [
+    "7/25",
+    "9/25",
+    "37/40",
+    "1",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![7/25,37/40,1/5]",
+   "hi": "![9/25,1,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00280"
+  },
+  "289": {
+   "prune": "reflection",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00289",
+   "box": [
+    "9/25",
+    "47/100",
+    "1/5",
+    "7/25",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![9/25,1/5,1/5]",
+   "hi": "![47/100,7/25,2/5]"
+  },
+  "336": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00336",
+   "box": [
+    "9/25",
+    "47/100",
+    "37/40",
+    "1",
+    "0",
+    "1/5"
+   ],
+   "lo": "![9/25,37/40,0]",
+   "hi": "![47/100,1,1/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00336"
+  },
+  "339": {
+   "prune": "energy",
+   "module": "Erdos513.PeakPruneBoxOrder2Part1",
+   "theorem": "Erdos513.PeakPrune.Box.prune_order2_00339",
+   "box": [
+    "9/25",
+    "47/100",
+    "37/40",
+    "1",
+    "1/5",
+    "2/5"
+   ],
+   "lo": "![9/25,37/40,1/5]",
+   "hi": "![47/100,1,2/5]",
+   "cover_module": "Erdos513.PeakPruneCoverOrder2Part0",
+   "cover_theorem": "Erdos513.PeakPrune.Cover.prune_order2_00339"
+  }
+ },
+ "prunes_theorem": "Erdos513.PeakPrune.Cover.prunes_order2",
+ "prunes_module": "Erdos513.PeakPrunePrunes"
+}
