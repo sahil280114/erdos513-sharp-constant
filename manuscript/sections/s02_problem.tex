@@ -1,0 +1,305 @@
+% Section 2: The maximum-term problem (group A).
+% Source: Section 1 of correction/main_corrected.tex (Howe--Huffman--Kohlmeyer--Kruer),
+% lean/Erdos513/Target.lean, lean/Erdos513/Tomar/Statement.lean, notes/statement_mapping.md.
+\section{The maximum-term problem}\label{s02:problem}
+
+This section fixes the objects of the problem, states the main theorem in the
+form proved by Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK}, and records the
+notation used in the rest of the paper. The definitions follow \cite[Section~1]{HHKK}
+and are those of the Lean target statement; the only difference from
+\cite{HHKK} is that we work with the bounded ratio $\mu/M$ instead of the
+possibly infinite ratio $M/\mu$, and Lemma~\ref{s02:lem-reciprocal} shows that
+the two formulations define the same constant.
+
+\subsection{Maximum term and maximum modulus}
+
+Let $f$ be an entire function with Taylor expansion
+\[
+f(z)=\sum_{n\ge0}a_nz^n,\qquad a_n=\frac{f^{(n)}(0)}{n!}.
+\]
+
+\begin{definition}\label{s02:def-mu-M}
+For $r>0$ put
+\[
+\mu(r,f)=\sup_{n\ge0}|a_n|r^n,\qquad M(r,f)=\max_{|z|=r}|f(z)| .
+\]
+The function $\mu(\cdot,f)$ is the \emph{maximum term} and $M(\cdot,f)$ the
+\emph{maximum modulus} of $f$. An index $n$ is \emph{maximal} at $r$ if
+$a_n\neq0$ and $|a_n|r^n=\mu(r,f)$. The function $f$ is \emph{transcendental
+entire} if it is entire and is not a polynomial.
+\end{definition}
+
+The supremum defining $\mu$ is a maximum: since $|a_n|(2r)^n\le M(2r,f)$ by
+Cauchy's estimate, $|a_n|r^n\le M(2r,f)2^{-n}\to0$, so only finitely many
+indices can come close to the supremum. If $f$ is transcendental, infinitely
+many coefficients are nonzero and $\mu(r,f)>0$ for every $r>0$.
+
+\begin{lemma}\label{s02:lem-basic}
+Let $f$ be transcendental entire and $r>0$.
+\begin{enumerate}
+\item At least one index is maximal at $r$, and $0<\mu(r,f)\le M(r,f)$.
+\item \emph{(Bessel)} For every finite set $S$ of indices,
+\[
+\sum_{n\in S}|a_n|^2r^{2n}\le \frac1{2\pi}\int_0^{2\pi}|f(re^{i\theta})|^2\dd\theta\le M(r,f)^2 .
+\]
+\item If $n$ is maximal at $r$ and $m$ is maximal at $r'>r$, then $n\le m$.
+\item If $n$ is maximal at $a$ and at $b>a$, then $n$ is maximal at every
+$\rho\in[a,b]$, and at every $\rho\in(a,b)$ it is the only maximal index.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The existence of a maximal index was explained above. Cauchy's estimate
+$|a_n|r^n\le M(r,f)$ gives $\mu\le M$.
+
+(2) The Taylor coefficients of $f$ at radius $r$ are the Fourier coefficients
+of $\theta\mapsto f(re^{i\theta})$: $a_nr^n=\frac1{2\pi}\int_0^{2\pi}f(re^{i\theta})e^{-in\theta}\dd\theta$,
+and the Fourier coefficients of negative index vanish. Bessel's inequality
+gives the first inequality and the bound $|f|\le M$ on the circle the second.
+
+(3) Maximality gives $|a_n|r^n\ge|a_m|r^m$ and $|a_m|r'^m\ge|a_n|r'^n$, with
+all four quantities positive. Dividing, $(r'/r)^m\ge(r'/r)^n$, hence $m\ge n$.
+
+(4) Put $\tau=\log\rho$. Each function $\tau\mapsto\log|a_j|+j\tau$ with
+$a_j\ne0$ is affine, so the differences
+$\phi_j(\tau)=(\log|a_n|+n\tau)-(\log|a_j|+j\tau)$ are affine. They are
+nonnegative at $\log a$ and $\log b$, hence on $[\log a,\log b]$. If
+$\phi_j(\log\rho)=0$ at an interior point, then the affine function $\phi_j$
+vanishes identically on the interval, which forces $j=n$.
+\end{proof}
+
+The \emph{ratio} $\mu(r,f)/M(r,f)$ therefore lies in $(0,1]$ for all $r>0$.
+
+\begin{definition}\label{s02:def-B}
+For a transcendental entire function $f$ put
+\[
+\beta(f)=\liminf_{r\to\infty}\frac{\mu(r,f)}{M(r,f)}\in[0,1],
+\]
+and define the \emph{Erd\H{o}s constant}
+\[
+B=\sup\bigl\{\beta(f):f\text{ transcendental entire}\bigr\}.
+\]
+\end{definition}
+
+Erd\H{o}s Problem~513 \cite{EP513} asks for the value of $B$. The exponential
+function is transcendental, so the supremum is over a nonempty set and
+$0\le B\le1$.
+
+The original paper \cite{HHKK} uses instead the quantity
+$Q(f)=\limsup_{r\to\infty}M(r,f)/\mu(r,f)\in[1,\infty]$ and sets
+$B=\sup_fQ(f)^{-1}$ with the convention $1/\infty=0$. The two definitions agree.
+
+\begin{lemma}\label{s02:lem-reciprocal}
+For every transcendental entire $f$, $\beta(f)=Q(f)^{-1}$, with $1/\infty=0$.
+\end{lemma}
+
+\begin{proof}
+Write $u(r)=\mu(r,f)/M(r,f)\in(0,1]$, so that $M/\mu=1/u$. The map
+$s\mapsto1/s$ is a decreasing homeomorphism of $(0,1]$ onto $[1,\infty)$ that
+extends to a decreasing homeomorphism of $[0,1]$ onto $[1,\infty]$ with
+$0\mapsto\infty$. A decreasing homeomorphism carries the limit inferior of
+$u$ at infinity to the limit superior of $1/u$. Hence $Q(f)=1/\beta(f)$ in
+$[1,\infty]$, which is the claim.
+\end{proof}
+
+In particular, an inequality $\beta(f)>1/A$ with $A>0$ is the same as
+$Q(f)<A$. We use whichever form is convenient. The formal development never
+manipulates an infinite real limit superior: it works throughout with the
+bounded ratio $\mu/M$, which is the quantity in the problem's definition
+\cite{EP513}.
+
+\begin{leanremark}\raggedright
+In the Lean remarks of Sections~\ref{s02:problem}--\ref{s04:reduction},
+declaration names are written relative to the root namespace \lean{Erdos513};
+names beginning with \lean{Mt51a} belong to the namespace of the files
+derived from Tomar's development \cite{Tomar}, and file names are relative
+to \lean{lean/Erdos513/}. The objects of this subsection are defined in
+\lean{Tomar/Statement.lean}, a file derived from Tomar's development \cite{Tomar}:
+\lean{Mt51a.coeff} (the coefficient $f^{(n)}(0)/n!$, defined by iterated derivatives),
+\lean{Mt51a.maxTerm}, \lean{Mt51a.maxModulus} (a supremum over the actual circle),
+\lean{Mt51a.IsTranscendentalEntire} (complex differentiable everywhere and
+different from every polynomial function) and \lean{Mt51a.B}. Maximality is
+\lean{Mt51a.IsMax}. The individual value $\beta(f)$ is
+\lean{Analytic.lowerRatio}, the limit inferior of
+\lean{Analytic.ratio}. Lemma~\ref{s02:lem-basic} is checked by
+\lean{Mt51a.exists_isMax}, \lean{Mt51a.maxTerm_le_maxModulus},
+\lean{Analytic.sum_sq_term_le_maxModulus_sq},
+\lean{Mt51a.isMax_mono}, \lean{Analytic.isMax_between} and
+\lean{Analytic.isMax_unique_between}; boundedness of the ratio is
+\lean{Analytic.ratio_eventually_mem_Ioc}, and $0\le B\le 1$ is
+\lean{Analytic.B_nonneg} and \lean{Analytic.B_le_one}.
+The two order facts used to compute $B$ are
+\lean{Analytic.lowerRatio_le_B} and
+\lean{Analytic.B_le_of_lowerRatio_le}.
+\end{leanremark}
+
+\subsection{Knots, gaps and normalized profiles}\label{s02:knots}
+
+Write $\tau=\log r$. For each $n$ with $a_n\ne0$ the function
+$\tau\mapsto\log|a_n|+n\tau$ is affine, and $\log\mu(e^\tau,f)$ is their upper
+envelope. By Lemma~\ref{s02:lem-basic}(3),(4) the maximal index is a
+nondecreasing function of the radius, constant on open intervals, and it
+changes only at radii where at least two indices are maximal.
+
+\begin{definition}\label{s02:def-knot}
+A \emph{knot} (or \emph{double transition}) of $f$ is a radius at which exactly
+two indices are maximal. An index that is maximal at some radius is called
+\emph{exposed}.
+\end{definition}
+
+When $M\le C\mu$ with $C<\sqrt3$ at all large radii, at most two indices are
+maximal at each large radius (Section~\ref{s04:reduction}), and the late
+exposed indices and transition radii form two increasing sequences. We use the
+indexing of \cite[Section~5]{HHKK}:
+\begin{itemize}
+\item $n_0<n_1<n_2<\cdots$ are the consecutive exposed indices;
+\item $r_k=e^{\tau_k}$ is the knot at which $n_{k-1}$ and $n_k$ are the two maximal
+indices, so that on $(r_k,r_{k+1})$ the index $n_k$ alone is maximal;
+\item $d_k=n_k-n_{k-1}\ge1$ is the \emph{gap} at the knot $r_k$;
+\item $\Delta_k=\tau_{k+1}-\tau_k>0$ is the logarithmic length of the
+\emph{plateau} on which $n_k$ is maximal.
+\end{itemize}
+The \emph{normalized norm} of $f$ at a radius $r$ is $M(r,f)/\mu(r,f)$. We say
+that a family of radii is \emph{capped by $C$} if $M(r,f)\le C\mu(r,f)$ at each
+of them.
+
+At a knot $r_k$ we normalize the circle function by the lower tied term:
+\[
+H_k(\theta)=\frac{f(r_ke^{i\theta})}{a_{n_{k-1}}r_k^{n_{k-1}}}
+=\sum_{j\in\Z}h_k(j)e^{ij\theta},\qquad
+h_k(j)=\frac{a_{n_{k-1}+j}\,r_k^{\,j}}{a_{n_{k-1}}},
+\]
+with $a_m=0$ for $m<0$. Then $h_k(0)=1$, $|h_k(j)|\le1$ for all $j$,
+$h_k(d_k)=A_k$ with $|A_k|=1$, and
+$\sup_\theta|H_k(\theta)|=M(r_k,f)/\mu(r_k,f)$. These normalized profiles are
+the basic objects of all local comparisons in this paper.
+
+For a continuous $2\pi$-periodic function $T$ we write
+$\langle T\rangle=\frac1{2\pi}\int_0^{2\pi}T(\theta)\dd\theta$ for the normalized
+angular average and $\|T\|_1=\langle|T|\rangle$.
+
+\subsection{The theta family and the main theorem}\label{s02:main}
+
+The extremal functions belong to the two-parameter family of He and Tang
+\cite{HeTang}, which extends the scaling construction of Clunie and Hayman
+\cite{ClunieHayman}. For $n\in\Z$ write $T_n=n(n+1)/2$ for the triangular numbers.
+
+\begin{definition}\label{s02:def-theta}
+For $0<q<1$ and $|\epsilon|=1$ let
+\[
+f_{q,\epsilon}(z)=\sum_{n\ge0}q^{T_n}\epsilon^{n(n-1)/2}z^n .
+\]
+For $t\in\R$ put
+\[
+e(t)=\frac{t^2-1+2it}{1+t^2},
+\]
+a rational parametrization of the unit circle with $e(0)=-1$ and $e(1)=i$.
+Define polynomials $S_n$ by $S_0=1$, $S_1(y)=4y-3$ and
+$S_{n+1}(y)=(4y-2)S_n(y)-S_{n-1}(y)$, and set
+\[
+R(q,t,y)=4y\,\Bigl|\sum_{n\ge0}\bigl(q\,e(t)\bigr)^{T_n}S_n(y)\Bigr|^2,
+\qquad A(q,t)=\sqrt{R(q,t,1)} .
+\]
+We call $A(q,t)$ the \emph{active norm}; in Section~\ref{s03:lower} it is shown
+to be the value of the circle norm of the bilateral theta function at the
+phase $z=e(t)$, and to be the full circle norm at the critical parameters.
+Partial derivatives of $R$ are denoted by subscripts, $R_q$, $R_t$, $R_y$.
+\end{definition}
+
+The series defining $R$ converges absolutely and locally uniformly for
+$0<q<1$, $t\in\R$ and $0\le y\le1$, because $|S_n(y)|\le 7^n$ on $[0,1]$ and
+$T_n$ grows quadratically. Let
+\[
+\mathcal B=[0.28010,0.28040]\times[0.43450,0.43472]\times[0.633,0.643],
+\]
+where, as everywhere in this paper, decimal endpoints denote exact rational
+numbers.
+
+\begin{theorem}[Howe--Huffman--Kohlmeyer--Kruer {\cite[Theorem~1.1]{HHKK}}]\label{s02:thm-main}
+The system
+\begin{equation}\label{s02:eq-system}
+\begin{aligned}
+R_y(q,t,y)&=0,\\
+R(q,t,1)&=R(q,t,y),\\
+R_q(q,t,1)\,R_t(q,t,y)&=R_t(q,t,1)\,R_q(q,t,y)
+\end{aligned}
+\end{equation}
+has exactly one solution $(q_*,t_*,y_*)$ in $\mathcal B$. The number
+$A_*=A(q_*,t_*)=\sqrt{R(q_*,t_*,1)}$ satisfies
+\[
+1.70917142<A_*<1.70917143,
+\]
+and
+\[
+B=\frac1{A_*}\approx0.58507882 .
+\]
+Moreover the function $f_*=f_{q_*,e(t_*)}$ is transcendental entire and
+attains the supremum: $\beta(f_*)=\liminf_{r\to\infty}\mu(r,f_*)/M(r,f_*)=1/A_*$.
+\end{theorem}
+
+The enclosure of $A_*$ gives $0.585078817<B<0.585078822$. The theorem,
+the constant and the proof strategy are due to \cite{HHKK}. What this
+manuscript adds is a complete exposition with the correction of the residue
+classification in \cite[Section~9.2]{HHKK}, a complete formal verification in
+Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}, and, at a few places, a
+different verified argument; each such place is identified in the text.
+
+The proof has two halves. The lower bound $B\ge1/A_*$, together with the
+existence, uniqueness and enclosure of the critical triple and the attainment
+statement, is proved in Section~\ref{s03:lower}. The upper bound
+$\beta(f)\le1/A_*$ for every transcendental entire $f$ is reduced in
+Section~\ref{s04:reduction} to a finite list of local comparisons at three
+consecutive knots and to the sharp arithmetic comparison; these are proved in
+the later sections on the plateau bound, the Fourier comparisons at three
+knots, the strict peak, the drop after two equal gaps, the localization on
+arithmetic windows and the sharp arithmetic comparison.
+
+\begin{leanremark}\raggedright
+Theorem~\ref{s02:thm-main} is the proposition
+\lean{Target.SharpMaximumTermTheorem} in
+\lean{Target.lean}, and it is proved, with no hypotheses, as
+\lean{sharpMaximumTermTheorem} in
+\lean{SharpMaximumTerm.lean}. The proposition asserts the
+existence of $(q,t,y)$ with \lean{Target.parameterBox} (the box
+$\mathcal B$ with the exact rational endpoints) and
+\lean{Target.criticalEquations} (the system \eqref{s02:eq-system},
+each partial derivative written as Lean's one-variable \lean{deriv} of the
+corresponding slice of $R$), uniqueness of such a triple in $\mathcal B$, the
+two strict bounds $170917142/10^8<A<170917143/10^8$ for
+$A=$\,\lean{Theta.activeNorm q t}, the equality of \lean{Mt51a.B} with the
+inverse of $A$, transcendence of
+\lean{Theta.entire q t}, and the equality of the limit inferior of
+$\mu/M$ for that function with $A^{-1}$. The theta objects are defined in
+\lean{Theta.lean}: \lean{Theta.triangular} ($T_n$),
+\lean{Theta.arc} ($e(t)$), \lean{Theta.oddCosine} ($S_n$),
+\lean{Theta.squaredValue} ($R$), \lean{Theta.activeNorm} ($A$)
+and \lean{Theta.entire}, whose $n$-th coefficient
+\lean{Theta.coefficient} is $q^{T_n}e(t)^{\binom n2}$, the coefficient
+of $f_{q,e(t)}$. The limit inferior in the target is the original one, the
+same expression that occurs in \lean{Mt51a.B}; no finite truncation of the
+function or of the limit is substituted. Every theorem of the development
+depends only on the axioms \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. The correspondence between the formal and the informal
+statement is discussed further in the repository note \lean{notes/statement_mapping.md}.
+\end{leanremark}
+
+\subsection{Constants and conventions}\label{s02:constants}
+
+Two caps from \cite{HHKK} recur throughout:
+\[
+C_0=\frac{85459}{50000}=1.70918,\qquad C_1=\frac{171}{100}=1.71 .
+\]
+By Theorem~\ref{s02:thm-main},
+\[
+A_*<1.70917143<C_0<C_1<\sqrt3,\qquad C_0^2=2.9212962724\ldots<3 .
+\]
+So a strict cap below $A_*$ is a strict cap below $C_0$, and every cap
+used in the paper is below $\sqrt3$. The last fact matters because of
+Lemma~\ref{s02:lem-basic}(2): three simultaneously maximal indices at a radius
+$r$ force $M(r,f)^2\ge3\mu(r,f)^2$.
+
+All numerical statements are exact inequalities between rational numbers or
+rigorous enclosures of real quantities. Whenever a step relies on a large
+finite computation we describe what is checked and how many cases there are;
+the data themselves are kernel-checked in the Lean development and are not
+reproduced here.

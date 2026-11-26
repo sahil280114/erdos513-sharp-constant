@@ -1,0 +1,290 @@
+\section{Formal verification}\label{s12:anchor}
+
+\makeatletter
+% Lean names with permitted line breaks after dots (local helper for this section).
+\def\E@split#1.#2\@nil{\detokenize{#1}\ifx\relax#2\relax\else.\allowbreak\E@split#2\@nil\fi}
+\providecommand*{\Eln}[1]{\texttt{\E@split#1.\@nil}}
+\makeatother
+
+This section describes the Lean development that checks the corrected proof: the system and
+library versions, the exact formal statement and how it corresponds to Theorem~1.1 of
+\cite{HHKK}, the final theorem, what has to be trusted, how the build is audited, and how to
+reproduce it. Lean code is shown with Lean's notation; \(\mathbb R\) is Lean's \texttt{Real}.
+
+\subsection{System}\label{s12:system}
+
+The development uses Lean~4 \cite{Lean}, version \texttt{4.34.0} (toolchain
+\texttt{leanprover/\allowbreak lean4:v4.34.0}), and Mathlib \cite{Mathlib} at commit
+\texttt{5ed2965256430c3649e86755f9576b54eca72435}; the lake manifest pins the eight other
+dependencies to exact commits. The aggregate file \texttt{lean/\allowbreak Erdos513.lean}
+imports everything that is verified. Of the \(5{,}816\) modules in its import closure,
+\(5{,}309\) are in \texttt{lean/\allowbreak Erdos513/\allowbreak Certificates/\allowbreak },
+almost all of them generated; the others are written by hand.
+
+\subsection{The formal statement}\label{s12:statement}
+
+\begin{sloppypar}
+The target is the proposition \Eln{Erdos513.Target.SharpMaximumTermTheorem} in
+\texttt{lean/\allowbreak Erdos513/\allowbreak Target.lean}. We quote the file's definitions in full.
+\end{sloppypar}
+
+\begin{flushleft}\footnotesize\ttfamily
+def parameterBox (q t y : \(\mathbb R\)) : Prop :=\\
+\hspace*{1em}q \(\in\) Set.Icc (28010 / 100000 : \(\mathbb R\)) (28040 / 100000) \(\wedge\)\\
+\hspace*{1em}t \(\in\) Set.Icc (43450 / 100000 : \(\mathbb R\)) (43472 / 100000) \(\wedge\)\\
+\hspace*{1em}y \(\in\) Set.Icc (633 / 1000 : \(\mathbb R\)) (643 / 1000)\\[0.6ex]
+def criticalEquations (q t y : \(\mathbb R\)) : Prop :=\\
+\hspace*{1em}deriv (fun Y => Theta.squaredValue q t Y) y = 0 \(\wedge\)\\
+\hspace*{1em}Theta.squaredValue q t 1 = Theta.squaredValue q t y \(\wedge\)\\
+\hspace*{1em}deriv (fun Q => Theta.squaredValue Q t 1) q *\\
+\hspace*{3em}deriv (fun T => Theta.squaredValue q T y) t =\\
+\hspace*{2em}deriv (fun T => Theta.squaredValue q T 1) t *\\
+\hspace*{3em}deriv (fun Q => Theta.squaredValue Q t y) q\\[0.6ex]
+def SharpMaximumTermTheorem : Prop :=\\
+\hspace*{1em}\(\exists\) q t y : \(\mathbb R\),\\
+\hspace*{2em}parameterBox q t y \(\wedge\) criticalEquations q t y \(\wedge\)\\
+\hspace*{2em}(\(\forall\) q' t' y' : \(\mathbb R\), parameterBox q' t' y' \(\to\)\\
+\hspace*{3em}criticalEquations q' t' y' \(\to\) q' = q \(\wedge\) t' = t \(\wedge\) y' = y) \(\wedge\)\\
+\hspace*{2em}(170917142 / 100000000 : \(\mathbb R\)) < Theta.activeNorm q t \(\wedge\)\\
+\hspace*{2em}Theta.activeNorm q t < (170917143 / 100000000 : \(\mathbb R\)) \(\wedge\)\\
+\hspace*{2em}Mt51a.B = (Theta.activeNorm q t)\(^{-1}\) \(\wedge\)\\
+\hspace*{2em}Mt51a.IsTranscendentalEntire (Theta.entire q t) \(\wedge\)\\
+\hspace*{2em}liminf (fun r : \(\mathbb R\) =>\\
+\hspace*{3em}Mt51a.maxTerm (Theta.entire q t) r /\\
+\hspace*{4em}Mt51a.maxModulus (Theta.entire q t) r)\\
+\hspace*{3em}atTop = (Theta.activeNorm q t)\(^{-1}\)
+\end{flushleft}
+
+The objects it uses are defined in \texttt{lean/\allowbreak Erdos513/\allowbreak Theta.lean} and in
+\texttt{lean/\allowbreak Erdos513/\allowbreak Tomar/\allowbreak Statement.lean}; the latter is taken from Tomar's development
+\cite{Tomar}. Writing \(e(t)=\bigl((t^2-1)+2it\bigr)/(1+t^2)\) for the unimodular number
+\Eln{Theta.arc}, \(T_n=\binom{n+1}{2}\) and \(S_n\) for the odd-cosine polynomials
+(\(S_0=1\), \(S_1(y)=4y-3\), \(S_{n+2}=(4y-2)S_{n+1}-S_n\)), the definitions are
+\begin{align*}
+\text{\Eln{Theta.entire}}\ q\ t\ z&=\sum_{n\ge0}q^{T_n}e(t)^{\binom n2}z^n,\\
+\text{\Eln{Theta.squaredValue}}\ q\ t\ y&=4y\,\Bigl|\sum_{n\ge0}(q\,e(t))^{T_n}S_n(y)\Bigr|^2,\\
+\text{\Eln{Theta.activeNorm}}\ q\ t&=\sqrt{\text{\Eln{Theta.squaredValue}}\ q\ t\ 1},
+\end{align*}
+with infinite sums as Lean's \lean{tsum}, and, for \(f\colon\C\to\C\) and \(r\in\R\),
+\begin{align*}
+\text{\Eln{Mt51a.coeff}}\ f\ k&=f^{(k)}(0)/k!\quad(\text{iterated complex derivative}),\\
+\text{\Eln{Mt51a.maxModulus}}\ f\ r&=\sup\{|f(z)|:|z|=r\},\\
+\text{\Eln{Mt51a.maxTerm}}\ f\ r&=\sup_{k\in\N}|\text{\Eln{Mt51a.coeff}}\ f\ k|\,r^k,\\
+\text{\Eln{Mt51a.IsTranscendentalEntire}}\ f&\iff f\text{ is complex differentiable on }\C\\
+  &\qquad\text{ and }\forall p\in\C[X]\ \exists z,\ f(z)\ne p(z),\\
+\text{\Eln{Mt51a.B}}&=\sup_{f\ \text{transcendental entire}}\ \liminf_{r\to\infty}
+  \frac{\text{\Eln{Mt51a.maxTerm}}\ f\ r}{\text{\Eln{Mt51a.maxModulus}}\ f\ r}.
+\end{align*}
+
+\subsubsection*{Correspondence with Theorem~1.1 of \cite{HHKK}}
+The statement asserts, in this order: existence of a solution \((q,t,y)\) of the critical
+equations of the theta minimax in the paper's rational parameter box; its uniqueness in that
+box; the enclosure \(1.70917142<A<1.70917143\) of \(A=\Eln{Theta.activeNorm}\,q\,t\); the
+equality \(B=1/A\); and attainment, namely that the theta function at these parameters is
+transcendental entire and has \(\liminf\mu/M=1/A\). This is the content of Theorem~1.1 of
+\cite{HHKK} and of the main theorem of the introduction. The third critical equation is the
+paper's vanishing of the \(2\times2\) determinant of partial derivatives, written as an equality
+of products.
+
+Some care is needed with Lean's total functions. A supremum or a limit inferior in \(\R\)
+returns a default value on unbounded or empty inputs, so the statement is meaningful only if
+these inputs are well behaved. This is proved: for a transcendental entire \(f\) and \(r>0\) both
+\(\mu(r,f)\) and \(M(r,f)\) are positive, the ratio eventually lies in \((0,1]\), so its limit
+inferior is a genuine one; the exponential function is transcendental entire, so the
+supremum defining \(B\) is over a nonempty set, which is bounded since \(0\le B\le1\). The paper
+writes \(B\) through the reciprocal of an extended-real limit superior of \(M/\mu\); the formal
+statement works directly with the bounded ratio in the definition of the problem and never
+replaces it by an unbounded real \(\limsup M/\mu\).
+
+\begin{remark}[Formal Conjectures]\label{s12:fc}
+The Formal Conjectures library \cite{FC} states Erd\H{o}s Problem~513 with its own
+definitions: the constant \lean{maxTermConstant} is a supremum over
+\(f\) satisfying \texttt{Transcendental \(\C\)[X] f \(\wedge\) Differentiable \(\C\) f}, where \lean{Transcendental} is
+Mathlib's algebraic transcendence predicate, of the limit inferior of a ratio written with
+indexed suprema over the coefficients and over the circle; the answer is left as a
+placeholder. The present development has \emph{not} proved that this transcendence predicate
+agrees with \Eln{Mt51a.IsTranscendentalEntire}, nor that the two ratio expressions agree. We
+therefore do not claim to have filled the Formal Conjectures statement; a separate adapter
+would be needed and is not part of this work. The Formal Conjectures file is kept in the
+repository as a non-imported text reference.
+\end{remark}
+
+The file \texttt{Target.lean} comes from the checkpoint at which the formalization was
+supplied for completion, and it has not been changed since. Every Lean file of that checkpoint
+is unchanged except the aggregate import list, the audit file (which gained the final-theorem
+check described below) and the logging of the build driver. A careful comparison of the
+statement and of the definitions of \Eln{Mt51a.B}, \Eln{Mt51a.maxTerm},
+\Eln{Mt51a.maxModulus} and \Eln{Mt51a.IsTranscendentalEntire} with Theorem~1.1 by an
+independent mathematician is still advisable.
+
+\begin{leanremark}\sloppy
+\Eln{Erdos513.Target.parameterBox}, \Eln{Erdos513.Target.criticalEquations},
+\Eln{Erdos513.Target.SharpMaximumTermTheorem} (\texttt{Target.lean});
+\Eln{Theta.entire}, \Eln{Theta.squaredValue}, \Eln{Theta.activeNorm} (\texttt{Theta.lean});
+\Eln{Mt51a.coeff}, \Eln{Mt51a.maxTerm}, \Eln{Mt51a.maxModulus},
+\Eln{Mt51a.IsTranscendentalEntire}, \Eln{Mt51a.B} (\texttt{Tomar/\allowbreak Statement.lean});
+\Eln{Analytic.lowerRatio}, \Eln{Analytic.ratio_eventually_mem_Ioc},
+\Eln{Analytic.exp_isTranscendentalEntire}, \Eln{Analytic.B_nonneg}, \Eln{Analytic.B_le_one}
+(\texttt{AnalyticBasic.lean}).
+\end{leanremark}
+
+\subsection{The final theorem}\label{s12:final}
+
+The file \texttt{lean/\allowbreak Erdos513/\allowbreak SharpMaximumTerm.lean} contains the last two theorems:
+
+\begin{flushleft}\footnotesize\ttfamily
+theorem peakExclusion : PeakExclusion :=\\
+\hspace*{1em}peakExclusion\_of CyclicRelationFree.relationFreeEstimate CyclicTwoEdge.twoEdgeEstimate\\
+\hspace*{2em}PeakWeighted.weightedTailBound\\[0.6ex]
+theorem sharpMaximumTermTheorem : Target.SharpMaximumTermTheorem :=\\
+\hspace*{1em}FinalAssembly.sharp\_of\_peakExclusion peakExclusion
+\end{flushleft}
+
+\begin{sloppypar}
+Both are in the namespace \texttt{Erdos513}, so the final theorem is
+\Eln{Erdos513.sharpMaximumTermTheorem}. It has no hypotheses. The proof is assembled as
+follows (the appendix gives a fuller map).
+\begin{itemize}
+\item \Eln{FinalAssembly.sharp_of_peakExclusion} combines the peak exclusion with the proved
+  drop exclusion \lean{dropExclusion} and the rise-flat exclusion, obtained from the drop
+  exclusion by finite reversal (\lean{riseFlat_of_drop}).
+\item \Eln{FinalAssembly.sharp_of_exclusions} derives the target from the three local
+  exclusions. It uses the theta-minimax results (existence and uniqueness of the critical
+  triple, the norm enclosure, the attaining function), the strict-cap knots of an arbitrary
+  transcendental entire function, the gap reduction with the arithmetic comparison, and the
+  bilateral bound of the arithmetic localization, which together give the universal upper
+  bound \Eln{FinalAssembly.lowerRatio_le_inv_activeNorm}.
+\item \lean{peakExclusion_of} proves the peak exclusion from the relation-free and two-edge
+  cyclic estimates of \cite[Section~8.1]{HHKK} and the weighted tail bound of
+  \cite[Section~9.1]{HHKK}, all three of which are proved theorems.
+\end{itemize}
+\end{sloppypar}
+
+\begin{leanremark}\sloppy
+\Eln{Erdos513.sharpMaximumTermTheorem}, \lean{peakExclusion} (\texttt{SharpMaximumTerm.lean});
+\Eln{FinalAssembly.sharp_of_peakExclusion}, \Eln{FinalAssembly.riseFlatExclusion}
+(\texttt{FinalAssemblyDrop.lean}); \Eln{FinalAssembly.sharp_of_exclusions}
+(\texttt{FinalAssembly.lean}); \Eln{FinalAssembly.lowerRatio_le_inv_activeNorm}
+(\texttt{FinalAssemblyCore.lean}); \lean{peakExclusion_of} (\texttt{PeakExclusionProof.lean});
+\lean{dropExclusion} (\texttt{DropExclusionProof.lean}); \lean{riseFlat_of_drop}
+(\texttt{LocalKnotsReversal.lean}).
+\end{leanremark}
+
+\subsection{Trust base and axioms}\label{s12:trust}
+
+A reader who accepts the formal proof must trust:
+\begin{enumerate}
+\item the Lean~4.34.0 kernel;
+\item Mathlib at the pinned commit: its definitions enter the statement, and its theorems
+  are used in compiled form (the commands below take compiled Mathlib from its cache;
+  rebuilding Mathlib from source removes this reliance);
+\item the statement \Eln{Erdos513.Target.SharpMaximumTermTheorem} and the definitions it uses,
+  quoted above.
+\end{enumerate}
+Nothing else needs to be trusted: not the Python generators and manifests, not the
+independent Python audit, not the build scripts, and not the working notes kept in the
+repository. As explained in the certificate section, these can make a build fail but cannot
+make Lean accept a false statement.
+
+The final theorem depends only on the three standard axioms of Lean's logic: propositional
+extensionality \lean{propext}, the axiom of choice \Eln{Classical.choice}, and the soundness of
+quotients \Eln{Quot.sound}. These are the axioms used throughout Mathlib. No \lean{sorry},
+\lean{admit}, new \lean{axiom}, \lean{native_decide} or kernel-check bypass occurs in any imported
+module. All finite computations are proved by \lean{decide +kernel}.
+
+\subsection{The verifier}\label{s12:verifier}
+
+The script \texttt{scripts/\allowbreak verify\_project.py} reproduces the build and its audit. It performs
+the following steps and stops at the first failure.
+\begin{enumerate}
+\item It computes the import closure of \texttt{lean/\allowbreak Erdos513.lean}, records the SHA-256 hash
+  of every module, and scans the code of every module (comments and string literals removed) for the tokens
+  \lean{sorry}, \lean{admit}, \lean{axiom} and \lean{native_decide} and for
+  \lean{set_option debug.skipKernelTC true}.
+\item It checks the paper's source files against the recorded manifest, in two copies
+  (\(11\) files each).
+\item It checks the Lean version, the Mathlib revision and every dependency checkout against
+  the lock file.
+\item It runs \texttt{lake build}.
+\item It runs \texttt{lean/\allowbreak Erdos513/\allowbreak AxiomAudit.lean}. This command iterates over every theorem in
+  the environment whose name begins with \texttt{Erdos513.} or \texttt{Mt51a.}, collects its
+  axioms, and fails if any axiom other than the three above occurs or if any project
+  \lean{axiom} declaration exists. It then looks up \Eln{Erdos513.sharpMaximumTermTheorem} and
+  reports the target as proved only if this constant is a theorem whose type is syntactically
+  the constant \Eln{Erdos513.Target.SharpMaximumTermTheorem} and whose axioms are the standard
+  three.
+\item It recomputes the import closure and the hashes and fails if any source changed during
+  the run.
+\end{enumerate}
+The result is written to \texttt{notes/\allowbreak build\_verification.json}. The record of the run on
+26~November~2026 (UTC timestamp 12:18) states Lean \texttt{4.34.0}, Mathlib
+\texttt{5ed2965}, the verified dependency revisions, \(5{,}816\) imported local modules,
+\(447{,}281\) audited theorem declarations, the allowed axioms \lean{propext},
+\Eln{Classical.choice}, \Eln{Quot.sound}, and \texttt{"full\_sharp\_target\_proved": true}.
+A separate file prints \texttt{\#print axioms} for the main endpoints; for the final theorem it
+gives \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\subsection{Reproduction}\label{s12:repro}
+
+From a fresh clone with the Lean version manager \texttt{elan} installed:
+\begin{flushleft}\footnotesize\ttfamily
+cd lean\\
+lake exe cache get\\
+LEAN\_NUM\_THREADS=24 python3 -u run\_lake.py build\\
+cd ..\\
+python3 -u scripts/verify\_project.py\\
+cd lean\\
+python3 -u run\_lake.py env lean Erdos513/ContinuationAxioms.lean
+\end{flushleft}
+The first command downloads compiled Mathlib; the build compiles the project; the verifier
+ends with \texttt{Verified 5816 local modules and 447281 theorem declarations.} and
+\texttt{The full sharp target is proved: Erdos513.sharpMaximumTermTheorem.}; the last command
+prints the axioms of the main endpoints.
+
+The build output is about \(46\)~GB, and a corner-certificate module needs about \(4.6\)~GB of
+memory, so parallelism is limited by memory. We recommend at least \(32\) cores, \(128\)~GB of
+memory and \(100\)~GB of free disk. On a \(32\)-core machine with \(123\)~GiB of memory (AWS
+\texttt{m7a.8xlarge}) the integer-model Table~S corners took \(24\) minutes, the ninth-model
+corners \(57\) minutes and the rest of the project as of 25~November \(19\) minutes; Table~D
+corners take a similar time per module, and a full build takes two to three hours with Mathlib
+from its cache. All verification so far ran on one machine with incremental builds; an
+independent from-scratch rebuild on a second machine is the most useful remaining check.
+
+\subsection{Reused foundations}\label{s12:tomar}
+
+The formalization reuses Lean work of T.~S.~Tomar \cite{Tomar} (Apache~2.0 licence). Eight
+modules under \texttt{lean/\allowbreak Erdos513/\allowbreak Tomar/\allowbreak } are taken over
+with declarations and proofs unchanged apart from import paths and headers; they keep the
+namespace \texttt{Mt51a} and contain the definitions of \(\mu\), \(M\), the transcendence
+predicate and \(B\) used in the target. Four interval-arithmetic modules
+(\texttt{Certificates/\allowbreak Interval\{Arith,Encl,Basic,EnclSound\}}) are derived from the
+same repository, and \texttt{ExposedSequence.lean} adapts Tomar's proof of
+\Eln{Mt51a.exists_event}. Tomar's development concerns an explicit bound below \(2/\pi\); its
+hypothesis definitions are not presented here as proved sharp bounds. Hashes of the original
+and modified files are recorded in the repository.
+
+\subsection{Where the formal proof differs from the paper}\label{s12:diff}
+
+The formal proof follows \cite{HHKK} throughout, with the correction of
+\cite[Section~9.2]{HHKK} described in the peak-exclusion section. In several places it uses a
+different, verified argument; each is described where it occurs:
+existence of the critical triple by a kernel-checked quantitative Newton/Banach fixed-point
+argument, and uniqueness from local periodic rigidity with the verified angular
+shape; an elementary majorant for the tail of the theta series in the explicit norm bound;
+the cyclic two-edge estimate and the weighted tail bound, proved in the forms described in the
+three-knot duality and peak sections; and, in the computations, the combined interpolation
+allowance, the logarithm and power bounds of the ninth model, and binary partition trees in
+place of the volume argument for covers (certificate section).
+
+\subsection{Use of AI assistance}\label{s12:ai}
+
+The original paper \cite{HHKK} discloses AI assistance. For the present work, the correction of
+\cite[Section~9.2]{HHKK}, the independent validation of the paper's computations, and the
+earlier part of the formalization were developed with ChatGPT and parallel agents. The final
+stage of the formalization (25--26 November 2026), which completed the local exclusions and the
+final assembly, was carried out with Claude (Anthropic) and parallel agents. All of this was
+done under the author's direction, and this manuscript was drafted with AI assistance. The
+Lean files added in the final stage carry headers that name the original authors and, where
+relevant, the reused foundations, and state that they were prepared with AI assistance. None of this affects what is claimed: the evidence for the formal
+results is the kernel check, which is independent of how the proof text was produced, and the
+mathematics remains that of Howe, Huffman, Kohlmeyer and Kruer.

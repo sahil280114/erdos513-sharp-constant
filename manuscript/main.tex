@@ -1,0 +1,32 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble}
+\author{Sahil Chaudhary}
+\thanks{The theorem, the sharp constant and the proof strategy are due to Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK}. This manuscript gives a complete corrected exposition of their proof and reports a full formal verification in Lean 4. AI tools (ChatGPT and Claude) assisted with the correction, the formalization and the drafting.}
+\date{\today}
+\hypersetup{pdfauthor={Sahil Chaudhary},pdftitle={The sharp constant in the Erdos maximum-term problem: a corrected and formally verified proof}}
+\title[The Erd\H{o}s maximum-term problem, verified]{The sharp constant in the Erd\H{o}s maximum-term problem: a corrected and formally verified proof}
+\subjclass[2020]{Primary 30D15. Secondary 30D20, 65G30, 03B35.}
+\keywords{Maximum term, entire function, theta series, formal verification, Lean}
+\begin{document}
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\maketitle
+\tableofcontents
+\input{sections/s01_intro}
+\input{sections/s02_problem}
+\input{sections/s03_lower}
+\input{sections/s04_reduction}
+\input{sections/s05_plateau}
+\input{sections/s06_duality}
+\input{sections/s07_peak}
+\input{sections/s08_drop}
+\input{sections/s09_arith}
+\input{sections/s10_spectral}
+\input{sections/s11_certificates}
+\input{sections/s12_lean}
+\appendix
+\input{sections/a1_leanmap}
+\input{sections/a2_tables}
+\input{bibliography}
+\end{document}

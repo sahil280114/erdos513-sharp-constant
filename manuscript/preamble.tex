@@ -1,0 +1,28 @@
+% Shared preamble for the manuscript and for per-section test builds.
+\usepackage{amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{booktabs,longtable}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfencoding=auto]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{leanremark}[theorem]{Lean}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=2em
+\setlength{\textwidth}{446.4bp}
+\setlength{\oddsidemargin}{\dimexpr82.8bp-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\addtolength{\topmargin}{-33.3bp}
+\addtolength{\textheight}{44.6bp}

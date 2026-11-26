@@ -1,0 +1,666 @@
+% Group B, file s05: paper Sections 6--7 of HHKK (correction/main_corrected.tex, lines ~241--341).
+\section{A decrease preceded by a long plateau}\label{s05:plateau}
+
+This section and the next give two of the local comparisons used in the
+reduction for arbitrary entire functions. Both are due to Howe, Huffman,
+Kohlmeyer and Kruer \cite[Sections~6--7]{HHKK}; we expand their arguments
+and record where the Lean proof checks the same statements by a different
+(verified) route.
+
+Throughout, for an entire function \(f(z)=\sum_{n\ge0}a_nz^n\) and \(\rho>0\),
+\(\mu(\rho)=\mu(\rho,f)=\max_n|a_n|\rho^n\) is the maximum term,
+\(M(\rho)=M(\rho,f)=\max_{|z|=\rho}|f(z)|\) the maximum modulus, and
+\(M(\rho)/\mu(\rho)\) the \emph{normalized norm} at \(\rho\). Lean identifiers
+are given without the common prefix \lean{Erdos513.}; file names refer to
+\lean{lean/Erdos513/}. An index \(n\) is
+\emph{maximal} at \(\rho\) if \(|a_n|\rho^n=\mu(\rho)\). We fix the two caps
+\[
+C_0=\frac{85459}{50000},\qquad C_1=\frac{171}{100},\qquad
+C_1-C_0=\frac{41}{50000}.
+\]
+
+\begin{theorem}[{\cite[Theorem~6.1]{HHKK}}]\label{s05:thm-plateau}
+Let \(0<t<r<s\) and let \(N,d,E\) be nonnegative integers with \(0<E<d\).
+Suppose that the index \(N\) is maximal at \(t\) and at \(r\), that \(N+d\)
+is maximal at \(r\) and at \(s\), and that \(N+d+E\) is maximal at \(s\). If
+the normalized norms at \(r\) and \(s\) are at most \(C_0\), then
+\[
+\Bigl(\frac tr\Bigr)^d>\frac1{2500}.
+\]
+\end{theorem}
+
+In words: when the exposed gaps decrease from \(d\) to \(E\), the plateau on
+which the index \(N\) is maximal before the tie of \(N\) with \(N+d\) cannot be
+long on the scale \(1/d\). Howe et al.\ also state that for every fixed cap
+strictly below \(C_1\) the quantity \((t/r)^d\) stays bounded away from zero
+uniformly in \(d,E\); the same proof gives this (the deletion cost below fits
+any positive slack once \((t/r)^d\) is small), but only the quantitative
+statement at \(C_0\) is used later and only that statement is formalized.
+
+The proof projects to two residue classes, deletes the far past at cost below
+\(C_1-C_0\), restricts the remaining parameters by scalar inequalities, and
+ends with two incompatible matrix inequalities.
+
+\subsection{Projection to two residue classes}\label{s05:sub-projection}
+
+For \(\rho>0\) put \(F_\rho(\theta)=f(\rho e^{i\theta})/\mu(\rho)\). Its Fourier
+coefficients are \(\widehat{F_\rho}(n)=a_n\rho^n/\mu(\rho)\) for \(n\ge0\) and
+zero for \(n<0\); in particular \(|\widehat{F_\rho}(n)|\le1\) for all \(n\), and
+\(\sup_\theta|F_\rho(\theta)|\) is the normalized norm at \(\rho\).
+
+\begin{lemma}[Residue projection]\label{s05:lem-projection}
+Let \(F\) be a continuous \(2\pi\)-periodic function with \(|F|\le C\), let
+\(d\ge1\), and for a residue \(\alpha\bmod d\) put
+\(F_\alpha(\theta)=\sum_{n\equiv\alpha\,(d)}\widehat F(n)e^{in\theta}\), defined by
+\[
+F_\alpha(\theta)=\frac1d\sum_{j=0}^{d-1}\omega^{-\alpha j}F(\theta+2\pi j/d),
+\qquad \omega=e^{2\pi i/d}.
+\]
+Then \(F_\alpha\) is continuous, its Fourier coefficients are those of \(F\) in
+the class \(\alpha\) and zero elsewhere, and for distinct residues
+\(\alpha\ne\beta\) one has \(|F_\alpha(\theta)|^2+|F_\beta(\theta)|^2\le C^2\)
+for every \(\theta\).
+\end{lemma}
+
+\begin{proof}
+The coefficient statement follows from \(\frac1d\sum_j\omega^{(n-\alpha)j}=1\)
+if \(n\equiv\alpha\) and \(0\) otherwise. For fixed \(\theta\) the vector
+\(v_j=F(\theta+2\pi j/d)\), \(j\in\Z/d\), satisfies
+\(v_j=\sum_{\alpha}\omega^{\alpha j}F_\alpha(\theta)\), so by finite Parseval
+\(\sum_\alpha|F_\alpha(\theta)|^2=\frac1d\sum_j|v_j|^2\le C^2\). Keep two terms.
+\end{proof}
+
+Apply this at \(\rho\in\{r,s\}\) to \(F_\rho\) with the two classes of \(N\) and
+\(N+E\) modulo \(d\). In the high variable \(z=e^{id\theta}\) each projected
+function is a residue monomial times a series in \(z\):
+\[
+F_{\rho,N}(\theta)=e^{iN\theta}\Phi_\rho^{(1)}(z),\qquad
+F_{\rho,N+E}(\theta)=e^{i(N+E)\theta}\Phi_\rho^{(2)}(z),
+\]
+where \(\Phi^{(1)}_\rho\) has the coefficient of index \(N+kd\) at \(z^k\) and
+\(\Phi^{(2)}_\rho\) the coefficient of index \(N+E+kd\) at \(z^k\), \(k\in\Z\).
+By Lemma~\ref{s05:lem-projection} the vector \(\Phi_\rho=(\Phi^{(1)}_\rho,\Phi^{(2)}_\rho)\)
+satisfies \(\|\Phi_\rho(z)\|_2\le C_0\) on \(|z|=1\).
+
+We now normalize. Three tied coefficients are displayed: index \(N\) at \(r\),
+index \(N+d\) at \(r\) and \(s\), and index \(N+d+E\) at \(s\); each has
+normalized modulus one. Multiply \(\Phi^{(1)}\) and \(\Phi^{(2)}\) by
+independent unit constants and rotate \(\theta\mapsto\theta+\alpha\). These
+three degrees of freedom make the coefficients of indices \(N\), \(N+d\) and
+\(N+d+E\) equal to \(+1\) at the radii where they are maximal. All three
+operations multiply the coefficient of a given index by a unit constant
+independent of \(\rho\), so they commute with the radial transport
+\(a_n\rho^n\mapsto a_n\rho'^n\), and they preserve the pointwise vector cap.
+Next replace each \(\Phi_\rho\) by \(\frac12\bigl(\Phi_\rho(z)+\overline{\Phi_\rho(\bar z)}\bigr)\).
+This takes real parts of all coefficients, preserves the cap by the triangle
+inequality, commutes with positive transport and keeps the three anchors.
+Every retained coefficient still has modulus at most one.
+
+\begin{leanremark}\raggedright
+The projection is \lean{PlateauResidueProjection.projected_two_cap}
+(continuity and coefficients: \lean{continuous_projected},
+\lean{coeff_projected} in the same file), specialized to entire functions in
+\lean{PlateauEntireProjection.lean}. Phases, rotation and real averaging are in
+\lean{PlateauBoundaryOperations.lean} and \lean{PlateauGauges.lean}; the
+assembled normalized profiles are in \lean{PlateauTruncatedResidues.lean}, and
+exact radial transport of every retained coefficient is in
+\lean{PlateauRadialTransport.lean}.
+\end{leanremark}
+
+\subsection{Deletion of the far past}\label{s05:sub-deletion}
+
+Delete from \(\Phi^{(1)}\) the terms of \(z\)-degree at most \(-1\) and from
+\(\Phi^{(2)}\) the terms of \(z\)-degree at most \(-2\). The coefficient of
+\(z\)-degree \(-1\) in \(\Phi^{(2)}\), which comes from the index \(N+E-d\), is
+\emph{kept}: its distance \(d-E\) before \(N\) can be small compared with \(d\).
+
+\begin{lemma}[Deletion cost]\label{s05:lem-deletion}
+Put \(q=(t/r)^d\). At each of the radii \(r,s\) the deleted part of the
+normalized vector has sup norm at most \(2q/(1-q)\). If \(q\le1/2500\), this is
+at most \(2/2499<C_1-C_0\), so the truncated vector profiles satisfy the
+pointwise cap \(C_1\).
+\end{lemma}
+
+\begin{proof}
+Let \(j<N\). Since \(N\) is maximal at \(t\), \(|a_j|t^j\le|a_N|t^N\), hence
+\(|a_j|r^j=|a_j|t^j(r/t)^j\le|a_N|r^N(t/r)^{N-j}\le\mu(r)(t/r)^{N-j}\).
+At \(s\) the maximum term is \(\mu(s)=|a_{N+d}|s^{N+d}=\mu(r)(s/r)^{N+d}\), so
+\(|a_j|s^j/\mu(s)\le(t/r)^{N-j}(s/r)^{j-N-d}\le(t/r)^{N-j}\) because
+\(j<N+d\). The deleted indices of the first class are \(N-kd\), \(k\ge1\), at
+distances \(kd\); those of the second class are \(N+E-kd\), \(k\ge2\), at
+distances \(kd-E\ge(k-1)d\). Each class therefore contributes at most
+\(\sum_{k\ge1}q^k=q/(1-q)\), and the vector deletion cost is at most
+\(2q/(1-q)\). Finally \(2/2499<41/50000\).
+\end{proof}
+
+It therefore suffices to show that no pair of vector profiles with the
+following properties exists at cap \(C=C_1\). Write
+\[
+x=(r/s)^d,\qquad \beta=(r/s)^E,\qquad 0<x<\beta<1,
+\]
+and multiply each vector by \(z\) to make it analytic. Its first four
+coefficients \(D,A,B,F\in\R^2\) (of \(z^0,\dots,z^3\)) are, at the two radii,
+\begin{equation}\label{s05:eq-table}
+\begin{array}{c|cccc}
+ &D&A&B&F\\ \hline
+r&(0,g)&(1,a)&(1,\beta)&(c,e)\\
+s&(0,x^2g/\beta)&(x,xa/\beta)&(1,1)&(c/x,e/(x\beta)).
+\end{array}
+\end{equation}
+Here \(a,c,e,g\) are real, and every entry has modulus at most one, being a
+normalized Taylor coefficient (or the real part of one). The \(s\)-row follows
+from the \(r\)-row by multiplying the coefficient of index \(n\) by
+\((s/r)^{n-(N+d)}\), since both rows are normalized by the maximum term of
+index \(N+d\); for example the index \(N\) acquires \((r/s)^d=x\) and the index
+\(N+E-d\) acquires \((r/s)^{2d-E}=x^2/\beta\).
+
+\begin{leanremark}\raggedright
+Coefficient decay from the knot at \(t\) is \lean{PlateauCoefficientDecay.lean};
+the geometric deletion bound and the slack are
+\lean{PlateauDeletion.norm_deletion_geometric},
+\lean{PlateauDeletion.deletion_slack} and
+\lean{PlateauDeletion.removed_two_cap_at_C1}. The profiles with the table
+\eqref{s05:eq-table} are constructed in
+\lean{PlateauActualKnots.profiles_of_small_q}.
+\end{leanremark}
+
+\subsection{Scalar restrictions on \texorpdfstring{\(x,\beta,c\)}{x, beta, c}}\label{s05:sub-scalar}
+
+Before multiplication by \(z\), the first component at \(r\) is a continuous
+function \(G(z)=1+z+cz^2+uz^3+\sum_{j\ge4}G_jz^j\) on the circle with no
+negative frequencies, real \(c,u\), and \(|G|\le C=C_1\) (the scalar component
+is bounded by the vector norm). Put
+\begin{gather*}
+A_0=\frac1{C^2-1},\qquad L=C-\frac1C,\qquad s_0=1-\frac1{L^2},\qquad r_0=Ls_0,\\
+\xi=\xi(c)=\frac{c+A_0}{r_0},\qquad
+c_2(c)=-2A_0c-A_0^2-s_0\xi^2 .
+\end{gather*}
+
+\begin{lemma}[Schur inequalities]\label{s05:lem-schur}
+Under these hypotheses \(\xi^2\le1\) and \(|u-c_2(c)|\le r_0(1-\xi^2)\). In
+particular \(-2A_0+\ell\le c\le-\ell\) with
+\(\ell=A_0-r_0=343889/1214100\).
+\end{lemma}
+
+\begin{proof}[Proof following \cite{HHKK}]
+Apply the Schwarz lemma to \((G-1)/(C(1-G/C^2))\), which maps the disk to
+itself and vanishes at \(0\), and divide by \(z\). The result is a self-map of
+the disk with constant coefficient \(1/L\). Compose with the disk automorphism
+taking \(1/L\) to \(0\) and divide by \(z\) again. Expanding, the new map has
+constant coefficient \(\xi\) and linear coefficient
+\((u+2A_0c+A_0^2+s_0\xi^2)/r_0\). The Schwarz--Pick inequality gives
+\(|\xi|\le1\) and the bound on the linear coefficient, which is the second
+claim.
+\end{proof}
+
+\begin{proof}[Proof checked in Lean]
+Let \(T\) be the lower-triangular Toeplitz matrix with first column
+\((1,1,c,u)\). For a real vector \(h=(h_0,\dots,h_3)\), the coefficients of
+degrees \(0,\dots,3\) of \(G(z)\sum_k h_kz^k\) are \(Th\). By Parseval and
+\(|G|\le C\), \(\|Th\|^2\le\|G\cdot\sum h_kz^k\|_{L^2}^2\le C^2\|h\|^2\).
+Hence \(M_4=C^2I-T^{\mathsf T}T\) is positive semidefinite, and so is its
+lower-right \(3\times3\) block \(M_3\). Direct expansion gives the exact
+identities
+\[
+\det M_3=k_3\,(1-\xi^2),\qquad
+\det M_4=k_4\bigl(r_0^2(1-\xi^2)^2-(u-c_2(c))^2\bigr),
+\]
+with \(k_3=(C^2-C-1)^2(C^2+C-1)^2/(C^2-1)>0\) and
+\(k_4=C^2(C^2-C-1)(C^2+C-1)>0\) at \(C=171/100\). Nonnegativity of the two
+determinants is the claim. The range of \(c\) is \(|c+A_0|\le r_0\).
+\end{proof}
+
+At \(s\) the coefficient of degree \(j\) of the first component is
+\(G_jx^{1-j}\). The pointwise cap at \(s\) and Parseval, with the two ties at
+\(s\) (indices \(N+d\) and \(N+d+E\), each of size one) removed, give for
+\(p=x^2\)
+\begin{equation}\label{s05:eq-Rp}
+R_p:=C^2-2-p-\frac{c^2}{p}-\frac{u^2}{p^2}\ \ge\ \sum_{j\ge4}\frac{|G_j|^2}{p^{j-1}}\ \ge0 .
+\end{equation}
+Evaluate \(G\) at \(z_0=(3+4i)/5\) and multiply by \((24-7i)/25\). The real
+parts of \((24-7i)z_0^j/25\) for \(j=0,1,2,3\) are \(24/25,\ 4/5,\ 0,\ -4/5\).
+Since \(|G(z_0)|\le C\) and \(24/25+4/5-C=1/20\), Cauchy--Schwarz against
+\eqref{s05:eq-Rp} gives
+\begin{equation}\label{s05:eq-test}
+\frac1{20}-\frac45u\le\Bigl|\sum_{j\ge4}G_jz_0^j\Bigr|\le
+\Bigl(\sum_{j\ge4}\frac{|G_j|^2}{p^{j-1}}\Bigr)^{1/2}\Bigl(\sum_{j\ge4}p^{j-1}\Bigr)^{1/2}
+\le\sqrt{R_p\,p^3/(1-p)} .
+\end{equation}
+
+\begin{lemma}\label{s05:lem-x}
+The parameters satisfy \(0.41<x<0.91\) and \(\beta<0.97\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(p=x^2\le P=(41/100)^2\). Since \(|c|\ge\ell>P\), the function
+\(p\mapsto R_p\) is increasing on \((0,P]\) (its derivative is at least
+\(-1+c^2/p^2>0\)), and so is \(p^3/(1-p)\). Hence \eqref{s05:eq-Rp} and
+\eqref{s05:eq-test} hold with \(p\) replaced by \(P\). Together with
+Lemma~\ref{s05:lem-schur} this yields four necessary conditions on
+\((c,u)\in[-1,0]\times[-1,1]\): with \(J\) an enclosure of \(\xi^2\), \([A,B]\)
+one of \(c_2(c)\), \(b=r_0(1-\inf J)\),
+\(U=C^2-2-P-(\inf c^2)/P-(\inf u^2)/P^2\) and \(l=1/20-(4/5)\sup u\), a
+rectangle is rejected if \(\inf J>1\), if \([A-b,B+b]\) misses the
+\(u\)-interval, if \(U<0\), or if \(l>0\) and \(P^3U/(1-P)<l^2\). Howe et al.\
+cover the initial rectangle by \(41\) rectangles, each rejected by one of these
+rational tests \cite[Table~P]{HHKK}. Hence \(x>0.41\).
+
+For the upper bound, \eqref{s05:eq-Rp} gives \(x^2+c^2/x^2\le C^2-2\), and
+\(p+\ell^2/p\) is increasing for \(p>\ell\); its value at \(p=0.91^2\) exceeds
+\(C^2-2=0.9241\), so \(x<0.91\). At \(r\) the two ties and the coefficient
+\(\beta\) of the exposed index \(N+d+E\) give \(2+\beta^2\le C^2\), so
+\(\beta^2\le0.9241<0.97^2\).
+\end{proof}
+
+\begin{leanremark}\raggedright
+The Toeplitz route is \lean{PlateauSchur.schur_of_boundary_cap}
+(determinant identities \lean{PlateauSchur.determinant3_identity},
+\lean{PlateauSchur.determinant4_identity}). It replaces the paper's
+Schwarz--Pick step, which was not formalized; the resulting inequalities are
+literally those of \cite{HHKK}. The range of \(c\), \(x<0.91\) and
+\(\beta<0.97\) are \lean{PlateauParameterBounds.c_bounds},
+\lean{PlateauParameterBounds.x_lt_upper} and
+\lean{PlateauParameterBounds.beta_lt_upper}. The infinite tail estimate with
+the factor \(x^6/(1-x^2)\) is \lean{PlateauWeightedTail.tsum_weighted_norm_le}.
+The bound \(x>0.41\) from actual profiles is
+\lean{PlateauScalarTransport.x_gt_lower_of_boundary_profiles}, which
+applies the finite certificate
+\lean{Certificates.PlateauP.necessary_impossible}. That certificate is
+a newly generated binary subdivision with \(80\) leaves at scale \(2^{60}\),
+not the paper's \(41\) rectangles.
+\end{leanremark}
+
+\subsection{Two incompatible compressions}\label{s05:sub-matrix}
+
+For either analytic vector \(V(z)=Dz^0+Az+Bz^2+Fz^3+\cdots\) from
+\eqref{s05:eq-table}, consider multiplication by \(V\) from scalar polynomials
+of degree at most \(2\) to vector polynomials, followed by projection onto
+degrees \(0,1,2,3\). For \(h\) of degree at most \(2\),
+\(\|P_{\le3}(Vh)\|_2\le\|Vh\|_{L^2}\le C\|h\|_2\), by integrating the pointwise
+bound \(\|V\|_2\le C\). The matrix of this compression has the three columns
+\((D,A,B,F)\), \((0,D,A,B)\), \((0,0,D,A)\) in \(\R^8\). Its Gram matrix \(G_{\rm v}\)
+therefore satisfies \(G_{\rm v}\le C^2I\): all principal minors of \(C^2I-G_{\rm v}\)
+are nonnegative. With \(D=(0,g)\), \(A=(a_0,a_1)\), \(B=(b_0,b_1)\), \(F=(f_0,f_1)\),
+the diagonal entries of \(C^2I-G_{\rm v}\) are
+\[
+d_2=C^2-g^2-|A|^2,\qquad d_1=d_2-|B|^2,\qquad d_0=d_1-|F|^2,
+\]
+and the off-diagonal entries are \(-o_{ij}\) with
+\[
+o_{12}=ga_1+A\cdot B,\qquad o_{01}=o_{12}+B\cdot F,\qquad o_{02}=gb_1+A\cdot F .
+\]
+The necessary conditions are \(d_i\ge0\), \(d_id_j\ge o_{ij}^2\) and
+\[
+d_0d_1d_2-2o_{01}o_{02}o_{12}-d_0o_{12}^2-d_1o_{02}^2-d_2o_{01}^2\ge0,
+\]
+for the row at \(r\) and for the row at \(s\).
+
+\begin{proposition}[{\cite[Section~6]{HHKK}}]\label{s05:prop-matrix}
+There is no point with \(x\in[0.41,0.91]\), \(\beta\in[0.41,0.97]\), \(x\le\beta\),
+\(c\in[-2A_0+\ell,-\ell]\), \(a,e,g\in[-1,1]\), all transformed coefficients of
+the \(s\)-row in \([-1,1]\), at which both sets of minors are nonnegative.
+\end{proposition}
+
+\begin{proof}[Description of the finite check]
+Howe et al.\ use an interval recursion at scale \(2^{24}\) over the ten slabs
+\(x\in[(41+5j)/100,(46+5j)/100]\): discard boxes with \(\sup\beta<\inf x\),
+enclose the diagonals and minors of the first row, intersect the transformed
+coefficients of the second row with \([-1,1]\), test the second row, and
+bisect unrejected boxes on the widest coordinate. Every branch ends in a
+rejection; the counts per slab are tabulated in \cite[Section~6]{HHKK}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{s05:thm-plateau}]
+If \((t/r)^d\le1/2500\), Lemma~\ref{s05:lem-deletion} produces vector profiles at
+cap \(C_1\) with the coefficients \eqref{s05:eq-table}. Lemmas~\ref{s05:lem-schur}
+and~\ref{s05:lem-x} place their parameters in the domain of
+Proposition~\ref{s05:prop-matrix}, and the compression argument shows that
+both sets of minors are nonnegative. This contradicts the proposition.
+\end{proof}
+
+\begin{leanremark}\raggedright
+The compression bound from a pointwise cap is
+\lean{PlateauAnalyticCompression.compressionBound_of_boundary_cap}
+(with the minors in \lean{PlateauAnalyticCompression.necessary_of_boundary_cap}).
+The finite exclusion is
+\lean{Certificates.PlateauMatrixCertificate.compression_impossible}
+(file \lean{Certificates/PlateauMatrix.lean}). The Lean certificate is
+\emph{not} the paper's tree. It combines the interval minor tests with
+rational quadratic witnesses: an integer triple \(h\) for which Lean checks
+\(\|P_{\le3}(Vh)\|^2>C^2\|h\|^2\) throughout a box, which contradicts the
+compression bound directly. The tree has \(18{,}382\) nodes and \(9{,}196\)
+leaves over the same ten slabs; \(5{,}076\) leaves use witnesses, the maximum
+depth is \(26\), and the interval scale is \(2^{32}\). The assembled exclusion
+of the constructed profiles is \lean{PlateauProfileExclusion.Profiles.impossible},
+and the theorem itself is
+\lean{PlateauActualKnots.plateau_bound}. Its hypotheses are actual
+maximum-term statements and actual maximum-modulus bounds for an entire \(f\);
+other ties at the same radii are allowed.
+\end{leanremark}
+
+\subsection{Consequence: a plateau-length bound for increasing gaps}\label{s05:sub-length}
+
+The theorem is used in reversed form. Let \(n_k\) be the exposed indices of
+\(f\) and \(r_k\) the radii at which \(n_k\) and \(n_{k+1}\) tie, and write
+\(d_k=n_{k+1}-n_k\) in this subsection.
+
+\begin{corollary}\label{s05:cor-length}
+Suppose that the normalized norms at all \(r_k\) are at most some
+\(C<C_0\). If \(d_k<d_{k+1}\), then
+\[
+d_{k+1}\bigl(\log r_{k+2}-\log r_{k+1}\bigr)<\log2500 .
+\]
+Consequently, if the knot radii tend to infinity and the gaps are eventually
+strictly increasing, then \(\sum_k1/d_k=\infty\).
+\end{corollary}
+
+\begin{proof}
+Put \(t=r_k<r=r_{k+1}<s=r_{k+2}\), \(N=n_k\), \(P=d_k<D=d_{k+1}\). Then \(N\) and
+\(N+P\) are maximal at \(t\), \(N+P\) and \(N+P+D\) at \(r\), and \(N+P+D\) at
+\(s\). For large \(m\) the Taylor polynomial \(p_m\) of degree \(m\) has the
+same maximal indices at the three radii, and its normalized norms at \(t\) and
+\(r\) converge to those of \(f\), so they are at most \(C_0\) for large \(m\)
+by the strict cap. The reversed polynomial \(p_m^*(z)=z^mp_m(1/z)\) has
+coefficients \(a_{m-n}\), and \(\mu(p_m^*,1/\rho)=\rho^{-m}\mu(p_m,\rho)\),
+\(M(p_m^*,1/\rho)=\rho^{-m}M(p_m,\rho)\); an index \(n\) maximal for \(p_m\) at
+\(\rho\) becomes \(m-n\) maximal for \(p_m^*\) at \(1/\rho\). Apply
+Theorem~\ref{s05:thm-plateau} to \(p_m^*\) with radii \(1/s<1/r<1/t\), base index
+\(m-N-P-D\), gaps \(d=D\) and \(E=P<D\). Its hypotheses are exactly the maximality
+statements above, with caps at \(1/r\) and \(1/t\). It gives \((r/s)^D>1/2500\),
+which is the displayed inequality. If \(d_k<d_{k+1}\) for all \(k\ge K\), then
+\(\log r_{j+1}-\log r_j<\log2500/d_j\) for \(j>K\). Summing, \(\log r_j\to\infty\)
+forces \(\sum1/d_j=\infty\).
+\end{proof}
+
+\begin{leanremark}\raggedright
+The Taylor truncation and reversal are \lean{MixedTaylorTruncation.lean} and
+\lean{MixedPolynomialReflection.lean}. The reversed bound is
+\lean{MixedPlateauLength.reversed_plateau_bound}, the knot form is
+\lean{MixedPlateauLength.knot_length_bound}, and the divergence of
+\(\sum1/d_k\) is \lean{MixedPlateauLength.reciprocal_nonsummable} (via
+\lean{IncreasingGapReduction.reciprocal_nonsummable_of_length_bound}).
+\end{leanremark}
+
+% ---------------------------------------------------------------------------
+\section{Two-sided tests for increasing gaps}\label{s05:mix}
+
+We next treat the two-sided Fourier test used at an interior knot of a long
+block of increasing gaps \cite[Section~7]{HHKK}. To keep this section
+self-contained we recall the test. Let \(n_k\) be the exposed indices,
+\(\tau_k\) the logarithms of the double-tie radii, \(d_k=n_k-n_{k-1}\) and
+\(\Delta_k=\tau_{k+1}-\tau_k\), as in the reduction for arbitrary entire
+functions. At the knot \(k\) let \(H_k(\theta)\) be the circle function at radius
+\(e^{\tau_k}\) divided by the lower tied term, so \(H_k=\sum_jh_k(j)e^{ij\theta}\)
+with \(h_k(0)=1\) and \(h_k(d_k)=A_k\), \(|A_k|=1\). Put
+\(z_k=A_ke^{id_k\theta}\), \(x_k=e^{-d_{k-1}\Delta_{k-1}}\) and
+\(y_k=e^{-d_{k+1}\Delta_k}\). The test polynomial and its known pairing are
+\begin{align*}
+T_k&=\tfrac13z_k^{-1}(1+z_k)^3+\tfrac13x_k(z_{k-1}^{-1}-z_{k-1})
++\tfrac13y_kz_k(z_{k+1}-z_{k+1}^{-1}),\\
+N_k&=2+\tfrac13(x_k^2+y_k^2).
+\end{align*}
+Pairing \(H_k\) with \(T_k\), the four coefficients with known values
+(\(h_k(0)=1\), \(h_k(d_k)=A_k\), \(h_k(-d_{k-1})=x_k\overline{A_{k-1}}\) and
+\(h_k(d_k+d_{k+1})=y_kA_kA_{k+1}\), by coefficient transport) contribute \(N_k\).
+The remaining four terms cancel in pairs between consecutive knots in the
+reduction. The local requirement is a lower bound for \(N_k\) in terms of
+\(\|T_k\|_1=\langle|T_k|\rangle\).
+
+Write \(P=d_{k-1}\), \(D=d_k\), \(R=d_{k+1}\). Writing \(z_{k-1}=Be^{iP\theta}\),
+\(z_{k+1}=Ce^{iR\theta}\) with \(|B|=|C|=1\), the test is the explicit
+eight-term trigonometric polynomial
+\begin{equation}\label{s05:eq-T}
+T(\theta)=\tfrac13\bar Ae^{-iD\theta}+1+Ae^{iD\theta}+\tfrac13A^2e^{2iD\theta}
++\tfrac x3\bigl(\bar Be^{-iP\theta}-Be^{iP\theta}\bigr)
++\tfrac y3\bigl(ACe^{i(D+R)\theta}-A\bar Ce^{i(D-R)\theta}\bigr),
+\end{equation}
+which depends only on \(P,D,R,x,y,A,B,C\). We state the comparison in this form.
+
+\begin{lemma}[{\cite[Lemma~7.1]{HHKK}}]\label{s05:lem-mix}
+Let \(0<P<D<R\) be integers, \(x,y\ge0\) with \(x^2+y^2\le1\), and
+\(|A|=|B|=|C|=1\). Let \(T\) be \eqref{s05:eq-T} and \(N=2+(x^2+y^2)/3\).
+\begin{enumerate}
+\item If the residues \(P,-P,R,-R\bmod D\) are distinct and nonzero, then
+\(N>\frac{43}{25}\|T\|_1\).
+\item If \(P+R=2D\) and \(D/\gcd(D,P)\ge2048\), then \(N\ge\frac{12}{7}\|T\|_1\)
+(strictly, with margin \(3/1000-\frac{12}7\cdot\frac{\pi}{2048}>0\)).
+\end{enumerate}
+\end{lemma}
+
+At an actual double knot with normalized norm at most \(C_0\) (more generally
+at most \(\sqrt3\)), the hypothesis \(x^2+y^2\le1\) holds. Indeed Bessel's
+inequality for \(H_k\) on the four frequencies \(-d_{k-1},0,d_k,d_k+d_{k+1}\) gives
+\(2+x_k^2+y_k^2\le C_0^2<3\).
+
+\begin{leanremark}\raggedright
+The test is \lean{MixedTest.test} (frequencies and weights in
+\lean{MixedTest.lean}), and its actual pairing at knots is
+\lean{MixedTest.actual_pairing}. The two cancellation identities are
+\lean{MixedTest.left_cancellation} and \lean{MixedTest.right_cancellation}.
+The bound \(x^2+y^2\le1\) is
+\lean{MixedBlockExclusion.parameters_in_unit_ball} (from
+\lean{MixedBlockExclusion.four_term_energy}). Part~(1) is the proposition
+\lean{MixedSeparatedIntegral.SeparatedIntegralComparison} together with
+\lean{MixedSeparatedIntegral.separated_margin}; part~(2) is the proposition
+\lean{IncreasingGapReduction.ArithmeticTestComparison}, stated with
+\(\le\) and the hypothesis \(2048\le D/\gcd(D,P)\).
+\end{leanremark}
+
+\subsection{Separated residues}\label{s05:sub-separated}
+
+Put \(S=x^2+y^2\) and \(P_0(z)=z^{-1}(1+z)^3/3\).
+
+\begin{lemma}[Fiber reduction]\label{s05:lem-fiber}
+In case (1) of Lemma~\ref{s05:lem-mix},
+\[
+\|T\|_1\le I(S):=\int_0^{2\pi}\sqrt{|P_0(e^{i\theta})|^2+2S/9}\ \frac{\dd\theta}{2\pi}.
+\]
+\end{lemma}
+
+\begin{proof}
+Average over the shifts \(\theta\mapsto\theta+2\pi m/D\), \(m\in\Z/D\). They fix
+\(z=Ae^{iD\theta}\), and the first four terms of \eqref{s05:eq-T} equal
+\(P_0(z)\). The other four terms have frequencies \(-P,P,D+R,D-R\), whose
+residues \(-P,P,R,-R\) are distinct and nonzero. On the fiber they are
+therefore multiples of four distinct nontrivial characters of \(\Z/D\), with
+coefficients of moduli \(x/3,x/3,y/3,y/3\). By Cauchy--Schwarz and
+orthogonality the fiber mean of \(|T|\) is at most
+\(\sqrt{|P_0(z)|^2+2(x^2+y^2)/9}\). As \(\theta\) runs over a period, \(z\) covers
+the circle uniformly.
+\end{proof}
+
+\begin{lemma}[{\cite[Section~7]{HHKK}}]\label{s05:lem-IS}
+For \(0\le S\le1\), \(\frac{43}{25}I(S)<2+S/3\).
+\end{lemma}
+
+\begin{proof}[Proof as in \cite{HHKK}]
+Split \([0,1]\) into the \(256\) bins \([j/256,(j+1)/256]\). It suffices to show
+\(2+j/768-\frac{43}{25}I((j+1)/256)>0\), since \(I\) is increasing. For
+\(z=(1+it)/(1-it)\) and \(-\bar z\), \(0\le t\le1\), the squared moduli of
+\(P_0\) are \(64/(9(1+t^2)^3)\) and \(64t^6/(9(1+t^2)^3)\). Hence \(I(S)\) is
+\(1/\pi\) times the integral over \([0,1]\) of the sum of the two roots, each
+with \(2S/9\) added under the root, times \(2/(1+t^2)\). Each root is
+\(1\)-Lipschitz in \(|P_0|\) and bounded by \(19/6\), the angular derivative of
+\(P_0\) has modulus at most \(2\), \(2/(1+t^2)\le2\), and
+\(|(2/(1+t^2))'|\le3\). So the integrand is \(124/3\)-Lipschitz. The midpoint
+rule at the \(4096\) points \((j+1/2)/4096\), with upward roots at scale \(2^{32}\),
+the Lipschitz allowance \((124/3)/(4\cdot4096)\), and a lower bound for \(\pi\)
+from Machin's identity, gives a lower margin exceeding \(0.0051476\) in all
+\(256\) bins.
+\end{proof}
+
+\begin{proof}[Proof checked in Lean]
+The Lean proof uses a different quadrature. For a rational \(q\ge0\) with
+\(q^2\ge2S/9\), \(I(S)\) is at most the circle mean of the Euclidean norm of
+the two-component polynomial \((zP_0(z),\,q)\), by monotonicity of the root.
+To this mean apply the angular quadrature rule of
+Proposition~\ref{s06:prop-grid} with \(J=64\) nodes. Shift the
+first component back by one degree, so its frequencies are \(-1,0,1,2\) with
+coefficients \(1/3,1,1,1/3\). The fourth-moment energy is
+\(\frac19+0+1+\frac{16}9=\frac{26}9\le(17/10)^2\), and the second component
+contributes nothing. So the mean is at most the average of the \(64\) sample
+norms plus \(\frac{(44/(7\cdot64))^2}{12}\cdot\frac{17}{10}\). In each of the
+\(256\) bins a rational \(q\) with \(q^2\ge2(j+1)/(256\cdot9)\) and rational
+upper bounds for the sample norms are checked to give
+\(\frac{43}{25}\cdot(\text{upper bound})<2+j/768\). The least rational margin
+recorded by the generator is about \(0.00418\).
+\end{proof}
+
+\begin{leanremark}\raggedright
+The fiber bound is \lean{MixedSeparatedFiber.fiber_mean_le} and
+\lean{MixedSeparatedIntegral.l1_test_le_integralBound}. The reduction to a
+Euclidean norm with a rational \(q\) is
+\lean{MixedEuclideanQuadrature.integralBound_le_value}; the bin soundness
+theorem is \lean{MixedSeparatedCertificate.comparison_of_bins} (file
+\lean{MixedSeparatedCertificateSound.lean}). The kernel checks all \(256\) bins
+in \lean{MixedSeparatedCertificateBlock00.lean} through
+\lean{MixedSeparatedCertificateBlock15.lean}, and the
+unconditional result is
+\lean{MixedSeparatedCertificate.separated_integral_comparison}. This
+\(64\)-point Euclidean quadrature replaces the paper's \(4096\)-point
+Lipschitz midpoint rule.
+\end{leanremark}
+
+\subsection{Arithmetic residues}\label{s05:sub-arith}
+
+Now assume \(P+R=2D\). Write \(z=Ae^{iD\theta}\) and \(w=Be^{iP\theta}\). Since
+\(D+R=3D-P\) and \(D-R=P-D\), \eqref{s05:eq-T} becomes
+\begin{equation}\label{s05:eq-Tzw}
+T=\mathcal T(z,w):=P_0(z)+\tfrac13x(w^{-1}-w)+\tfrac13\bigl(\gamma z^3w^{-1}-\bar\gamma z^{-1}w\bigr),
+\qquad \gamma=yBC\bar A^2,\ |\gamma|=y .
+\end{equation}
+Let \(D_0(x,\gamma)=\langle|\mathcal T(z,w)|\rangle_{z,w}\) be the mean over the
+torus \(|z|=|w|=1\). It is convex in \((x,\Re\gamma,\Im\gamma)\), being a mean
+of moduli of functions affine in these parameters. It is invariant under
+\(\gamma\mapsto\bar\gamma\) (substitute \(z\mapsto\bar z\), \(w\mapsto\bar w\)).
+
+\begin{lemma}[Polygon comparison]\label{s05:lem-polygon}
+Let \(g=\gcd(D,P)\) and \(N=D/g\). Then \(\|T\|_1\le D_0(x,\gamma)+\pi/N\).
+\end{lemma}
+
+\begin{proof}
+Substituting \(\theta\mapsto\theta/g\) reduces to the coprime pair \(D/g,P/g\).
+For fixed \(z\), the angles with \(Ae^{iN\theta}=z\) form a coset
+\(\theta_0+2\pi m/N\), \(m\in\Z/N\). Along it,
+\(w=Be^{i(P/g)\theta_0}e^{2\pi i(P/g)m/N}\) runs over a rotated regular
+\(N\)-gon, because \(P/g\) is invertible modulo \(N\). Hence \(\|T\|_1\) is the
+mean over \(z\) of the polygon means of \(\phi\mapsto|\mathcal T(z,e^{i\phi})|\).
+This function is Lipschitz with constant at most \(2(x+|\gamma|)/3<1\). Hence
+each polygon mean exceeds the continuous mean over \(\phi\) by at most the
+average of the Lipschitz bound over intervals of length \(2\pi/N\) centered at
+the polygon points, which is \(\pi/(2N)\). A fortiori it exceeds it by at most
+\(\pi/N\). Averaging over \(z\) gives the claim.
+\end{proof}
+
+\begin{lemma}[{\cite[Section~7]{HHKK}}]\label{s05:lem-ball}
+For \(x\ge0\) and \(x^2+|\gamma|^2\le1\),
+\[
+2+\frac{x^2+|\gamma|^2}{3}-\frac{12}{7}D_0(x,\gamma)\ \ge\ \frac{3}{1000}.
+\]
+\end{lemma}
+
+\begin{proof}
+By the symmetry \(\gamma\mapsto\bar\gamma\) we may take \(\Im\gamma\ge0\). Cover
+the half-ball by the cubes of side \(1/5\) in
+\([0,1]\times[-1,1]\times[0,1]\) (coordinates \(x,\Re\gamma,\Im\gamma\)) whose
+nearest point to the origin has squared distance at most one. There are
+\(192\) such cubes with \(333\) distinct vertices. On a cube, convexity of
+\(D_0\) bounds it by its multilinear interpolant of the vertex values. The
+quadratic \((x^2+|\gamma|^2)/3\) exceeds its own multilinear interpolant by at
+most \(3\cdot(1/5)^2/12=1/100\) (each coordinate square loses at most
+\(w^2/4\) with \(w=1/5\), divided by \(3\)). Therefore it suffices that the margin
+is at least \(13/1000\) at each of the \(333\) vertices.
+
+At a vertex, bound \(D_0\) by the mean of \(|\mathcal T|\) on the rectangular
+equiangular mesh of \(128\times64\) points (including \(z=w=1\)) plus
+\[
+\frac{10}{3}\left(\frac{(8+10|\gamma|)/3}{128^2}+\frac{2(x+|\gamma|)/3}{64^2}\right).
+\]
+This follows from the linear interpolation remainder: on an angular step of
+length \(h\), interpolating between the endpoints costs at most
+\(h^2\sup|\mathcal T''|/12\) in the mean. With \(h=2\pi/N\) and \(\pi^2<10\) this is at
+most \(\frac{10}{3}\sup|\mathcal T''|/N^2\). The two second-derivative bounds are
+sums of coefficient moduli times squared frequencies: in \(z\),
+\(\frac13+1+\frac43+\frac{9|\gamma|}3+\frac{|\gamma|}3=\frac{8+10|\gamma|}{3}\); in
+\(w\), \(\frac{2x}3+\frac{2|\gamma|}3\). Howe et al.\ enclose the sampled moduli
+using roots of unity to within \(2^{-30}\) and report a least vertex lower
+bound greater than \(0.0133108\), which exceeds \(13/1000\).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{s05:lem-mix}(2)]
+The parameter \((x,\Re\gamma,\Im\gamma)\) lies in the half-ball, since \(|\gamma|=y\).
+By Lemmas~\ref{s05:lem-polygon} and~\ref{s05:lem-ball} with \(N\ge2048\),
+\[
+\tfrac{12}{7}\|T\|_1\le\tfrac{12}{7}D_0+\tfrac{12}{7}\cdot\tfrac{\pi}{2048}
+\le N-\tfrac{3}{1000}+\tfrac{12}{7}\cdot\tfrac{63}{40960}<N,
+\]
+using \(\pi/2048\le63/40960\) and \(\frac{12}{7}\cdot\frac{63}{40960}=\frac{27}{10240}<\frac{3}{1000}\).
+\end{proof}
+
+\begin{leanremark}\raggedright
+The identity \eqref{s05:eq-Tzw} is
+\lean{MixedArithmeticPolynomial.test_identity}; the torus mean, its
+continuity and convexity are in \lean{MixedArithmeticMean.lean}
+(\lean{MixedArithmeticMean.value_convex}); the conjugation symmetry is
+\lean{MixedArithmeticSymmetry.margin_reflect}. The polygon comparison is
+\lean{MixedArithmeticLipschitz.polygon_upper} (from
+\lean{MixedPolygonQuadrature.rotated_grid_upper}), the coprime fiber and
+the gcd reduction are \lean{MixedArithmeticFiber.coprime_integral_upper} and
+\lean{MixedArithmeticIntegral.gcd_integral_upper}, and the actual test
+integral is \lean{MixedArithmeticIntegral.test_integral_upper}. \emph{Deviation:}
+Lean proves the polygon error \(\pi/N\) with Lipschitz constant \(1\), not the
+paper's \(\pi/(2N)\). At order \(N\ge2048\) this is absorbed by the \(3/1000\)
+margin (\lean{MixedArithmeticComparisonCore.order_error}:
+\(\pi/N\le63/40960\)). The cube interpolation with exact loss \(1/100\) is
+\lean{MixedArithmeticInterpolation.cube_margin_lower}, and the cover is
+\lean{MixedArithmeticCubeCover.covered}. The mesh bound is
+\lean{MixedArithmeticQuadrature.mean_le_mesh}. The \(333\) vertex certificates
+(margin at least \(13/1000\) each) are
+\lean{Certificates.MixedArithmeticData.vertex_margin_checked}, with the
+cube-to-vertex map checked by \lean{Certificates.MixedArithmeticData.corners_checked};
+\lean{Certificates.MixedArithmeticData.ball_margin} is Lemma~\ref{s05:lem-ball}.
+The final transfer is
+\lean{MixedArithmeticComparisonCore.comparison_of_ball_margin}, giving
+\lean{MixedArithmeticComparison.arithmetic_test_comparison}.
+\end{leanremark}
+
+\subsection{Use in the increasing-gap argument}\label{s05:sub-use}
+
+On a block of increasing gaps whose successive ratios are at most
+\(1+10^{-4}\), only the two cases of Lemma~\ref{s05:lem-mix} occur.
+
+\begin{lemma}[Residue dichotomy]\label{s05:lem-dichotomy}
+Let \(0<P<D<R\) with \(10000D\le10001P\) and \(10000R\le10001D\). Then either
+\(P,-P,R,-R\bmod D\) are distinct and nonzero, or \(P+R=2D\) and
+\(D/\gcd(D,P)\ge10001\).
+\end{lemma}
+
+\begin{proof}
+The residues have representatives \(P,\ D-P,\ R-D,\ 2D-R\) in \((0,D)\), using
+\(D<R<2D\). By the ratio bounds, \(P>D/2\) and \(2D-R>D/2\), while
+\(D-P\le D/10001\) and \(R-D\le D/10000\) are below \(D/2\). So a coincidence
+can only be \(P=2D-R\) or \(D-P=R-D\), and both mean \(P+R=2D\). In that case
+\(\gcd(D,P)\) divides \(D-P>0\), so \(\gcd(D,P)\le D-P\le D/10001\).
+\end{proof}
+
+Thus at every interior knot of such a block the local inequality
+\(\frac{12}{7}\|T_k\|_1\le N_k\) holds at cap \(C_0\) (in the separated case
+since \(43/25>12/7\)). The telescoping of the cancelled terms over \(224\) knots
+then yields the contradiction described in the reduction for arbitrary entire
+functions. Combined with Corollary~\ref{s05:cor-length}, which supplies the
+divergence of \(\sum1/d_k\) and hence such blocks, this excludes eventually
+strictly increasing gaps.
+
+\begin{leanremark}\raggedright
+The dichotomy is \lean{MixedGapResidues.dichotomy} (with
+\lean{MixedGapResidues.large_relative_order}). The knotwise inequality is
+\lean{IncreasingGapReduction.mixed_knot_margin}, the \(224\)-knot
+telescoping is \lean{MixedTelescoping.impossible_224} and
+\lean{MixedBlockExclusion.impossible_224_actual}, and the exclusion of
+increasing gaps is \lean{IncreasingGapReduction.increasing_impossible}. The
+strengthened assembly, in which the separated comparison and the length bound
+are no longer hypotheses, is
+\lean{MixedGapReductionVerified.bilateral_of_gap_comparisons}. In the
+final theorem its remaining hypothesis \lean{ArithmeticTestComparison} is
+discharged by \lean{MixedArithmeticComparison.arithmetic_test_comparison}.
+\end{leanremark}

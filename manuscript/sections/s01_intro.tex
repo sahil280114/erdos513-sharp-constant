@@ -1,0 +1,95 @@
+\section{Introduction}\label{s01:intro}
+
+\subsection{The problem}
+Let \(f(z)=\sum_{n\ge0}a_nz^n\) be a transcendental entire function. Its \emph{maximum term}
+and \emph{maximum modulus} on the circle of radius \(r>0\) are
+\[
+\mu(r,f)=\max_{n\ge0}|a_n|r^n,\qquad M(r,f)=\max_{|z|=r}|f(z)|.
+\]
+Cauchy's estimate gives \(\mu(r,f)\le M(r,f)\), so the ratio \(\mu/M\) lies in \((0,1]\).
+For a polynomial of degree \(d\) the leading term dominates and the ratio tends to~\(1\), but
+for a transcendental function infinitely many terms compete and the ratio is forced below~\(1\)
+along a sequence of radii. Erd\H{o}s asked for the exact value of
+\[
+B=\sup_f\ \liminf_{r\to\infty}\frac{\mu(r,f)}{M(r,f)},
+\]
+the supremum over all transcendental entire functions \cite{EP513}. Clunie and Hayman obtained
+early bounds \cite{ClunieHayman}, and a theta-series family studied by He and Tang
+\cite{HeTang} gives good lower bounds.
+
+\subsection{The theorem}
+Howe, Huffman, Kohlmeyer and Kruer determined \(B\) \cite{HHKK}.
+
+\begin{theorem}[Howe--Huffman--Kohlmeyer--Kruer]\label{s01:main}
+Within the parameter box of Section~\ref{s02:problem}, the critical equations of the
+theta minimax have exactly one solution \((q,t,y)\). Its circle norm \(A\) satisfies
+\[
+1.70917142<A<1.70917143,
+\]
+and
+\[
+B=\frac1A\approx0.5850788196745.
+\]
+Moreover the corresponding theta entire function is transcendental and attains the supremum:
+\(\liminf_{r\to\infty}\mu(r,f)/M(r,f)=1/A\).
+\end{theorem}
+
+The constant, the extremal family and the strategy of the proof are theirs; this manuscript
+claims none of them. We follow their argument closely and cite it section by section.
+
+\subsection{What this manuscript adds}
+\begin{enumerate}
+\item \textbf{A correction.} In the exclusion of a strict local maximum of the gaps, the
+residue classification of \cite[Section~9.2]{HHKK} treats the same-sign relation \(u+2v=0\)
+as an arithmetic-progression case. It is not one in general: in \(\Z/13\Z\) the residues
+\(0,1,6\) satisfy \(1+2\cdot6=13\equiv0\), yet no element of \(\{0,1,6\}\) is the midpoint of
+the other two, and the peak gaps \((12,13,6)\) realize this configuration. We give the
+counterexample, a replacement argument that routes the case to the sparse cyclic estimate,
+and a machine check of both (Section~\ref{s07:anchor}).
+\item \textbf{A complete formal verification.} Every step of the corrected proof, from the
+definitions of \(\mu\), \(M\) and \(B\) to Theorem~\ref{s01:main}, has been checked in the
+Lean~4 proof assistant \cite{Lean} with the Mathlib library \cite{Mathlib}. The formal
+statement is the proposition \lean{Erdos513.Target.SharpMaximumTermTheorem}, and it is proved
+by the theorem \lean{Erdos513.sharpMaximumTermTheorem}, which depends only on the axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. All finite computations,
+including \(28{,}578\) corner certificates for the local exclusions, are evaluated by
+Lean's kernel; no external computation is trusted (Sections~\ref{s11:anchor}
+and~\ref{s12:anchor}).
+\item \textbf{A more detailed exposition.} The original paper is very compressed. We expand
+the arguments into statements and proofs, and where the verified argument differs from the
+printed one (for example in the two-edge cyclic estimate and the weighted tail bound) we
+present the verified version and say so.
+\end{enumerate}
+
+\subsection{Outline of the proof}
+The lower bound \(B\ge1/A\) comes from the theta family (Section~\ref{s03:lower}): the
+critical parameters exist and are unique, the circle norm is enclosed by exact arithmetic,
+and the theta function realizes \(\liminf\mu/M=1/A\).
+
+The upper bound \(B\le1/A\) is proved by contradiction (Section~\ref{s04:reduction}). Suppose
+some \(f\) satisfies \(M(r,f)\le C\mu(r,f)\) for all large \(r\) with \(C<A\). At the radii
+where two terms of the series tie for the maximum, the \emph{knots}, the indices of the
+dominant term jump, and the jumps form a sequence of \emph{gaps}. Coefficient transport
+between three consecutive knots, paired with Fourier test functions under the cap
+\(C\), forbids three local gap patterns:
+\begin{itemize}
+\item a strict peak, small--large--small (Section~\ref{s07:anchor});
+\item two equal gaps followed by a smaller one (Section~\ref{s08:anchor});
+\item a gap followed by a larger equal pair, which reduces to the previous case by
+reversing the polynomial (Section~\ref{s08:anchor}).
+\end{itemize}
+The comparisons behind these exclusions are reduced to finitely many parameter boxes and
+checked with exact arithmetic (Section~\ref{s06:duality}, and the certificates of
+Section~\ref{s11:anchor}). With these patterns excluded, the gap sequence eventually becomes
+non-decreasing; a plateau argument and two-sided tests for increasing gaps
+(Section~\ref{s05:plateau}) leave only arithmetic, bilateral configurations. For those, a
+localization on arithmetic windows (Section~\ref{s09:sec}) and a sharp spectral comparison
+(Section~\ref{s10:sec}) show that the cap must be at least \(A\), a contradiction.
+
+\subsection{Credits}
+The mathematics of Theorem~\ref{s01:main} is due to W.~Howe, G.~Huffman, J.~Kohlmeyer and
+L.~Kruer \cite{HHKK}, whose paper is distributed under CC~BY~4.0 and discloses AI assistance.
+The Lean foundations and interval arithmetic reused in the formalization are due to
+T.~S.~Tomar \cite{Tomar}. The correction of Section~9.2, the formalization and this exposition
+were prepared by the author with the assistance of AI tools (ChatGPT and Claude). The
+correction has not been reviewed by the original authors.

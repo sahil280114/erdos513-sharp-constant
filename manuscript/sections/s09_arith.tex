@@ -1,0 +1,816 @@
+% Group D: Section "Localization on arithmetic windows"
+% Source: correction/main_corrected.tex, Section 11 (= HHKK, Section 11).
+\providecommand{\dRe}{\operatorname{Re}}
+\providecommand{\dIm}{\operatorname{Im}}
+
+\section{Localization on arithmetic windows}\label{s09:sec}
+
+This section and the next treat the last branch of the reduction for arbitrary entire
+functions: the case in which the exposed gaps are eventually constant. Following
+\cite[Sections 11 and 12]{HHKK}, the argument has two halves. In the present section a
+long run of equal exposed gaps is converted into a \emph{bilateral model}, an
+infinite sequence of complex curvatures whose profiles all obey the norm cap. Then a
+chain of exact finite comparisons localizes every curvature in the small disk
+\[
+|w_j-c_*|\le \tfrac1{40},\qquad c_*=\frac{-191206+204897\,i}{10^6}.
+\]
+The next section, on the sharp arithmetic comparison, shows that a localized
+bilateral model cannot have cap below $A_*$. The theorem, the constants, the angular
+row tables and all the comparisons below are due to Howe, Huffman, Kohlmeyer and
+Kruer \cite{HHKK}. The correction of the residue classification in Section~9.2 of
+\cite{HHKK} does not touch this part of the proof. Where the Lean proof uses a
+different but verified argument, or a different finite certificate, we say so.
+
+\subsection{Conventions}\label{s09:conv}
+
+Throughout, $T_n=n(n+1)/2$ for $n\in\Z$, $J_n=2n+1$, and
+\[
+C_0=\frac{85459}{50000},\qquad C_1=\frac{171}{100},\qquad
+\chi(t)=\frac{1-t^2+2it}{1+t^2}\quad(t\in\R).
+\]
+Thus $|\chi(t)|=1$ and $\chi(t)=e^{2i\arctan t}$. By the norm enclosure of the theta
+minimum, $A_*<C_0<C_1$ and $C_1^2<3$.
+
+A \emph{curvature sequence} is a map $w\colon\Z\to\C$, $j\mapsto w_j$. For $j\in\Z$ and
+$n\ge0$ put
+\begin{equation}\label{s09:eq:products}
+P_j^+(n)=\prod_{r=0}^{n-1}w_{j+r}^{\,n-r},\qquad
+P_j^-(n)=\prod_{r=0}^{n-1}w_{j-1-r}^{\,n-r}.
+\end{equation}
+Both are products of $T_n$ curvatures; $P^\pm_j(0)=1$, $P_j^+(1)=w_j$, $P_j^-(1)=w_{j-1}$.
+The \emph{half-angle profile} at knot $j$ is
+\begin{equation}\label{s09:eq:profile}
+H_j(x)=\sum_{n\ge0}\Bigl(e^{iJ_nx}P_j^+(n)+e^{-iJ_nx}P_j^-(n)\Bigr)
+=2\cos x+\sum_{n\ge1}\Bigl(e^{iJ_nx}P_j^+(n)+e^{-iJ_nx}P_j^-(n)\Bigr),
+\end{equation}
+and the \emph{Laurent profile} is
+\begin{equation}\label{s09:eq:laurent}
+\Phi_j(z)=\sum_{m\in\Z}c_j(m)z^m,\qquad
+c_j(0)=c_j(1)=1,\quad c_j(n+1)=P_j^+(n),\quad c_j(-n)=P_j^-(n)\quad(n\ge1).
+\end{equation}
+One checks termwise that $H_j(x)=e^{-ix}\Phi_j(e^{2ix})$, so
+$\sup_x|H_j(x)|=\sup_{|z|=1}|\Phi_j(z)|$. We write $\|\cdot\|$ for either supremum. The
+two \emph{tied} coefficients of $\Phi_j$ are those at degrees $0,1$; the first
+\emph{exterior} coefficients are $c_j(-1)=w_{j-1}$ and $c_j(2)=w_j$.
+
+\begin{remark}\label{s09:rem:index}
+In \cite[Section 11]{HHKK} the Laurent profile at the knot between exposed indices $j$
+and $j+1$ is written $H_j(z)=\sum_n b_j(n)z^n$, with
+$b_j(-n)=\prod_{r<n}w_{j-r}^{n-r}$ and $b_j(n+1)=\prod_{r<n}w_{j+1+r}^{n-r}$. Thus
+their $b_j(n)$ is our $c_{j+1}(n)$ and their $H_j$ is our $\Phi_{j+1}$. We use the shifted
+index because it is the one used in \cite[Section 12]{HHKK} and in the Lean
+development, where $H_j(x)$ is \lean{CurvatureProfiles.profile w j x}.
+\end{remark}
+
+\begin{definition}\label{s09:def:model}
+Let $0<R_0<1$ and $C>0$. A \emph{bilateral model with radius $R_0$ and cap $C$} is a
+curvature sequence with $|w_j|\le R_0$ and $\|H_j\|\le C$ for all $j\in\Z$.
+\end{definition}
+
+\begin{lemma}\label{s09:lem:basic}
+Let $w$ satisfy $|w_j|\le R<1$ for all $j$. Then $|P_j^\pm(n)|\le R^{T_n}$, the series
+\eqref{s09:eq:profile} and \eqref{s09:eq:laurent} converge absolutely and locally
+uniformly (the latter on $\C\setminus\{0\}$), and
+\[
+\Bigl\|H_j-\sum_{n<N}\bigl(e^{iJ_nx}P_j^+(n)+e^{-iJ_nx}P_j^-(n)\bigr)\Bigr\|
+\le\frac{2R^{T_N}}{1-R^{N+1}} .
+\]
+If moreover $\|H_j\|\le C$, then $2+|w_{j-1}|^2+|w_j|^2\le C^2$.
+\end{lemma}
+
+\begin{proof}
+The first bound is immediate from \eqref{s09:eq:products}. Since $T_{n+1}-T_n=n+1$, the
+tail $\sum_{n\ge N}2R^{T_n}$ is dominated by $2R^{T_N}\sum_{i\ge0}R^{i(N+1)}$. The last
+claim is Parseval's identity for $\Phi_j$ on the unit circle, retaining the four
+coefficients at degrees $-1,0,1,2$.
+\end{proof}
+
+\begin{leanremark}\raggedright
+\lean{CurvatureProfiles.norm_positiveProduct_le}, \lean{CurvatureProfiles.norm_negativeProduct_le},
+\lean{CurvatureProfiles.norm_profile_sub_truncated_le} (with
+\lean{CurvatureProfiles.tailBound}), \lean{CurvatureLaurent.laurent_character} (the
+identity $H_j(x)=e^{-ix}\Phi_j(e^{2ix})$) and
+\lean{CurvatureBesselLimit.four_mode_bound}, in \texttt{CurvatureProfiles.lean},
+\texttt{CurvatureLaurent.lean}, \texttt{CurvatureBesselLimit.lean}.
+\end{leanremark}
+
+\subsection{Bilateral profiles from long arithmetic runs}\label{s09:bilat}
+
+Let $f(z)=\sum a_nz^n$ be entire, with maximum term $\mu(r)$ and maximum modulus $M(r)$. A
+\emph{double knot} at radius $r$ with indices $N<N'$ means that $|a_N|r^N=|a_{N'}|r^{N'}=\mu(r)$.
+An \emph{arithmetic run} of length $L$ with gap $d\ge1$ is a family of radii
+$r_0<\dots<r_{L-1}$ and an index $n$ such that $r_i$ is a double knot with indices
+$n+di$ and $n+d(i+1)$. The coefficients $a_{n+di}$, $0\le i\le L$, are then nonzero, and we
+put, for $1\le i\le L-1$,
+\begin{equation}\label{s09:eq:secondratio}
+w_i=\frac{a_{n+d(i-1)}\,a_{n+d(i+1)}}{a_{n+di}^2}.
+\end{equation}
+
+\begin{lemma}[Second-ratio identities]\label{s09:lem:ratio}
+In an arithmetic run, $|w_i|\le1$. At the knot $r_i$ write the coefficients of the
+indices $n+d(i+m)$ in normalized and gauged form,
+\[
+\gamma_i(m)=\frac{a_{n+d(i+m)}}{a_{n+di}}\Bigl(\frac{a_{n+di}}{a_{n+d(i+1)}}\Bigr)^m .
+\]
+Then $\gamma_i(0)=\gamma_i(1)=1$ and, whenever all indices involved lie in the run,
+$\gamma_i(n'+1)=\prod_{r<n'}w_{i+1+r}^{\,n'-r}$ and $\gamma_i(-n')=\prod_{r<n'}w_{i-r}^{\,n'-r}$.
+Moreover $|\gamma_i(m)|=|a_{n+d(i+m)}|r_i^{dm}/|a_{n+di}|\le1$.
+\end{lemma}
+
+\begin{proof}
+Put $\rho_k=a_{n+d(k+1)}/a_{n+dk}$, so that $\rho_k/\rho_{k-1}=w_k$. Then
+$\gamma_i(m+1)/\gamma_i(m)=\rho_{i+m}/\rho_i=\prod_{s=1}^{m}w_{i+s}$ for $m\ge0$, and
+multiplying these ratios gives the positive formula. The negative formula follows in
+the same way from $\gamma_i(m-1)/\gamma_i(m)=\rho_i/\rho_{i+m-1}$. Since the two tied terms
+at $r_i$ have the same modulus, $|a_{n+di}/a_{n+d(i+1)}|=r_i^d$, which gives the
+displayed modulus; it is at most one because $\mu(r_i)=|a_{n+di}|r_i^{n+di}$ is the maximal
+term. Finally, at $r_{i-1}$ the index $n+di$ is maximal, so
+$|a_{n+d(i+1)}|r_{i-1}^{d}\le|a_{n+di}|$, while $|a_{n+d(i-1)}|=|a_{n+di}|r_{i-1}^{d}$;
+hence $|w_i|\le1$. For a run, $|w_i|=\exp(-d(\log r_i-\log r_{i-1}))$.
+\end{proof}
+
+The identities of Lemma~\ref{s09:lem:ratio} are polynomial in the curvatures and
+therefore pass to limits, including limits in which some curvatures vanish. In our
+index convention $\gamma_i(m)$ is the coefficient $c_{i+1}(m)$ of \eqref{s09:eq:laurent}.
+
+\begin{proposition}[{\cite[Section 11.1]{HHKK}}]\label{s09:prop:extract}
+Let $f$ be entire and $C^2<3$. Suppose that for every $L$ there is an arithmetic run of
+length $L$ (gap $d$, starting index and radii depending on $L$) such that
+$M(r_i)\le C\mu(r_i)$ at every knot of the run. Then there is a bilateral model with
+radius $\sqrt{C^2-2}$ and cap $C$.
+\end{proposition}
+
+\begin{proof}
+\emph{Projection at one knot.} Let $r$ be a double knot with indices $N,N+d$ and
+$M(r)\le C\mu(r)$. Averaging over rotations by $d$-th roots of unity after shifting the
+lower tied frequency to zero,
+\[
+p(\theta)=\frac1d\sum_{s=0}^{d-1}e^{-iN(\theta+2\pi s/d)}f\bigl(re^{i(\theta+2\pi s/d)}\bigr)
+=\sum_{m}a_{N+md}r^{N+md}e^{imd\theta},
+\]
+keeps exactly the residue class of $N$ modulo $d$ and satisfies $\sup|p|\le M(r)$. Dividing
+by the tied term $a_Nr^N$, measuring frequencies in units of $d$ and rotating the angle so
+that the second tied coefficient becomes $1$, we obtain a trigonometric series
+$q(\varphi)=\sum_m\gamma(m)e^{im\varphi}$ with $\gamma(0)=\gamma(1)=1$, $|\gamma(m)|\le1$ and
+$\sup|q|\le C$ (coefficients with $N+md<0$ are zero).
+
+\emph{Recentering and compactness.} Take runs of length $L=2\ell+2$ and index their knots
+so that the central knot is $0$; this gives curvatures $w^{(\ell)}_j$ for $|j|\le\ell$, of
+modulus at most one by Lemma~\ref{s09:lem:ratio}, extended by $0$. The product of countably
+many closed unit disks is compact and metrizable, so a subsequence converges
+coordinatewise to a curvature sequence $w$. For each fixed knot $j$ and frequency $m$, the
+normalized coefficient at that knot eventually belongs to the run, hence equals the
+polynomial of Lemma~\ref{s09:lem:ratio} in the $w^{(\ell)}$, and converges to $c_j(m)$.
+
+\emph{Parseval and the radius.} Parseval for $q$ gives $\sum_m|\gamma(m)|^2\le C^2$ at every
+projected knot; letting $\ell\to\infty$ in the four coefficients at $-1,0,1,2$ yields
+$2+|w_{j-1}|^2+|w_j|^2\le C^2$, so $|w_j|\le\sqrt{C^2-2}<1$.
+
+\emph{The cap.} For every $N$, the Fej\'er mean of $q$ of order $N$ is the convolution of $q$
+with a positive kernel of unit mass, so its supremum is at most $C$. It has finitely many
+coefficients $(1-|m|/(N+1))\gamma(m)$, which converge; hence every Fej\'er mean of
+$\Phi_j$ has norm at most $C$. By Lemma~\ref{s09:lem:basic} the coefficients of $\Phi_j$
+are absolutely summable, so its Fej\'er means converge uniformly to $\Phi_j$ on the unit
+circle, and $\|H_j\|=\|\Phi_j\|\le C$.
+\end{proof}
+
+When a closed constraint has to be tested at a curvature of maximal modulus, the paper
+translates the model toward the supremum and passes to a further limit
+\cite[Section 11.1]{HHKK}. We record this as a lemma.
+
+\begin{lemma}[Attained maximum]\label{s09:lem:max}
+Let $w$ be a bilateral model with radius $R_0$ and cap $C$. There is a bilateral model
+$v$ with radius $R_0$ and cap $C$ such that $v$ lies in the closure of the set of shifts
+$\{w(\cdot+k):k\in\Z\}$ in the product topology and $|v_j|\le|v_0|=\sup_k|w_k|$ for all $j$.
+In particular every closed condition satisfied by all individual curvatures $w_k$ is
+satisfied by all $v_j$.
+\end{lemma}
+
+\begin{proof}
+Choose $k_\ell$ with $|w_{k_\ell}|\to\sup_k|w_k|$ and extract a coordinatewise convergent
+subsequence of the shifts $w(\cdot+k_\ell)$. On $\{|w_j|\le R_0\}$ every truncated profile
+is a polynomial in finitely many coordinates, and by Lemma~\ref{s09:lem:basic} the
+truncation error is uniform; hence each $H_j(x)$ is continuous in the product topology
+and the cap passes to the limit.
+\end{proof}
+
+From now on we work on bilateral models with cap $C\le C_0$, and we use $C_0$ as the
+upper bound unless stated otherwise. The two operations of reflection
+$w\mapsto(w_{-j-1})_j$ and conjugation $w\mapsto(\bar w_j)_j$ preserve the class of
+bilateral models with a given radius and cap: reflection interchanges the two outward
+tails of each profile, and conjugation conjugates every profile and reflects its angle.
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s09:lem:ratio}: \lean{CurvatureCoefficientProducts.positiveProduct_secondRatio}
+and its negative analogue. Proposition~\ref{s09:prop:extract}:
+\lean{LongArithmeticRuns.exists_bilateral_of_arithmetic_runs}, for the actual entire
+function, via \lean{CurvatureCompactLimit.exists_capped_bilateral_limit} and the Fej\'er
+lemmas \lean{Fejer.norm_mean_le}, \lean{Fejer.dualCap_of_tendsto}; the corollary for an
+eventually constant exposed gap is \lean{LongArithmeticRuns.exists_bilateral_of_constant_exposed_gap}.
+Lemma~\ref{s09:lem:max}: \lean{CurvatureMaximum.exists_attained_maximum}. Symmetries:
+\lean{CurvatureReflection.profile_cap_reflect}, \lean{CurvatureConjugate.profile_cap_conjugate}.
+No division by a limiting curvature occurs, and zero curvatures are allowed throughout.
+\end{leanremark}
+
+\subsection{Radial evaluations and virtual radii}\label{s09:virtual}
+
+Adjacent Laurent profiles differ by radial scaling, renormalization at the shared term
+and a rotation.
+
+\begin{lemma}[Adjacent knots]\label{s09:lem:adjacent}
+Let $|w_j|\le R<1$ for all $j$. If $w_j\ne0$ then $\Phi_j(z)=z\,\Phi_{j+1}(w_jz)$ for
+$z\ne0$.
+\end{lemma}
+
+\begin{proof}
+Compare coefficients: the coefficient of $z^{m+1}$ on the right is $c_{j+1}(m)w_j^m$. For
+$m=-1,0,1$ this is $w_j\cdot w_j^{-1}=1$, $1$ and $w_j$, as required. For $m=n\ge1$ and
+$m=-n-1\le-2$ the identities $P_j^+(n+1)=w_j^{n+1}P_{j+1}^+(n)$ and
+$P_{j+1}^-(n+1)=w_j^{n+1}P_j^-(n)$ follow from \eqref{s09:eq:products}.
+\end{proof}
+
+\begin{lemma}[Envelope bound]\label{s09:lem:envelope}
+Let $w$ be a bilateral model with radius $R<1$ and cap $C$. Then for every $j$ and
+every $u\ne0$,
+\[
+|\Phi_j(u)|\le C\,\max_m|c_j(m)|\,|u|^m .
+\]
+\end{lemma}
+
+\begin{proof}
+The moduli $|c_j(m)|$ are log-concave: the ratio $|c_j(m+1)|/|c_j(m)|$ equals
+$|w_j\cdots w_{j+m-1}|$ for $m\ge1$, equals $1$ for $m=0$, and equals
+$|w_{j-1}\cdots w_{j+m}|^{-1}$ for $m\le-1$, and these ratios are nonincreasing in $m$.
+Let $\rho_m$ be the reciprocal of the $m$-th ratio. On the annulus
+$\rho_{m-1}\le|u|\le\rho_m$ the term of degree $m$ is maximal. Iterating
+Lemma~\ref{s09:lem:adjacent} (in either direction), for $|u|=1$ one has
+$|\Phi_j(\rho_mu)|=|c_j(m)|\rho_m^{\,m}\,|\Phi_{j+m}(\zeta u)|$ for a unimodular $\zeta$, so
+$|\Phi_j|\le C|c_j(m)|\rho_m^m$ on $|u|=\rho_m$. The maximum modulus principle applied to $\Phi_j(u)/(c_j(m)u^m)$ on each
+annulus, together with the ties $|c_j(m-1)|\rho_{m-1}^{m-1}=|c_j(m)|\rho_{m-1}^m$, gives the
+claim. If a curvature vanishes, the corresponding spacing has infinite logarithmic
+length: by \eqref{s09:eq:products} all outward coefficients beyond it vanish, the
+profile is a polynomial in $u$ or $u^{-1}$ on that side, and the same argument applies on a
+disk, after inversion if necessary.
+\end{proof}
+
+\paragraph{The reflected average}
+Fix a plateau, that is, an index $j$ and its curvature $w_j$, with $x=|w_j|$. The plateau
+term is degree $1$ of $\Phi_j$ and degree $0$ of $\Phi_{j+1}$. Choose a unit $\xi$ with
+$w_j=x\xi^2$ (any choice if $x=0$). We normalize the left knot at the shared term, gauge
+the nearest exterior terms to the common phase $\xi$, reflect the right knot by
+$z\mapsto z^{-1}$ and average:
+\begin{equation}\label{s09:eq:F}
+\begin{gathered}
+F(z)=\frac12\Bigl(\frac{\Phi_j(\xi^{-1}z)}{\xi^{-1}z}+\Phi_{j+1}(\xi/z)\Bigr)
+=1+\sum_{n\ge1}b_n\bigl(z^{-n}+x^nz^n\bigr),\\
+b_n=\xi^n\,\frac{P_j^-(n-1)+P_{j+1}^+(n-1)}2 .
+\end{gathered}
+\end{equation}
+Here $b_1=\xi$. The identity follows by expanding both profiles with
+\eqref{s09:eq:laurent} and the two relations in the proof of
+Lemma~\ref{s09:lem:adjacent}; it holds even when $x=0$, since no division by $w_j$ is
+needed. The coefficient $b_n$ is $\xi^n$ times the mean of the two \emph{outward
+products} of degree $T_{n-1}$, one on each side of the plateau. Both terms in
+\eqref{s09:eq:F} have norm at most $C$, so $\|F\|\le C$.
+
+When all curvatures have modulus at most $R<1$ we write $b_n=\xi^nR^{T_{n-1}}\alpha_n$, so
+that $|\alpha_n|\le1$ and $\alpha_1=1$. If in addition every curvature lies in the
+annular sector $\{m\le|w|\le R,\ \arg w\text{ between }\arg l_0\text{ and }\arg r_0\}$,
+then each normalized outward product $P/R^{T_{n-1}}$ lies in the \emph{product sector}
+with radii $[(m/R)^{T_{n-1}},1]$ and rays $l_0^{T_{n-1}},r_0^{T_{n-1}}$ (provided its width
+is below $\pi$), and $\alpha_n$ is the mean of two points of that sector. We use the convex
+hull of the product sector for support bounds.
+
+\paragraph{Virtual radii} For $k\ge0$ set $G_k(z)=R^{T_k}F(R^kz)$.
+
+\begin{proposition}[Ordinary virtual circles]\label{s09:prop:virtual}
+Let $w$ be a bilateral model with radius $R$ and cap $C$. Then $\|G_k\|\le C$ for every
+$k\ge0$.
+\end{proposition}
+
+\begin{proof}
+$G_k$ is the average of the two scaled terms of \eqref{s09:eq:F}, and we bound each by
+Lemma~\ref{s09:lem:envelope}. In the left-oriented normalized profile, the term at
+displacement $n\ge1$ on the far side has modulus at most $R^{T_{n-1}}$ at the original
+knot, hence at most $R^{T_k+T_{n-1}-kn}$ after evaluation at radius $R^k$ and scaling.
+The exponent equals $(n-k)(n-k-1)/2$, a nonnegative integer, so the term is at most one.
+The central term and the terms on the opposite side are also at most one. Hence the
+maximal term is at most one and the envelope bound gives $C$. This includes $k=0,1$ when
+an adjacent modulus is zero.
+\end{proof}
+
+For a sector of width less than $\pi$ with unit rays $l,r$, define the linear functional
+\[
+J_{l,r}(v)=\frac{\dRe\bigl((\bar l+\bar r)v\bigr)}{1+\dRe(\bar lr)} .
+\]
+If $v=sl+tr$ with $s,t\ge0$ then $J_{l,r}(v)=s+t\ge|v|$, so $J_{l,r}$ majorizes the modulus
+on the sector, and it is linear.
+
+\begin{proposition}[Corrected virtual circles]\label{s09:prop:corrected}
+Suppose that $m\le|w_j|\le R<1$ for all $j$, that all curvatures lie in a sector with unit
+rays $l_0,r_0$, and that the product sectors of degree up to $T_{k-1}$ have width below
+$\pi$, with rays $l=l_0^{T_{k-1}}$, $r=r_0^{T_{k-1}}$. If $k\ge2$ and $m^{k-1}\ge R^k$, then
+$\|G_k\|\le C\,J_{l,r}(\alpha_k)$.
+\end{proposition}
+
+\begin{proof}
+On the virtual circle the ratio of the far-side term at displacement $i+1$ to that at
+displacement $i$ is a product of $i$ curvatures times $R^{-k}$. It is at least
+$m^i/R^k\ge m^{k-1}/R^k\ge1$ for $i<k$ and at most $R^i/R^k\le1$ for $i\ge k$, so the term at
+displacement $k$ is maximal for each of the two profiles before averaging (a tie at $k+1$
+is allowed). Its scaled modulus is that of the individual normalized outward product,
+$|P|/R^{T_{k-1}}$. Lemma~\ref{s09:lem:envelope} bounds each individual scaled profile by $C$
+times this modulus, hence by $C\,J_{l,r}$ of the product. Averaging and linearity of
+$J_{l,r}$ give the claim.
+\end{proof}
+
+There is also a weaker version used once, at $k=2$ with $R=.32$ and $m=.10$, where
+$m\ge R^2$ fails. There the maximal scaled term on each side is at most
+$\max(R,|w_{j\pm1}|/R)$, and since $|w_{j\pm1}|\ge m$ this is at most $|w_{j\pm1}|/R+.0075$
+(indeed $.32-.10/.32=.0075$). Consequently
+\begin{equation}\label{s09:eq:slack}
+\|G_2\|\le C_0\bigl(J_{l,r}(\alpha_2)+.0075\bigr)
+\end{equation}
+in the single phase sector.
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s09:lem:adjacent}: \lean{CurvatureLaurent.laurent_recurrence}, iterated in
+\lean{CurvatureKnotTransport.laurent_transport}. Lemma~\ref{s09:lem:envelope}:
+\lean{CurvatureRadial.norm_le_annulus}, \lean{CurvatureRadial.norm_le_unit_disk},
+\lean{CurvatureRadial.norm_virtualLeft_le}; the Lean proof proceeds knot by knot with exact
+finite transport. Identity \eqref{s09:eq:F}, including $x=0$:
+\lean{CurvatureSymmetric.symmetric_formula}. Proposition~\ref{s09:prop:virtual}:
+\lean{CurvatureSymmetric.norm_virtualSymmetric_le}. The majorant $J_{l,r}$:
+\lean{ArithmeticSectorSupport.norm_le_linearMajorant}. Proposition~\ref{s09:prop:corrected}:
+\lean{CurvatureCorrectedVirtual.norm_virtualSymmetric_le_corrected}, at every depth with
+$R^k\le m^{k-1}$. The slack $3/400$ in \eqref{s09:eq:slack}:
+\lean{CurvatureVirtualTwo.norm_virtual_two_source_slack}.
+\end{leanremark}
+
+\subsection{Angular rows and the lower expression}\label{s09:rows}
+
+The finite comparisons have a common shape, which we now describe.
+
+\paragraph{Rows and moments} An \emph{angular row} consists of a positive integer
+weight, a group index $g$ and two unit sample points $z,\eta$. The points are given by
+integer parameters through
+\[
+z=\chi(v/2^{18}),
+\]
+with a null parameter representing $-1$, so that all sample points are exact Gaussian
+rationals. Each group $g$ has a virtual depth $k_g$ and is either \emph{ordinary} or
+\emph{corrected}. An ordinary row asserts $\dRe(\bar\eta G_{k}(z))\le C_0$, which holds by
+Proposition~\ref{s09:prop:virtual}. A corrected row at depth $k$ asserts
+\[
+\dRe(\bar\eta G_k(z))-C_0J_{l,r}(\alpha_k)+C_0(1-\epsilon)\le C_0,
+\]
+which holds by Proposition~\ref{s09:prop:corrected} ($\epsilon=0$) or by
+\eqref{s09:eq:slack} ($\epsilon=.0075$). Dividing the weights by their sum, the weighted
+average of the rows of a list is again at most $C_0$. For a group $g$ define the moments
+and the mass
+\[
+M_{g,j}=\sum_{\text{rows in }g}(\text{normalized weight})\,\bar\eta z^j,\qquad
+\sigma_g=\sum_{\text{rows in }g}(\text{normalized weight}).
+\]
+
+\paragraph{Expansion} Substituting \eqref{s09:eq:F} into $G_k$ shows that a group of
+depth $k$ contributes the constant $R^{T_k}\dRe M_{g,0}$, and that the coefficient
+$\alpha_n$ is paired with the factor obtained by summing
+\[
+\xi^nR^{T_{n-1}+T_k}\bigl(R^{-kn}M_{g,-n}+x^nR^{kn}M_{g,n}\bigr)
+\]
+over the groups. The $n=1$ product is $\alpha_1=1$ and contributes the real part of its
+factor. A corrected group adds $C_0(1-\epsilon)\sigma_g$ to the constant and, at $n=k$, adds
+$-C_0\sigma_g(\bar l+\bar r)/(1+\dRe(\bar lr))$ to the pairing factor, after the
+multiplication by $\xi^n$. Write $D_n$ for the total pairing factor of $\alpha_n$.
+
+\paragraph{Supports} For an unknown coefficient in a product sector with radii $[\rho,1]$
+and unit rays $l,r$ (width $<\pi$) define the support in direction $u\in\C$ by
+\[
+\mathcal S_{\rho,l,r}(u)=
+\begin{cases}
+|u|,&u\text{ lies between the rays},\\
+p,&p\ge0\text{ and }u\text{ lies outside},\\
+\rho p,&p<0\text{ and }u\text{ lies outside},
+\end{cases}\qquad p=\max\{\dRe(\bar ul),\dRe(\bar ur)\}.
+\]
+A disk of radius $\rho'$ uses $\rho'|u|$.
+
+\begin{lemma}\label{s09:lem:support}
+$\mathcal S_{\rho,l,r}(u)=\max\{\dRe(\bar uv):v\in K\}$, where $K$ is the annular sector,
+and the maximum is the same over the convex hull of $K$. The function $\mathcal S_{\rho,l,r}$
+is convex and $1$-Lipschitz. Consequently, for an unknown $\alpha$ in the convex hull of
+$K$ and any factor $D$, $\dRe(D\alpha)\ge-\mathcal S_{\rho,l,r}(-\bar D)$.
+\end{lemma}
+
+\begin{proof}
+For fixed $|v|$ the linear functional $\dRe(\bar uv)$ is maximized on the arc either at
+$v$ parallel to $u$ (if $u$ lies between the rays) or at an endpoint ray; then maximize in
+the radius, which gives the outer radius if the value is nonnegative and the inner one
+otherwise. A support function of a set is convex, and it is $1$-Lipschitz because the set
+lies in the unit disk. Finally $\dRe(D\alpha)=-\dRe(\overline{(-\bar D)}\alpha)$.
+\end{proof}
+
+\paragraph{The lower expression} Retaining $\alpha_n$ for $n\le N$ and using largest
+virtual depth $K$, set
+\[
+\Lambda=\dRe\Bigl(\text{constant}+D_1\Bigr)-\sum_{n=2}^{N}\mathcal S_n(-\bar D_n)-\tau_{N,K},
+\qquad \tau_{N,K}=\frac{2R^{T_{N-K}}}{1-R^{N+1-K}},
+\]
+where $\mathcal S_n$ is the support of the set known to contain $\alpha_n$ and
+$\tau_{N,K}$ is the uniform tail allowance.
+
+\begin{lemma}\label{s09:lem:lower}
+Under the hypotheses that justify the rows of a list, $\Lambda\le C_0$. Hence if a certificate
+shows $\Lambda>C_0$ for all parameters $(x,t)$ in a box, with $w_j=x\chi(t)^2$, then no
+curvature of the model has parameters in that box.
+\end{lemma}
+
+\begin{proof}
+The weighted average of the rows is at most $C_0$. It equals the constant plus
+$\sum_n\dRe(D_n\alpha_n)$ plus the contribution of the omitted terms $n>N$. By
+Lemma~\ref{s09:lem:support} each retained unknown term is at least $-\mathcal S_n(-\bar D_n)$.
+For the omitted terms, the term of displacement $n$ at depth $g\le K$ has scaled modulus at
+most $R^{T_g+T_{n-1}-gn}\le R^{T_{n-1-K}}$ on each side, and summing these geometric
+majorants over $n>N$ gives at most $\tau_{N,K}$, uniformly in the sample point.
+\end{proof}
+
+For $K=1,2$ and $N=6$ one uses the sharper tails $(1+R^{21})R^{15}/(1-R^6)$ and
+$(1+R^{35})R^{10}/(1-R^5)$: at the outermost depth the positive multiplier is at most
+$R^{2K(N+1)}$ times the negative one, and at smaller depths the two multipliers together are
+dominated by the outermost negative one, using $R^6+R^{13}\le1$ ($K=1$) and
+$R^5(1+R^{21})\le1$, $R^{11}(1+R^7)\le1$ ($K=2$).
+
+On a box $[x_l,x_u]\times[t_l,t_u]$, terms with the same power of $x$ are summed before
+taking endpoint ranges, and the complex coordinate intervals are multiplied by enclosures
+of $\xi^n$ (endpoint powers and any cardinal points between them on the lifted arc). For an
+unknown, the largest support over the four corners of the factor rectangle is subtracted,
+which is legitimate by convexity. Square roots are taken upward at scale $2^{56}$.
+
+\paragraph{Radial floors} Some covers test only the upper radial boundary $y$ of a
+strip. If the known real slope in $x$ is $B$ and $B_n$ is the coefficient of $x^n$ in the
+unrotated pairing factor, then for $x\le y$
+\begin{equation}\label{s09:eq:slope}
+\Lambda(x)\ge\Lambda(y)+(y-x)\Bigl[-B-\sum_{n=2}^Nny^{n-1}|B_n|\Bigr],
+\end{equation}
+by the Lipschitz property of the supports and $y^n-x^n\le ny^{n-1}(y-x)$. At each phase
+interval one uses a lower bound for the bracket and, if it is negative, multiplies it by
+$y-x_l$ for the whole floor interval.
+
+\begin{leanremark}\raggedright
+Row averages: \lean{ArithmeticRows.average_le}. Lemma~\ref{s09:lem:support}:
+\lean{ArithmeticSectorSupport.point_le_support}, \lean{ArithmeticSectorSupport.exists_attaining},
+\lean{ArithmeticSectorSupport.convexOn_support}, \lean{ArithmeticSectorSupport.lipschitz_support}
+(proved with planar coordinates and conic decompositions). Product sectors:
+\lean{ArithmeticSectorSupport.list_product_sector},
+\lean{CurvatureProductSectors.normalizedOutward_support}; they are certified by positive cross
+products of all intermediate powers of the endpoint rays, with no choice of complex argument.
+Tail $\tau_{N,K}$: \lean{CurvatureVirtualTail.norm_virtual_sub_truncation_le}.
+Lemma~\ref{s09:lem:lower} for A6--A11: \lean{ArithmeticWindowBridge.rowLower_le_cap}.
+\end{leanremark}
+
+\subsection{The arithmetic parameter covers}\label{s09:covers}
+
+The covers A1--A11 are recorded in Table A (see the appendix on tables). Each leaf of a
+cover is a box in $(x,t)$ together with the index of one row list, and on each leaf the
+directed lower value $\Lambda$ exceeds the relevant cap; by Lemma~\ref{s09:lem:lower} the box
+contains no curvature. The compact domain and the cap obtained at the previous step are
+used for all neighbouring coefficients. Throughout, $w_j=x_j\chi(t_j)^2$ with $x_j=|w_j|$.
+
+\paragraph{A1: a first radius bound} Use the weaker cap $C_1$ and put $T=C_1^2-2$,
+$P=T/2$, $\rho=\sqrt{T-x^2}$. Parseval (Lemma~\ref{s09:lem:basic}) at the two ends of the
+plateau gives $|w_{j\pm1}|\le\rho$, and every adjacent product of moduli is at most $P$. In
+\eqref{s09:eq:F},
+\[
+|b_n|\le\rho\,P^{\lfloor(n-1)^2/4\rfloor}.
+\]
+Indeed an outward product of degree $T_{n-1}$ is the product of the nested products
+$u_0u_1\cdots u_{s-1}$, $1\le s\le n-1$, of the curvatures $u_0,u_1,\dots$ beyond the plateau;
+the nested product of length $s$ contains $\lfloor s/2\rfloor$ disjoint adjacent pairs, the
+factor $u_0$ of the product of length one is at most $\rho$, all other factors are at most
+one, and $\sum_{s<n}\lfloor s/2\rfloor=\lfloor(n-1)^2/4\rfloor$. Conjugation and $z\mapsto-z$
+allow $0\le t\le1$. With $G_0=F$ the lower expression is
+\[
+\dRe\bigl[M_0+\xi(M_{-1}+xM_1)\bigr]-\rho\sum_{n=2}^6P^{\lfloor(n-1)^2/4\rfloor}
+\bigl|M_{-n}+x^nM_n\bigr|-\frac{2\rho P^9}{1-P^3},
+\]
+with the upper root for $\rho$ at the lower modulus endpoint of the box. Since
+$x\le\sqrt T<.962$, the cover of $[.68,.962]\times[0,1]$ rules out $x\ge.68$.
+
+\paragraph{A2: the radius at the maximum} Apply Lemma~\ref{s09:lem:max} and test the
+attained maximum $x=\sup_k|w_k|$, taking $R=x$ at depths $0,1$. Put $B_n=x^{1-n}b_n$, so that
+$|B_n|\le x^{(n-1)(n-2)/2}$. The two factors of $B_n$ at the two depths are
+$x^{n-1}z^{-n}+x^{2n-1}z^n$ and $z^{-n}+x^{3n}z^n$. One uses the upper endpoint of $x$ in the
+coefficient ceiling and the first sharper tail, and encloses each power times its moment
+by its two radial endpoints before summing. The cover excludes the maximum from
+$[.32,.68]$, so $|w_j|<.32$ for all $j$.
+
+\paragraph{A3: a sector} Fix $R=.32$ at the same two depths, with $B_n=R^{1-n}b_n$,
+factors $R^{n-1}(z^{-n}+x^nz^n)$ and $z^{-n}+R^{2n}x^nz^n$, and $|B_n|\le R^{(n-1)(n-2)/2}$. The
+cover of $[0,.32]\times[0,.6]$ proves that every curvature lies in the union of the two
+conjugate sectors
+\[
+\dRe w\le-\tfrac{161}{289}|w| .
+\]
+(Indeed $\chi(.6)^2=(-161+240i)/289$.)
+
+\paragraph{Phase synchronization} Before products can be confined to a sector we must
+show that all imaginary parts have the same strict sign. Put $R=.32$, $c=161/289$ and
+$s=240/289$, so that every curvature satisfies $|w|\le R$, $\dRe w\le-c|w|$ and
+$|\dIm w|\le Rs$.
+
+\begin{lemma}\label{s09:lem:cubic}
+Let $c>0$, and let $v'$ satisfy $|v'|\le R$ and $\dRe v'\le-c|v'|$. Then
+$\dRe(u^2v')\le(R/c)(\dIm u)^2$ for every $u\in\C$.
+\end{lemma}
+
+\begin{proof}
+Write $v'=-\varrho e^{i\varphi}$ with $\varrho\le R$, $\cos\varphi\ge c$, and $u=a+ib$. Then
+$\dRe(u^2v')=\varrho\bigl(-a^2\cos\varphi+2ab\sin\varphi+b^2\cos\varphi\bigr)$. As a quadratic
+in $a$ the bracket is maximal at $a=b\tan\varphi$, where it equals $b^2/\cos\varphi$. Hence
+$\dRe(u^2v')\le\varrho b^2/\cos\varphi\le(R/c)b^2$.
+\end{proof}
+
+\begin{proposition}\label{s09:prop:phase}
+In a bilateral model with cap $C_0$ satisfying the A2 and A3 conclusions, adjacent
+curvatures have imaginary parts of the same strict sign. Hence after one common conjugation
+of the model, $\dIm w_j>0$ and $t_j\in[.6,1]$ for every $j$.
+\end{proposition}
+
+\begin{proof}
+Fix a knot $j$ with nearest exterior curvatures $u=w_{j-1}$, $v=w_j$, and put
+$s_1=|\dIm u|$, $s_2=|\dIm v|$. Let $E,O$ be the even and odd parts of $H_j$ at the angle
+$x=\pi/6$, so that $H_j(\pm\pi/6)=E\pm O$ and
+\[
+E=2\cos\tfrac\pi6+\sum_{n\ge1}\cos\bigl(J_n\tfrac\pi6\bigr)\bigl(P_j^+(n)+P_j^-(n)\bigr),\qquad
+O=i\sum_{n\ge1}\sin\bigl(J_n\tfrac\pi6\bigr)\bigl(P_j^+(n)-P_j^-(n)\bigr).
+\]
+The tied contribution to $E$ is $\sqrt3$. The cosines are $0$ for $n=1$, $-\sqrt3/2$ for
+$n=2,3$, $0$ for $n=4$, and always of modulus $0$ or $\sqrt3/2$. Since
+$P_j^+(2)=v^2w_{j+1}$ and $P_j^-(2)=u^2w_{j-2}$, Lemma~\ref{s09:lem:cubic} and the
+triangular bounds $|P^\pm_j(n)|\le R^{T_n}$ give
+\[
+\dRe E\ge\sqrt3\Bigl(1-\frac{R(s_1^2+s_2^2)}{2c}-e\Bigr)>0,\qquad e=R^6+\frac{R^{15}}{1-R^6}.
+\]
+Suppose $\dIm u$ and $\dIm v$ have opposite weak signs. The nearest contribution to $O$ is
+$i(v-u)$, whose real part has absolute value $s_1+s_2$; the next two sines have modulus
+$1/2$, and the rest is bounded by $2R^{10}/(1-R^5)$. Thus $|O|\ge(s_1+s_2-h)_+$ with
+$h=R^3+R^6+2R^{10}/(1-R^5)$. The mean of the two squared values $|E\pm O|^2$ is
+$|E|^2+|O|^2$, so, using $(1-a)^2\ge1-2a$ and $(\sigma-h)_+^2\ge\sigma^2-2\sigma h$, the greater
+of $|H_j(\pm\pi/6)|^2$ is at least
+\[
+3-\Bigl[(3R/c-1)(s_1^2+s_2^2)-2s_1s_2+2h(s_1+s_2)+6e\Bigr].
+\]
+The bracket is separately convex in $s_1,s_2\in[0,Rs]$, since $3R/c>1$. At the four corners,
+substitution bounds it by $3-C_0^2-.003$, so the greater squared value exceeds $C_0^2$, a
+contradiction. This excludes opposite weak signs, including zero imaginary parts. By
+induction along $\Z$ all imaginary parts have the sign of $\dIm w_0$; one common
+conjugation makes them positive, and then A3 gives $t_j\in[.6,1]$. Conjugation preserves the
+cap.
+\end{proof}
+
+\paragraph{A4 and A5} For A4 use the fixed two circles of A3, but apply the product
+sector to the degrees $T_{n-1}$ with $n=2,3$, with inner radius zero; other degrees use
+disks. The cover of $[0,.10]\times[.6,1]$ gives $|w|>.10$. For A5 use depths $k=0,1,2$, with
+only the corrected group at depth $2$ (in the form \eqref{s09:eq:slack}, $\epsilon=.0075$),
+inner radii zero for $n=2,3$ and disks otherwise. The coefficient ceiling factors as
+$R^{(n-2)(n-3)/2}$ with multipliers $R^{T_k-3+(2\pm k)n}$, by moving this radial power out
+of the pairing factor; each power times its moment is enclosed before summing and the
+sharper $K=2$ tail is used. The conclusion is $|w|>.15$ and $t<.76$.
+
+\paragraph{A6--A8} Use depths $k=0,1,2$ and a corrected group at depth $2$ in addition,
+with $R=.32$, $m=.15$ (so $m\ge R^2$), phase window $[.6,.76]$, annular supports for
+$n=2,3,4$ and disks otherwise, the factored multipliers of A5 and the sharper tail. A7
+applies \eqref{s09:eq:slope}. A6, A7 and A8 successively give the lower radius $.17$, the
+lower radius $.19$, and then $.62<t<.72$, $|w|<.31$.
+
+\paragraph{A9--A11} A9 uses depths $0,1,2,3$, ordinary groups and corrected groups at
+depths $2$ and $3$, with $m=.19$, $R=.31$, annular sectors for $n=2,\dots,5$, disks
+otherwise and $N=8$. A10 uses depths up to $4$ and adds the corrected group at $4$, with
+$m=.215$, $R=.31$, $N=9$ and phase window $[.632,.70]$. In these two checks the general
+tail is $\tau_{N,K}=2R^{15}/(1-R^6)$. Floors in A9 and A10 use \eqref{s09:eq:slope} with the
+lower and upper radial boundaries of the strip. A11 keeps the depth-4 rule, applies the
+attained maximum reduction (Lemma~\ref{s09:lem:max}), and takes $R$ to be the upper endpoint
+of the applicable slab delimited by $.308,.3085,.309,.3095,.31$; it uses $m=.228$ and phases
+$[.633,.696]$. An annular support is used precisely when the $T_{n-1}$-fold sector width is
+below $\pi$, certified by positive cross products of every intermediate power of the
+endpoint quotient; since the base angular width lies in $(0,\pi/2)$, this detects the
+first crossing of $\pi$. A10 and A11 satisfy $m^{k-1}\ge R^k$ at every corrected depth, as
+Proposition~\ref{s09:prop:corrected} requires.
+
+\begin{theorem}[{\cite[Section 11.3]{HHKK}}]\label{s09:thm:windows}
+Let $w$ be a bilateral model with some radius $R_0<1$ and cap $C\le C_0$. Then $w$ or its
+conjugate $\bar w$, which has the same cap $C$, satisfies for every $j$
+\[
+.228\le|w_j|\le.308,\qquad w_j=|w_j|\chi(t_j)^2\ \text{ with }\ .633\le t_j\le.696 .
+\]
+\end{theorem}
+
+\begin{proof}
+Apply A1--A11 in order; each step uses the conclusions of the previous ones and
+Lemma~\ref{s09:lem:lower}. The excluded rectangles and the numbers of leaves in the stored
+subdivisions of \cite{HHKK} are:
+\[
+\begin{array}{c|l|r}
+ &\text{excluded rectangles in }(x,t)&\text{leaves}\\ \hline
+\mathrm{A1}&[.68,.962]\times[0,1]&69\\
+\mathrm{A2}&[.32,.68]\times[0,1]\text{ at the maximum}&1564\\
+\mathrm{A3}&[0,.32]\times[0,.6]&394\\
+\mathrm{A4}&[0,.10]\times[.6,1]&171\\
+\mathrm{A5}&[.10,.15]\times[.6,1],\ [.15,.32]\times[.76,1]&593\\
+\mathrm{A6}&[.15,.17]\times[.6,.76]&43\\
+\mathrm{A7}&[.17,.19]\times[.6,.76]&54\\
+\mathrm{A8}&[.19,.32]\times[.6,.62],\ [.19,.32]\times[.72,.76]&186,\ 421\\
+ &[.31,.32]\times[.62,.72]&1139\\
+\mathrm{A9}&[.19,.215]\times[.62,.72]&53\\
+ &[.215,.31]\times[.62,.632],\ [.215,.31]\times[.70,.72]&331,\ 591\\
+\mathrm{A10}&[.215,.228]\times[.632,.70]&63\\
+ &[.228,.31]\times[.632,.633],\ [.228,.31]\times[.696,.70]&90,\ 501\\
+\mathrm{A11}&[.308,.31]\times[.633,.696]\text{ at the maximum}&489
+\end{array}
+\]
+Phase-only intervals in the slope cases partition the indicated phase interval at the
+radial boundary. For the rectangular covers one checks inclusion, disjoint interiors and
+volume. Each leaf has a directed lower value strictly above the cap. The phase
+synchronization of Proposition~\ref{s09:prop:phase} is applied between A3 and A4.
+\end{proof}
+
+\begin{remark}[Lean certificates for Table A]\label{s09:rem:Alean}
+The Lean proof keeps every original positive row list of Table A unchanged and checks each
+cover by kernel reduction (\texttt{decide +kernel}) at endpoint scale $2^{80}$, finer than
+the $2^{56}$ of the paper. Some covers are refined or replaced:
+\[
+\begin{array}{c|ccccccccccc}
+&\mathrm{A1}&\mathrm{A2}&\mathrm{A3}&\mathrm{A4}&\mathrm{A5}&\mathrm{A6}&\mathrm{A7}&\mathrm{A8}&\mathrm{A9}&\mathrm{A10}&\mathrm{A11}\\\hline
+\text{paper leaves}&69&1564&394&171&593&43&54&1746&975&654&489\\
+\text{Lean rectangles}&69&1564&394&183&648&50&105&1771&1120&796&516
+\end{array}
+\]
+In A4 (A5) exactly $12$ ($55$) source rectangles are bisected once in phase, so that the
+simpler interval-power phase enclosure keeps a positive margin. In A7, and in the floor
+strips of A9 and A10, the Lean proof does not use the slope estimate
+\eqref{s09:eq:slope}: it covers the whole radial strip by refined rectangles, each checked
+directly. In the phase synchronization (Proposition~\ref{s09:prop:phase}) the Lean proof
+uses the algebraic Lemma~\ref{s09:lem:cubic} in place of the paper's trigonometric
+derivation, which completes a square in $\cot\delta$, and it uses the slightly larger
+even-tail allowance $e=R^6+2R^{15}/(1-R^6)$ (not using that the remaining cosines have
+modulus at most $\sqrt3/2$); the exact rational contradiction then still has slack greater
+than $0.00318$.
+\end{remark}
+
+\begin{leanremark}\raggedright
+Certificates: \lean{Certificates.ArithmeticA1.exists_rows_lower_gt} (likewise A2--A5) and
+\lean{Certificates.ArithmeticA6.exists_rows_lower_gt_0} (likewise the parts of A6--A11), each
+cover with a kernel-checked \lean{cover_checked}. Analytic bridges:
+\lean{ArithmeticA1Analytic.rowLower_le_cap} (likewise A2--A6) and
+\lean{ArithmeticWindowBridge.rowLower_le_cap}. Steps: \lean{ArithmeticLocalizationA1.norm_lt},
+\lean{ArithmeticLocalizationA2.norm_lt}, \lean{ArithmeticLocalizationA3.re_le_of_cap};
+Lemma~\ref{s09:lem:cubic} is \lean{CurvaturePhaseSyncAlgebra.re_square_mul_le} and
+Proposition~\ref{s09:prop:phase} is
+\lean{CurvaturePhaseSynchronization.exists_positive_phase_model} (via
+\lean{CurvaturePhaseSynchronization.adjacent_product_pos});
+\lean{ArithmeticLocalizationA4.exists_model} through \lean{ArithmeticLocalizationA11.exists_model}.
+The last is Theorem~\ref{s09:thm:windows} with the strict conclusions $57/250<|w_j|<77/250$,
+$t_j\in(633/1000,87/125)$, the original cap $C$ and one common choice of conjugation.
+\end{leanremark}
+
+\subsection{The final adjacent-pair disk}\label{s09:K}
+
+We now prove the localization used by the next section. Let $m=.228$ and $R=.308$ as in
+Theorem~\ref{s09:thm:windows}. Fix a knot $j$ and write its two nearest exterior curvatures
+as
+\[
+u=w_{j-1}=x\chi(t)^2,\qquad v=w_j=y\chi(s)^2,\qquad x,y\in[m,R],\ t,s\in[.633,.696].
+\]
+Let $H=\Phi_j$ be the full Laurent profile, with ties equal to $1$ at degrees $0,1$. By
+\eqref{s09:eq:products},
+\[
+c_j(-n)=u^nR^{T_{n-1}}\alpha_n,\qquad c_j(n+1)=v^nR^{T_{n-1}}\beta_n\qquad(n\ge1),
+\]
+where $\alpha_1=\beta_1=1$ and $\alpha_n,\beta_n$ are the normalized outward products on the
+two sides; they have the annular-sector supports of the previous subsection, and the two
+sides can be bounded independently.
+
+\paragraph{Nine groups} Use the seven plain groups of rows at
+\[
+H(z),\qquad L_k(z)=R^{T_k}H(xR^kz),\qquad P_k(z)=yR^{T_k+k}H\bigl(z/(yR^k)\bigr),\qquad k=0,1,2 .
+\]
+At $k=0$ the radial evaluations are the two adjacent knots, with monomial factors of
+modulus one on the unit circle, and the virtual comparisons apply from there; so all seven
+profiles have norm at most $C_0$ (Lemma~\ref{s09:lem:envelope}). Because $m>R^2$, the
+stronger bounds $\|L_2\|\le C_0|\alpha_2|$ and $\|P_2\|\le C_0|\beta_2|$ hold: the scaled
+displacement-one term has modulus $R<m/R$, and the scaled displacement-two term has
+modulus $|\alpha_2|$ on the left or $|\beta_2|$ on the right and is maximal by the ratio
+argument of Proposition~\ref{s09:prop:corrected}. Two more groups apply the corresponding
+linear corrections at these radii, exactly as in \S\ref{s09:rows}. The nine groups are
+ordered $H,L_0,L_1,L_2,\text{corrected }L_2,P_0,P_1,P_2,\text{corrected }P_2$.
+
+\paragraph{Factors} Take one table of positive weights, with row points and moments as
+before, now for degrees $-7,\dots,8$. The known contribution is $\dRe(C_b+C_xx+C_yy)$, where
+the coefficients are formed by applying the weighted evaluations at the two tied modes
+$1,z$, and $C_0\sigma_g$ is added to $C_b$ for each corrected group. For the left tail use
+the moment index $j_n=-n$ and for the right $j_n=n+1$, $1\le n\le7$, and define
+\[
+A_n=\sum_{\substack{\text{same}\\\text{side }g}}R^{T_k+T_{n-1}-kn}M_{g,j_n},\quad
+B_n=R^{T_{n-1}}M_{H,j_n},\quad
+D_n=\sum_{\substack{\text{opposite}\\\text{side }g}}R^{T_k+T_{n-1}+k(n+1)}M_{g,j_n},
+\]
+where $k$ is the depth of $g$. Set $E_n=0$ except for $n=2$, where
+$E_2=-C_0\sigma_g(\bar l+\bar r)/(1+\dRe(\bar lr))$ for the corrected group on the same side.
+Multiplying the coefficient of each $z^{j_n}$ by the scale and radial power of its group
+shows that the left factor of $\alpha_n$ is
+\[
+F_n=\chi(t)^{2n}\bigl[A_n+x^n\bigl(B_n+y^{n+1}D_n\bigr)\bigr]+E_n ,
+\]
+and the right factor of $\beta_n$ is obtained by exchanging $(x,t)$ with $(y,s)$. For
+instance, on $L_k$ the left coefficient contributes
+$R^{T_k}c_j(-n)(xR^kz)^{-n}=\chi(t)^{2n}R^{T_k+T_{n-1}-kn}\alpha_nz^{-n}$, and on $P_k$ it
+contributes $\chi(t)^{2n}x^ny^{n+1}R^{T_k+T_{n-1}+k(n+1)}\alpha_nz^{-n}$. The contribution
+of $n=1$ is $\dRe F_1$. For $2\le n\le6$ one subtracts the support for the radii
+$[(m/R)^{T_{n-1}},1]$ and the rays $l^{T_{n-1}},r^{T_{n-1}}$, $l=\chi(.633)^2$, $r=\chi(.696)^2$,
+in the direction $-\bar F_n$. These product widths are below $\pi$, since
+\[
+15\cdot\frac{4(.696-.633)}{1+.633^2}<3 .
+\]
+At $n=7$ a disk is used, and for $n\ge8$ the total tail $2R^{15}/(1-R^6)$ is subtracted;
+indeed the same-side exponents are bounded below by $T_{n-3}$, as are the larger exponents on
+the base and opposite groups, so every ordinary or corrected row has this common tail
+bound.
+
+\paragraph{Interpolation} The real and imaginary parts of $A_n,B_n,D_n,E_n,C_b,C_x,C_y$
+are floored at scale $2^{48}$, and $118/2^{48}$ is charged for the resulting error (as
+$x,y\le1$). On a box in $(x,t,y,s)$ one takes the minimum directed lower value at the $16$
+corners and deducts the pure-coordinate interpolation error: for each left factor, the
+second-derivative bounds in $x$, $y$ and $t$,
+\[
+\begin{gathered}
+n(n-1)x_{\rm hi}^{n-2}\max_\pm\bigl|B_n+y_\pm^{n+1}D_n\bigr|,\qquad
+n(n+1)x_{\rm hi}^ny_{\rm hi}^{n-1}|D_n|,\\
+\Bigl(n^2\bigl(\tfrac4{1+t_{\rm lo}^2}\bigr)^2+3n\Bigr)
+\max_{\pm,\pm}\bigl|A_n+x_\pm^n(B_n+y_\pm^{n+1}D_n)\bigr|
+\end{gathered}
+\]
+(zero in the first at $n=1$), each multiplied by the squared width over $8$, are summed, and
+likewise for the right factors. The angular bound uses that the phase $4\arctan t$ of
+$\chi(t)^2$ has second derivative of absolute value at most $3$. Convexity and the unit
+Lipschitz bound of the supports (Lemma~\ref{s09:lem:support}) justify the comparison with
+the corner values.
+
+\paragraph{The tree} The subdivision in Table K starts with the box
+$([m,R]\times[.633,.696])^2$ in the order $x,t,y,s$ and is read in preorder (parent before the
+lower and upper child). An entry $0,1,2,3$ bisects the indicated coordinate. An entry $-2$
+marks a box with $x_{\rm lo}>y_{\rm hi}$, excluded by the ordering $x\le y$, which is
+permitted by reflecting the whole model. An entry $-1$ marks a box on which both curvatures
+lie in the closed disk of radius $1/40$ about $c_*$. For this check it suffices to compare
+the four endpoint distances for each curvature: the angle span is below $\pi$ and the dot
+products of $c_*$ with the endpoint rays are positive, so over the arc the dot product with
+$c_*$ is minimal at an endpoint, and the squared distance is convex in the radius. At all
+other leaves the entry $j+4$ points to weight list $j$ (numbered from zero), and the
+comparison exceeds $C_0$ after deducting the errors above.
+
+\begin{theorem}[{\cite[Section 11.4]{HHKK}}]\label{s09:thm:disk}
+Let $w$ be a bilateral model with some radius $R_0<1$ and cap $C\le C_0$. Then $w$ or its
+conjugate, with the same cap $C$, satisfies $|w_j-c_*|\le1/40$ for all $j\in\Z$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{s09:thm:windows} we may assume the conclusions of A11. Consider a knot $j$
+with $|w_{j-1}|\le|w_j|$. The point $(x,t,y,s)$ lies in the root box with $x\le y$, so it lies
+in a leaf of the tree that is not an order leaf. It cannot lie in a comparison leaf, by
+Lemma~\ref{s09:lem:lower} applied to the nine groups. Hence it lies in a disk leaf and
+both curvatures are within $1/40$ of $c_*$. If $|w_{j-1}|>|w_j|$, apply the same argument to
+the reflected model $(w_{-i-1})_i$; the normalized reversed profiles exchange the two tail
+products and keep the curvature orientation. Every index belongs to an adjacent pair.
+\end{proof}
+
+The tree has $69$ order leaves, $103$ disk leaves and $935$ comparison leaves. In the four
+subtrees determined by the first two splits the lower comparison excesses, in units of
+$10^{-9}$, are $2272,2463,15313,9381$ \cite[Section 11.4]{HHKK}.
+
+\begin{remark}[Lean certificate for Table K]\label{s09:rem:Klean}
+The Lean proof checks all $395$ row tables and all $1{,}107$ original leaves ($69$ order
+prunes, $103$ disk leaves, $935$ comparison leaves) of the exact rational tree with $2{,}213$
+nodes. All comparison decisions are ordinary kernel reductions at scale $2^{80}$ (rather than
+the paper's flooring at $2^{48}$), each with a strictness allowance of $10^{-9}$; the recorded
+minimum surplus after this allowance is
+$2745991690216345269/1208925819614629174706176\approx2.27\cdot10^{-6}$, consistent with the
+smallest subtree excess $2272\cdot10^{-9}$ above. The interpolation step is proved by a
+general convex-Lipschitz interpolation lemma on the four-dimensional box.
+\end{remark}
+
+\begin{leanremark}\raggedright
+Caps of the nine circles: \lean{ArithmeticPairCaps.norm_left_le},
+\lean{ArithmeticPairCaps.norm_left_le_product} (and right analogues),
+\lean{ArithmeticPairRows.corrected_row_le_cap}. Sectors and supports:
+\lean{ArithmeticPairProducts.products_sector}, \lean{ArithmeticPairProducts.real_pair_lower}.
+Tail: \lean{ArithmeticPairTail.norm_circle_sub_truncation_le}. Angular derivatives:
+\lean{ArithmeticChiDerivatives.norm_logarithmicDeriv}. Interpolation:
+\lean{ArithmeticPairInterpolationCore.convex_lipschitz_interpolate}. Disk leaves:
+\lean{ArithmeticPairDisk.polar_rectangle_disk},
+\lean{Certificates.ArithmeticKDiskChecker.disk_check_sound}. Tree:
+\lean{Certificates.ArithmeticKData.cover_checked}, \lean{Certificates.ArithmeticKData.alternative}.
+Meaning of each comparison: \lean{ArithmeticPairBridge.rowLower_le_cap}.
+Theorem~\ref{s09:thm:disk}: \lean{ArithmeticLocalizationK.ordered_pair},
+\lean{ArithmeticLocalizationK.pair}, \lean{ArithmeticLocalizationK.exists_model} (original cap
+retained).
+\end{leanremark}

@@ -1,0 +1,691 @@
+% Section 3: the lower bound and the critical triple (group A).
+% Source: Sections 2--4 of correction/main_corrected.tex (Howe--Huffman--Kohlmeyer--Kruer);
+% Lean: Theta*.lean, ThetaRoot*.lean, NumericalLowerBound.lean, Certificates/Section3*.lean,
+% Certificates/ThetaNewton*.lean, Certificates/ThetaAngular*.lean, ValidatedRoot.lean,
+% ValidatedMatrix.lean, ThetaCriticalUniqueness.lean.
+\section{The lower bound and the critical triple}\label{s03:lower}
+
+In this section we prove every assertion of Theorem~\ref{s02:thm-main} except
+the upper bound $B\le1/A_*$: the critical triple exists and is unique in
+$\mathcal B$, its active norm satisfies $1.70917142<A_*<1.70917143$, and
+$f_{q_*,e(t_*)}$ is a transcendental entire function with
+$\beta(f_{q_*,e(t_*)})=1/A_*$. In particular $B\ge1/A_*$.
+
+Subsections~\ref{s03:bilateral}--\ref{s03:rational} follow
+\cite[Sections~2--3]{HHKK}. Subsection~\ref{s03:minimax} presents the
+minimization of \cite[Section~4]{HHKK}. Subsection~\ref{s03:verified} gives
+the argument that is actually verified in Lean. It keeps the angular part of
+\cite[Section~4]{HHKK}, but proves existence of the critical triple by a
+certified Newton contraction and deduces uniqueness from the local periodic
+rigidity of \cite[Section~12]{HHKK}. These two steps are new proof choices of
+the formalization; the critical equations, the constants and the theorem are
+due to \cite{HHKK}.
+
+Throughout, $0<q<1$, $|\epsilon|=1$, $K=q^{-1}$, and
+$c_n=q^{T_n}\epsilon^{n(n-1)/2}$ for $n\in\Z$, so that
+$f_{q,\epsilon}(z)=\sum_{n\ge0}c_nz^n$.
+
+\subsection{The bilateral scaling identity}\label{s03:bilateral}
+
+Since $|c_n|=q^{T_n}$ and $T_n=n(n+1)/2$ grows quadratically in $|n|$, the
+Laurent series
+\[
+k_{q,\epsilon}(z)=\sum_{n\in\Z}c_nz^n
+\]
+converges absolutely and uniformly on compact subsets of $\C\setminus\{0\}$.
+We write $\|k_{q,\epsilon}\|=\max_{|z|=1}|k_{q,\epsilon}(z)|$ for its circle norm.
+
+\begin{lemma}\label{s03:lem-entire}
+$f_{q,\epsilon}$ is transcendental entire, with Taylor coefficients $c_n$,
+$n\ge0$. At the radius $r=K^m$, $m\ge1$, the maximum term is
+$\mu(K^m,f_{q,\epsilon})=K^{m(m-1)/2}$, and the maximal indices are exactly
+$m-1$ and $m$.
+\end{lemma}
+
+\begin{proof}
+The ratio $|c_{n+1}|/|c_n|=q^{n+1}$ tends to zero, so the power series has
+infinite radius of convergence; its coefficients are the Taylor coefficients,
+and none of them vanishes, so $f_{q,\epsilon}$ is not a polynomial. At
+$r=K^m$ we have $|c_n|r^n=q^{T_n-mn}$. The exponent $T_n-mn$ is a convex
+quadratic function of $n$ whose values at $n=m-1$ and $n=m$ both equal
+$-m(m-1)/2$; at every other integer it is strictly larger. Since $q<1$, the
+terms of index $m-1$ and $m$ equal $K^{m(m-1)/2}$ and all others are strictly smaller.
+\end{proof}
+
+\begin{lemma}[Scaling identity {\cite[Section~2]{HHKK}}]\label{s03:lem-scaling}
+For $z\ne0$ and $m\ge0$,
+\[
+k_{q,\epsilon}(Kz)=z\,k_{q,\epsilon}(\epsilon z),\qquad
+k_{q,\epsilon}(K^mz)=K^{m(m-1)/2}\epsilon^{m(m-1)/2}z^m\,k_{q,\epsilon}(\epsilon^mz).
+\]
+\end{lemma}
+
+\begin{proof}
+The coefficient of $z^n$ on the left of the first identity is
+$c_nq^{-n}=q^{T_n-n}\epsilon^{n(n-1)/2}=q^{T_{n-1}}\epsilon^{n(n-1)/2}$.
+On the right it is
+$c_{n-1}\epsilon^{n-1}=q^{T_{n-1}}\epsilon^{(n-1)(n-2)/2+(n-1)}=q^{T_{n-1}}\epsilon^{n(n-1)/2}$.
+The second identity follows from the first by induction on $m$: applying the
+first identity to $K^mz$ adds $m$ to both exponents
+$m(m-1)/2$, which gives $m(m+1)/2$.
+\end{proof}
+
+\begin{lemma}\label{s03:lem-knot-ratio}
+Along the radii $r=K^m$,
+\[
+\lim_{m\to\infty}\frac{M(K^m,f_{q,\epsilon})}{\mu(K^m,f_{q,\epsilon})}=\|k_{q,\epsilon}\| .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $|z|=K^m$ and write $z=K^mu$ with $|u|=1$. By Lemma~\ref{s03:lem-scaling},
+$|k_{q,\epsilon}(z)|=K^{m(m-1)/2}|k_{q,\epsilon}(\epsilon^mu)|$. As $u$ runs over
+the unit circle so does $\epsilon^mu$; with Lemma~\ref{s03:lem-entire} this gives
+$\max_{|z|=K^m}|k_{q,\epsilon}(z)|=\mu(K^m,f_{q,\epsilon})\|k_{q,\epsilon}\|$. The
+discarded negative-degree part satisfies $|c_{-j}|=q^{j(j-1)/2}\le1$, so on
+$|z|=K^m$
+\[
+|f_{q,\epsilon}(z)-k_{q,\epsilon}(z)|\le\sum_{j\ge1}K^{-mj}=\frac1{K^m-1}.
+\]
+Dividing by $\mu(K^m,f_{q,\epsilon})=K^{m(m-1)/2}\ge1$, the normalized norms differ
+from $\|k_{q,\epsilon}\|$ by at most $1/(K^m-1)\to0$.
+\end{proof}
+
+Between two consecutive radii $K^m$ and $K^{m+1}$ the index $m$ is maximal at
+both ends. The following comparison is used here and again in
+Section~\ref{s04:reduction}.
+
+\begin{lemma}\label{s03:lem-annulus}
+Let $f$ be entire, $0<a\le b$, and let $n$ be maximal at $a$ and at $b$. If
+$M(a,f)\le C\mu(a,f)$ and $M(b,f)\le C\mu(b,f)$, then $M(r,f)\le C\mu(r,f)$ for
+every $r\in[a,b]$.
+\end{lemma}
+
+\begin{proof}
+The function $g(z)=f(z)z^{-n}$ is holomorphic near the closed annulus
+$a\le|z|\le b$. On $|z|=a$ we have $|g(z)|\le M(a,f)a^{-n}\le C|a_n|$, and the
+same bound holds on $|z|=b$. By the maximum modulus principle,
+$|g(z)|\le C|a_n|$ on the whole annulus. By Lemma~\ref{s02:lem-basic}(4), $n$ is
+maximal at every $r\in[a,b]$, so $\mu(r,f)=|a_n|r^n$ and
+$M(r,f)\le C|a_n|r^n=C\mu(r,f)$.
+\end{proof}
+
+The paper \cite{HHKK} obtains the same conclusion from the convexity of
+$\log M$ in $\log r$ (Hadamard's three circles theorem) and the affinity of
+$\log\mu$ on the interval; the formal proof uses the maximum modulus
+principle as above.
+
+\begin{proposition}[{\cite[Section~2]{HHKK}}]\label{s03:prop-family}
+For all $0<q<1$ and $|\epsilon|=1$ one has $\|k_{q,\epsilon}\|\ge1$ and
+\[
+\beta(f_{q,\epsilon})=\frac1{\|k_{q,\epsilon}\|},\qquad\text{equivalently}\qquad
+Q(f_{q,\epsilon})=\|k_{q,\epsilon}\|.
+\]
+Consequently $B\ge\|k_{q,\epsilon}\|^{-1}$.
+\end{proposition}
+
+\begin{proof}
+The constant Laurent coefficient of $k_{q,\epsilon}$ is $c_0=1$, so
+$1=|\langle k_{q,\epsilon}(e^{i\theta})\rangle|\le\|k_{q,\epsilon}\|$. Along
+$r=K^m$ the ratio $\mu/M$ tends to $1/\|k_{q,\epsilon}\|$ by
+Lemma~\ref{s03:lem-knot-ratio}, so $\beta(f_{q,\epsilon})\le1/\|k_{q,\epsilon}\|$.
+Conversely let $C>\|k_{q,\epsilon}\|$. By Lemma~\ref{s03:lem-knot-ratio} there is
+$m_0$ such that $M\le C\mu$ at every $K^m$, $m\ge m_0$. Every $r\ge K^{m_0}$ lies
+in some $[K^m,K^{m+1}]$ with $m\ge m_0$, and the index $m$ is maximal at both
+ends by Lemma~\ref{s03:lem-entire}; Lemma~\ref{s03:lem-annulus} gives
+$M(r)\le C\mu(r)$. Hence $\beta(f_{q,\epsilon})\ge1/C$ for every
+$C>\|k_{q,\epsilon}\|$. The last assertion is the definition of $B$, and the
+equivalent form is Lemma~\ref{s02:lem-reciprocal}.
+\end{proof}
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s03:lem-entire}: \lean{Theta.isTranscendentalEntire_entire},
+\lean{Theta.coeff_entire}, \lean{Theta.isMax_knot},
+\lean{Theta.term_knot_tie} and \lean{Theta.maxTerm_knot}
+(\lean{ThetaAnalytic.lean}; the knot radius there is
+\lean{Theta.knotRadius}, $q^{-(k+1)}$). The negative part is a
+second natural-indexed series, \lean{Theta.negativeTail}, and
+$k_{q,e(t)}$ is \lean{Theta.bilateral} with circle norm
+\lean{Theta.bilateralNorm}. Lemma~\ref{s03:lem-scaling}:
+\lean{Theta.bilateral_functionalEquation} and
+\lean{Theta.bilateral_scale_pow}. Lemma~\ref{s03:lem-knot-ratio}:
+\lean{Theta.normalized_knot_error} and
+\lean{Theta.tendsto_maxModulus_div_maxTerm_knots}
+(\lean{ThetaBilateral.lean}). Lemma~\ref{s03:lem-annulus}:
+\lean{Analytic.maxModulus_le_between_active}
+(\lean{AnnulusComparison.lean}). Proposition~\ref{s03:prop-family}:
+\lean{Theta.one_le_bilateralNorm},
+\lean{Theta.lowerRatio_entire} and
+\lean{Theta.inv_bilateralNorm_le_B} (\lean{ThetaLimit.lean}). The
+formal family is parametrized by $\epsilon=e(t)$, $t\in\R$.
+\end{leanremark}
+
+\subsection{The odd-cosine form of the circle norm}\label{s03:cosine}
+
+Conjugating the phase conjugates every coefficient, and
+$k_{q,\bar\epsilon}(\bar z)=\overline{k_{q,\epsilon}(z)}$, so
+$\|k_{q,\bar\epsilon}\|=\|k_{q,\epsilon}\|$. The upper unit semicircle is covered
+by the two arcs $e(t)$ and $(1+it)/(1-it)$, $0\le t\le1$.
+
+\begin{lemma}[{\cite[Section~2]{HHKK}}]\label{s03:lem-cosine}
+For every real $x$,
+\[
+e^{ix}k_{q,\epsilon}(\epsilon e^{2ix})=2\sum_{n\ge0}(q\epsilon)^{T_n}\cos\bigl((2n+1)x\bigr),
+\qquad \cos\bigl((2n+1)x\bigr)=\cos(x)\,S_n(\cos^2x).
+\]
+Consequently, for $\epsilon=e(t)$,
+\[
+\bigl|k_{q,e(t)}(e(t)e^{2ix})\bigr|^2=R(q,t,\cos^2x),\qquad
+\|k_{q,e(t)}\|^2=\max_{0\le y\le1}R(q,t,y)\ge R(q,t,1)=A(q,t)^2,
+\]
+with equality $\|k_{q,e(t)}\|=A(q,t)$ if and only if $y=1$ maximizes $R(q,t,\cdot)$ on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+The term of index $n\ge0$ of $e^{ix}k(\epsilon e^{2ix})$ is
+$q^{T_n}\epsilon^{n(n-1)/2+n}e^{i(2n+1)x}=(q\epsilon)^{T_n}e^{i(2n+1)x}$. For the
+index $-n-1$ we have $T_{-n-1}=T_n$, the phase exponent is
+$(n+1)(n+2)/2-(n+1)=T_n$, and the angular factor is $e^{-i(2n+1)x}$. Pairing
+$n$ with $-n-1$ gives the first identity. The second holds for $n=0$ and $n=1$
+($\cos3x=\cos x(4\cos^2x-3)$), and both sides satisfy the recursion
+$c_{n+1}=(4\cos^2x-2)c_n-c_{n-1}$ because
+$\cos((2n+3)x)+\cos((2n-1)x)=2\cos(2x)\cos((2n+1)x)$. Taking squared moduli,
+$|k(\epsilon e^{2ix})|^2=4\cos^2x\,|\sum_n(q\epsilon)^{T_n}S_n(\cos^2x)|^2=R(q,t,\cos^2x)$.
+The map $x\mapsto\epsilon e^{2ix}$ covers the unit circle and $\cos^2x$ covers
+$[0,1]$; at $x=0$ we get $y=1$, where $S_n(1)=1$.
+\end{proof}
+
+\begin{leanremark}\raggedright
+\lean{Theta.cos_odd} (\lean{ThetaTrigonometric.lean}),
+\lean{Theta.bilateral_pair_innerSeries},
+\lean{Theta.norm_bilateral_sq_eq_squaredValue},
+\lean{Theta.activeNorm_le_bilateralNorm} and
+\lean{Theta.bilateralNorm_eq_activeNorm_of_le} (\lean{ThetaPairing.lean}).
+\end{leanremark}
+
+\subsection{An explicit rational norm bound}\label{s03:rational}
+
+We reproduce the finite inequality of \cite[Section~3]{HHKK}. Take
+\[
+q_0=\frac{200000000000000}{713637088446737},\qquad
+t_0=\frac{4346017547}{10000000000},\qquad
+U=\frac{17091714299}{10^{10}} .
+\]
+Write $q_0=a/b$, $t_0=u/v$ with the displayed numerators and denominators, $D=b(u^2+v^2)$ and
+$W=a(u^2-v^2+2iuv)$, so that $q_0e(t_0)=W/D$. Let $R_8(y)$ be obtained from
+$R(q_0,t_0,y)$ by retaining only $0\le n\le8$. Since $T_8=36$, the Gaussian-integer polynomial
+\[
+L(y)=\sum_{n=0}^8W^{T_n}D^{36-T_n}S_n(y)
+\]
+satisfies $L(y)/D^{36}=\sum_{n\le8}(q_0e(t_0))^{T_n}S_n(y)$, and with
+$4yL(y)\overline{L(y)}=\sum_{i=0}^{17}C_iy^i$ (conjugating the coefficients),
+$C_i\in\Z$, we have $R_8(y)=D^{-72}\sum_iC_iy^i$.
+
+\begin{lemma}[{\cite[Section~3]{HHKK}}]\label{s03:lem-bernstein}
+$R_8(y)\le U^2$ for $0\le y\le1$.
+\end{lemma}
+
+\begin{proof}
+For integers $d,j$ substitute $y=(j+s)/2^d$, $0\le s\le1$, and expand each
+power $s^m=\sum_{k\ge m}\binom km\binom{17}m^{-1}b_k(s)$ in the degree-$17$
+Bernstein basis $b_k(s)=\binom{17}ks^k(1-s)^{17-k}$. The polynomial
+$\sum_iC_iy^i$ becomes $\sum_{k=0}^{17}\beta_{d,j,k}b_k(s)$ with
+\[
+\beta_{d,j,k}=\sum_{m=0}^{k}\frac{\binom km}{\binom{17}m}\sum_{i=m}^{17}C_i\binom imj^{\,i-m}2^{-di}.
+\]
+For the twelve pairs
+\[
+\begin{gathered}
+(d,j)\in\{(1,0),(2,3),(3,4),(4,11),(5,21),(6,41),\\
+(7,80),(8,162),(9,327),(10,652),(11,1306),(11,1307)\}
+\end{gathered}
+\]
+the intervals $[j2^{-d},(j+1)2^{-d}]$ have disjoint interiors and cover
+$[0,1]$, and for each pair and each $0\le k\le17$ one checks
+$\beta_{d,j,k}\le D^{72}U^2$. After multiplying by $L_0\,2^{17d}$, where
+$L_0=\operatorname{lcm}_{0\le m\le17}\binom{17}m$, these are $12\cdot18=216$
+comparisons between integers. Since the Bernstein basis is nonnegative and
+sums to one, $\sum_iC_iy^i\le D^{72}U^2$ on each interval.
+\end{proof}
+
+\begin{proposition}[{\cite[Section~3]{HHKK}}]\label{s03:prop-rational}
+$\|k_{q_0,e(t_0)}\|\le U+10^{-20}<1.70917143$. Consequently
+\[
+B>\frac{10^8}{170917143}>0.58507881798 .
+\]
+\end{proposition}
+
+\begin{proof}
+In the representation of Lemma~\ref{s03:lem-cosine}, the terms $n\ge9$ have
+sup norm at most $2\sum_{n\ge9}q_0^{T_n}\le2q_0^{45}/(1-q_0^{10})<10^{-20}$,
+since $T_9=45$, $T_{n+1}-T_n=n+1\ge10$ for $n\ge9$, and $q_0<3/10$. The modulus
+of the truncated sum is $\sqrt{R_8(\cos^2x)}\le U$ by
+Lemma~\ref{s03:lem-bernstein}. Hence $\|k_{q_0,e(t_0)}\|\le U+10^{-20}$, which is
+less than $1.70917143$. Proposition~\ref{s03:prop-family} gives the bound for $B$.
+\end{proof}
+
+\begin{leanremark}\raggedright
+The twelve Bernstein cell identities are \lean{Certificates.Section3.identity_1_0}
+through \lean{identity_11_1307}, each checked by \lean{decide +kernel}
+in \lean{Certificates/Section3.lean}; the coefficient bounds give
+\lean{Certificates.Section3.R8_le}. The identification of the
+integer polynomial with the truncated theta series is
+\lean{Certificates.Section3.R8_theta_identity}, the tail bound is
+\lean{Certificates.Section3.tail_bound}, and the bound for the full
+infinite series is \lean{Certificates.Section3.full_theta_squared_bound}.
+Proposition~\ref{s03:prop-rational}:
+\lean{Certificates.Section3.explicit_bilateralNorm_le},
+\lean{Certificates.Section3.explicit_bilateralNorm_lt} and
+\lean{NumericalLowerBound.B_gt_rational},
+\lean{NumericalLowerBound.B_gt_decimal}.
+\end{leanremark}
+
+\subsection{The theta minimax of Howe--Huffman--Kohlmeyer--Kruer}\label{s03:minimax}
+
+We now describe how \cite[Section~4]{HHKK} locate and characterize the
+minimum of $\|k_{q,\epsilon}\|$ over the family. This subsection is an
+exposition of their argument. The formal proof follows a different route,
+given in Subsection~\ref{s03:verified}; in particular the two-parameter
+rectangle covers of step~(b) below are not part of the verified proof.
+
+\smallskip\noindent\textbf{(a) Compactness.}
+By conjugation invariance it suffices to consider the two arcs of the upper
+semicircle. If $q\le1/8$, evaluation at $x=0$ in Lemma~\ref{s03:lem-cosine}
+and the triangle inequality give
+$\|k\|\ge2(1-\sum_{n\ge1}q^{T_n})\ge2(1-q/(1-q^2))\ge110/63$, using
+$T_n\ge2n-1$. If $q\ge7/10$, Bessel's inequality for the Laurent coefficients
+$c_0,c_{-1},c_1,c_{-2}$ of moduli $1,1,q,q$ gives $\|k\|^2\ge2+2q^2\ge2.98$.
+Both bounds exceed $1.70917143$, the value of
+Proposition~\ref{s03:prop-rational}, so the minimum is attained on the two
+compact rectangles $1/8\le q\le7/10$, $0\le t\le1$, where the norm is continuous
+by uniform convergence.
+
+\smallskip\noindent\textbf{(b) Rectangle covers.}
+On a parameter rectangle the squared modulus $V$ of the truncated odd-cosine
+sum ($n\le8$) at a rational angle is bounded below by a second-order Taylor
+bound around the center: the first derivatives are evaluated at the center
+and the second derivatives are bounded through absolute coefficient sums and
+$|e_0'|\le2$, $|e_0''|\le4$ for the arc $e_0$ in use. Convex combinations of
+two such bounds, with the weight chosen to cancel one first derivative, are
+also used. A rectangle with $b=\max q$ is rejected at threshold $c$ if a lower
+bound exceeds $(c+2b^{45}/(1-b^{10}))^2$, the extra term accounting for the
+omitted terms $n\ge9$; otherwise it is bisected. The bisection rule and the
+choice of sample angles are specified in \cite[Section~4]{HHKK}. The three
+covers have the following counts.
+\[
+\begin{array}{c|c|r|r|r|c}
+\text{initial region}&c&\text{rejected}&\text{kept}&\text{depth}&\text{lower margin}\\ \hline
+\text{both arcs}&1.70919&149&2&15&3.58\cdot10^{-5}\\
+B_1&1.70917142&75&0&18&4.72\cdot10^{-9}\\
+B_1&1.70917143&73&6&19&6.06\cdot10^{-9}
+\end{array}
+\]
+Here $B_1=[.27,.29]\times[.429,.441]$ on the arc $e(t)$, and the six kept
+rectangles of the last cover lie in $B_2=[.28015,.28036]\times[.43454,.43467]$.
+Since a parent rectangle is the union of its children, these computations
+show that the minimum of the norm over the family exceeds $1.70917142$, and
+that every minimizer has $(q,t)$ in the interior of
+$[0.28010,0.28040]\times[0.43450,0.43472]$.
+
+\smallskip\noindent\textbf{(c) Angular shape.}
+On the rectangle $[0.28010,0.28040]\times[0.43450,0.43472]$, interval
+evaluation of $R_y$ and $R_{yy}$ (with the terms $n\le8$ and a uniform bound
+$10^{-8}$ for all needed derivatives of the omitted complex sum) gives the
+signs
+\[
+\begin{array}{c|c|r|c}
+y&\text{quantity}&\text{leaves}&\text{lower bound}\\ \hline
+[0,.62]&R_y&8&.00032\\
+{}[.62,.66]&-R_{yy}&1&3.93\\
+{}[.66,.86]&-R_y&16&.0152\\
+{}[.86,.90]&R_{yy}&1&4.03\\
+{}[.90,1]&R_y&5&.0389\\
+\{.633\}&R_y&1&.0205\\
+\{.643\}&-R_y&1&.0188
+\end{array}
+\]
+uniformly in $(q,t)$. By Proposition~\ref{s03:prop-shape} below, only $y=1$
+and a unique interior maximum $Y(q,t)\in(0.633,0.643)$ can be global
+maximizers of $R(q,t,\cdot)$. Since $R_{yy}<0$ near $Y$, the implicit function
+theorem shows that $Y$ is smooth.
+
+\smallskip\noindent\textbf{(d) Two branches.}
+Put $F_0=R(q,t,1)$, $F_1=R(q,t,Y(q,t))$ and $D_0=F_0-F_1$, so that
+$\|k_{q,e(t)}\|^2=\max(F_0,F_1)$. Interval evaluation on the rectangle, with
+$y\in[0.633,0.643]$, gives $(F_0)_t>0>(F_1)_t$ and $(D_0)_q<0<(D_0)_t$. With
+$s=-(D_0)_q/(D_0)_t$ and $\lambda=-(F_1)_t/(D_0)_t\in(0,1)$ one has
+\begin{equation}\label{s03:eq-crosscurv}
+(1,s)\bigl(\lambda\nabla^2F_0+(1-\lambda)\nabla^2F_1\bigr)(1,s)^{\mathsf T}>18.75,
+\end{equation}
+where the Hessian of $F_1$ is evaluated as $R_{ij}-R_{iy}R_{jy}/R_{yy}$,
+$i,j\in\{q,t\}$; the computed lower endpoint exceeds $18.7552$.
+
+\smallskip\noindent\textbf{(e) Conclusion.}
+At an interior minimizer both branches are active: if only one were, moving
+$t$ in its decreasing direction would lower the maximum. On the locus
+$D_0=0$, which is a graph $t=t(q)$ with $t'=s>0$, the second derivative of
+the common value is the left side of \eqref{s03:eq-crosscurv}, because the
+choice of $\lambda$ cancels the $t''$ term; its first derivative vanishes
+exactly when the third equation of \eqref{s02:eq-system} holds. An interior
+global minimizer exists by (a) and (b), and strict convexity along the graph
+makes it unique. The first equation of \eqref{s02:eq-system} expresses that
+$y_*=Y(q_*,t_*)$ is the interior angular maximum, and the second that both
+branches are active.
+
+\begin{theorem}[{\cite[Section~4]{HHKK}}]\label{s03:thm-hhkk-minimax}
+The minimum of $\|k_{q,\epsilon}\|$ over $0<q<1$, $|\epsilon|=1$ equals $A_*$, it
+lies in $(1.70917142,1.70917143)$, and up to conjugation of the phase it is
+attained only at $(q_*,e(t_*))$, where $(q_*,t_*,y_*)$ is the unique solution of
+\eqref{s02:eq-system} in $\mathcal B$.
+\end{theorem}
+
+\begin{remark}\label{s03:rem-minimax-not-needed}
+The main theorem does not assert that $(q_*,t_*)$ minimizes the norm over the
+family; it asserts existence, uniqueness and enclosure for the solution of
+\eqref{s02:eq-system}, the value $B=1/A_*$, and attainment. The minimality
+in Theorem~\ref{s03:thm-hhkk-minimax} is then a consequence of the main
+theorem (Corollary~\ref{s03:cor-family-min}). This is why the formal proof can
+dispense with steps (a), (b), (d) and (e). Some of the ingredients of (a) and
+(e) were nevertheless formalized and are recorded in the next remark.
+\end{remark}
+
+\begin{leanremark}\raggedright
+The compactness bounds of step~(a) are
+\lean{Theta.small_radius_uniform_lower} ($\|k\|\ge110/63$ for
+$q\le1/8$) and \lean{Theta.large_radius_uniform_lower}
+($\|k\|^2\ge149/50$ for $q\ge7/10$) in \lean{ThetaGlobalBounds.lean}; continuity
+and existence of a minimum on a compact rectangle are
+\lean{Theta.continuousOn_bilateralNorm} and
+\lean{Theta.exists_minimum_on_rectangle} in
+\lean{ThetaMinimization.lean}. The first-order conditions of step~(e) (both
+branches active and the determinant equation at an interior minimum of
+$\max(F_0,F_1)$ with opposite $t$-derivatives) are proved in general as
+\lean{ThetaMinimaxFirstOrder.active_and_partial_determinant_zero_of_isMinOn}.
+These results are verified but are not used by the final theorem.
+\end{leanremark}
+
+\subsection{The verified route to the critical triple}\label{s03:verified}
+
+The formal proof uses the angular shape (c) of \cite{HHKK}, a certified
+Newton contraction for existence and the enclosure, and the periodic
+rigidity of \cite[Section~12]{HHKK} for uniqueness. Write
+\[
+\mathcal R=[0.28010,0.28040]\times[0.43450,0.43472]
+\]
+for the $(q,t)$ part of $\mathcal B$.
+
+\subsubsection{Angular shape}
+
+\begin{proposition}[{\cite[Section~4]{HHKK}}]\label{s03:prop-shape}
+For every $(q,t)\in\mathcal R$, the function $\phi(y)=R(q,t,y)$ on $[0,1]$ has
+exactly two critical points, a peak $Y\in(0.633,0.643)$ and a valley
+$M\in(0.86,0.90)$. It is strictly increasing on $[0,Y]$, strictly decreasing
+on $[Y,M]$ and strictly increasing on $[M,1]$. In particular
+\[
+\phi(y)\le\max\{\phi(1),\phi(Y)\}\qquad(0\le y\le1),
+\]
+and $\phi'$ is injective on $[0.633,0.643]$.
+\end{proposition}
+
+\begin{proof}
+We use the seven signs of step (c): $\phi'>0$ on $[0,0.62]$, $\phi''<0$ on
+$[0.62,0.66]$, $\phi'<0$ on $[0.66,0.86]$, $\phi''>0$ on $[0.86,0.90]$,
+$\phi'>0$ on $[0.90,1]$, $\phi'(0.633)>0$ and $\phi'(0.643)<0$. By the mean
+value theorem $\phi'$ is strictly decreasing on $[0.62,0.66]$; in particular
+it is injective on $[0.633,0.643]$. By the intermediate value theorem it has
+a zero $Y\in(0.633,0.643)$, which is its only zero on $[0.62,0.66]$; $\phi'>0$
+on $[0.62,Y)$ and $\phi'<0$ on $(Y,0.66]$. Likewise $\phi'$ is strictly
+increasing on $[0.86,0.90]$, where it changes sign from $\phi'(0.86)<0$ to
+$\phi'(0.90)>0$; let $M$ be its unique zero there. Together with the signs on
+$[0,0.62]$, $[0.66,0.86]$ and $[0.90,1]$ this gives the monotonicity pattern and
+shows that $Y$ and $M$ are the only critical points. Finally $\phi\le\phi(Y)$ on
+$[0,M]$ and $\phi\le\phi(1)$ on $[M,1]$.
+\end{proof}
+
+The seven signs are verified for the true infinite series $R$, uniformly on
+$\mathcal R$. The formal certificate truncates the three complex series
+$S=\sum_n w^{T_n}S_n(y)$, $S_y$ and $S_{yy}$, $w=qe(t)$, at $n\le8$; it bounds
+the three polynomial jets by $2\cdot11^n$ on $[0,1]$ using Cauchy's estimate
+on a unit circle around the real variable $y$, and bounds each omitted
+complex series by $4\cdot11^9(3/10)^{45}<10^{-8}$. The identities
+$R_y=4|S|^2+8y\Re(S_y\bar S)$ and
+$R_{yy}=16\Re(S_y\bar S)+8y(\Re(S_{yy}\bar S)+|S_y|^2)$ are proved for the actual
+derivatives, termwise differentiation being justified by local uniform
+convergence of the holomorphic series. The interval computation has $35$
+leaves, distributed over the seven rows as $10,1,16,1,5,1,1$ (the first row
+uses ten leaves instead of the eight of \cite{HHKK}).
+
+\subsubsection{Attainment at a critical triple}
+
+\begin{proposition}\label{s03:prop-attain}
+Let $(q,t,y)\in\mathcal B$ satisfy the first two equations of
+\eqref{s02:eq-system}. Then $R(q,t,y')\le R(q,t,1)$ for all $y'\in[0,1]$, so
+$\|k_{q,e(t)}\|=A(q,t)$. Consequently $f_{q,e(t)}$ is transcendental entire,
+\[
+\beta(f_{q,e(t)})=\liminf_{r\to\infty}\frac{\mu(r,f_{q,e(t)})}{M(r,f_{q,e(t)})}=\frac1{A(q,t)},
+\qquad\text{and}\qquad B\ge\frac1{A(q,t)} .
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{s03:prop-shape}, $y\in[0.633,0.643]$ and $R_y(q,t,y)=0$
+force $y=Y$, and then $R(q,t,y')\le\max\{R(q,t,1),R(q,t,Y)\}=R(q,t,1)$ by the
+second equation. Lemma~\ref{s03:lem-cosine} gives $\|k_{q,e(t)}\|=A(q,t)$, and
+Proposition~\ref{s03:prop-family} gives the rest.
+\end{proof}
+
+\subsubsection{Existence and enclosure by a validated Newton contraction}
+
+The following abstract statement is a quantitative form of the Newton--Kantorovich
+principle. We equip $\R^3$ with the maximum norm and matrices with the induced
+(maximum row sum) norm.
+
+\begin{theorem}\label{s03:thm-newton}
+Let $F:\R^3\to\R^3$ be differentiable on the box
+$\bar B(c,r)=\{x:\|x-c\|_\infty\le r\}$ with derivative $DF$, and let $J$ be a
+real $3\times3$ matrix. Suppose that
+\[
+\|JF(c)\|_\infty\le\eta,\qquad \|I-J\,DF(x)\|\le\kappa<1\ \ (x\in\bar B(c,r)),\qquad
+\eta+\kappa r\le r .
+\]
+Then $F$ has exactly one zero in $\bar B(c,r)$, and it lies within
+$\eta/(1-\kappa)$ of $c$.
+\end{theorem}
+
+\begin{proof}
+Let $N(x)=x-JF(x)$. Its derivative is $I-J\,DF(x)$, so by the mean value
+inequality on the convex box, $\|N(x)-N(x')\|\le\kappa\|x-x'\|$. For
+$x\in\bar B(c,r)$,
+$\|N(x)-c\|\le\|N(x)-N(c)\|+\|JF(c)\|\le\kappa r+\eta\le r$, so $N$ maps the box
+into itself and is a contraction. By Banach's fixed point theorem it has a
+unique fixed point $x$, so $JF(x)=0$. Since $\|I-J\,DF(c)\|<1$, the matrix
+$J\,DF(c)$ is invertible, hence $J$ is invertible and $F(x)=0$. Every zero of
+$F$ in the box is a fixed point of $N$, which gives uniqueness, and
+$\|x-c\|\le\|N(x)-N(c)\|+\eta\le\kappa\|x-c\|+\eta$ gives the enclosure.
+\end{proof}
+
+We apply Theorem~\ref{s03:thm-newton} to the residual of \eqref{s02:eq-system},
+\[
+F(q,t,y)=\Bigl(R_y(q,t,y),\ R(q,t,1)-R(q,t,y),\
+R_q(q,t,1)R_t(q,t,y)-R_t(q,t,1)R_q(q,t,y)\Bigr),
+\]
+whose zeros are exactly the solutions of \eqref{s02:eq-system}. Its entries are
+built from the six complex jets $S,S_w,S_y,S_{ww},S_{wy},S_{yy}$ of
+$S(w,y)=\sum_nw^{T_n}S_n(y)$ at $y$ and at $1$, composed with $w=qe(t)$ by the
+chain and product rules; all of these are derivatives of the actual infinite
+series. The data of the certificate are the exact rational center
+\[
+c=(0.280254492427389197,\ 0.434601754699965735,\ 0.638040014212835629),
+\]
+the radius $r=10^{-10}$, the constants $\eta=10^{-17}$ and $\kappa=10^{-4}$, and
+the rational preconditioner
+\[
+J=10^{-12}
+\begin{pmatrix}
+-71318821972&97451463726&-8094121308\\
+-38656117231&275936830247&-4387163073\\
+6681384328&-36843213117&22408387748
+\end{pmatrix}.
+\]
+
+\begin{proposition}\label{s03:prop-newton-cert}
+The box $\bar B(c,10^{-10})$ lies in the interior of $\mathcal B$, and:
+\begin{enumerate}
+\item $|(JF(c))_i|\le10^{-17}$ for $i=1,2,3$;
+\item every entry of $I-J\,DF(x)$ has absolute value at most $10^{-4}/3$ for
+all $x\in\bar B(c,10^{-10})$, so $\|I-J\,DF(x)\|\le10^{-4}$;
+\item $1.70917142^2<R(q,t,1)<1.70917143^2$ for all $(q,t,y)\in\bar B(c,10^{-10})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Description of the verification]
+The jets are truncated at $n\le11$ (largest retained exponent $T_{11}=66$). On
+the box $|w|\le281/1000$ and $0\le y\le1$, and each term of each raw jet is
+bounded by $2(n+1)^4\,11^n(281/1000)^{T_n-2}$; for $n\ge12$ consecutive bounds
+decrease at least by the factor $1/2$, so every omitted complex remainder has
+norm below $10^{-24}$. These remainders are inserted as interval errors. The
+finite part is evaluated in directed fixed-point interval arithmetic at scale
+$2^{120}$, once at the exact center for (1) and once on the full closed box for
+(2) and (3). The smallest margins observed were about $9.6\cdot10^{-18}$ for (1)
+and $1.55\cdot10^{-8}$ for (2), (3).
+\end{proof}
+
+Since $\eta+\kappa r=1.001\cdot10^{-14}\le10^{-10}$, Theorem~\ref{s03:thm-newton}
+applies.
+
+\begin{corollary}\label{s03:cor-existence}
+The system \eqref{s02:eq-system} has a solution $(q_*,t_*,y_*)\in\mathcal B$
+with $\|(q_*,t_*,y_*)-c\|_\infty\le10^{-10}$, and $A_*=A(q_*,t_*)$ satisfies
+$1.70917142<A_*<1.70917143$.
+\end{corollary}
+
+In \cite{HHKK} the lower endpoint $1.70917142$ is a lower bound for the norm
+over the whole family, obtained from the rectangle covers. Here it is
+obtained only at the critical point, from Proposition~\ref{s03:prop-newton-cert}(3),
+which is all that Theorem~\ref{s02:thm-main} requires; the bound for the whole
+family then follows from the main theorem (Corollary~\ref{s03:cor-family-min}).
+The upper endpoint also has a second proof: for any solution of
+\eqref{s02:eq-system} in $\mathcal B$, the periodic comparison below, applied to
+the constant curvature $q_0e(t_0)$ of Proposition~\ref{s03:prop-rational},
+gives $A(q,t)<1.70917143$.
+
+\subsubsection{Uniqueness from periodic rigidity}
+
+The uniqueness argument of \cite{HHKK} uses the cross-curvature inequality
+\eqref{s03:eq-crosscurv} along the locus of two active branches. The formal
+proof replaces it by the rigidity part of the local periodic comparison,
+which is proved in the section on the sharp arithmetic comparison and which
+is needed there in any case. For a complex number $z$ with $|z|<1$ let
+\[
+H_z(x)=2\sum_{n\ge0}z^{T_n}\cos\bigl((2n+1)x\bigr)
+\]
+be the constant-curvature profile. By Lemma~\ref{s03:lem-cosine},
+$|H_{qe(t)}(x)|^2=R(q,t,\cos^2x)$. Let $c_*=-0.191206+0.204897\,i$ and
+$e_*=101/4000$.
+
+\begin{theorem}[Periodic rigidity {\cite[Section~12]{HHKK}}]\label{s03:thm-rigidity}
+Let $(q,t,y)\in\mathcal B$ solve \eqref{s02:eq-system}, and put $w=qe(t)$. If
+$z\in\C$ satisfies $|z-w|\le e_*$ and $|H_z(x)|\le A(q,t)$ for all real $x$, then
+$z=w$.
+\end{theorem}
+
+This is the special case of a constant (period one) deviation sequence of the
+periodic comparison: for every periodic sequence of curvatures within $e_*$ of
+$w$ whose profiles are all bounded by $A(q,t)$, every deviation vanishes.
+
+\begin{proposition}\label{s03:prop-unique}
+The system \eqref{s02:eq-system} has at most one solution in $\mathcal B$.
+\end{proposition}
+
+\begin{proof}
+Let $(q_i,t_i,y_i)\in\mathcal B$, $i=1,2$, be solutions, with $w_i=q_ie(t_i)$
+and $A_i=A(q_i,t_i)$. By Proposition~\ref{s03:prop-attain} and
+Lemma~\ref{s03:lem-cosine}, $\sup_x|H_{w_i}(x)|=A_i$. Interval evaluation of
+$|qe(t)-c_*|^2$ on $\mathcal R$ gives $|w_i-c_*|<1/4000$, so
+$|w_1-w_2|<1/2000\le e_*$. Suppose $A_2\le A_1$. Then $|H_{w_2}(x)|\le A_1$ for all
+$x$, and Theorem~\ref{s03:thm-rigidity} at the solution $(q_1,t_1,y_1)$ gives
+$w_2=w_1$; the case $A_1\le A_2$ is symmetric. Now $|w_i|=q_i$, so $q_1=q_2$, and
+then $e(t_1)=e(t_2)$. The map $e$ is injective on $\R$, since
+$(1-\Re e(t))\,t=\Im e(t)$ and $1-\Re e(t)=2/(1+t^2)>0$; hence $t_1=t_2$.
+Finally $y_1,y_2\in[0.633,0.643]$ are zeros of $R_y(q_1,t_1,\cdot)$, which is
+injective there by Proposition~\ref{s03:prop-shape}; so $y_1=y_2$.
+\end{proof}
+
+This route avoids the implicit function theorem, the sign facts of step (d)
+and the inequality \eqref{s03:eq-crosscurv}.
+
+\subsubsection{Summary}
+
+\begin{theorem}\label{s03:thm-lower}
+There is exactly one solution $(q_*,t_*,y_*)$ of \eqref{s02:eq-system} in
+$\mathcal B$. Its active norm satisfies $1.70917142<A_*<1.70917143$, the
+function $f_*=f_{q_*,e(t_*)}$ is transcendental entire,
+$\beta(f_*)=1/A_*$, and therefore $B\ge1/A_*$.
+\end{theorem}
+
+\begin{proof}
+Combine Corollary~\ref{s03:cor-existence}, Proposition~\ref{s03:prop-unique}
+and Proposition~\ref{s03:prop-attain}.
+\end{proof}
+
+Once the upper bound $B\le1/A_*$ is established in Section~\ref{s04:reduction},
+the minimality statement of \cite{HHKK} follows.
+
+\begin{corollary}\label{s03:cor-family-min}
+Assume Theorem~\ref{s02:thm-main}. Then $\|k_{q,e(t)}\|\ge A_*$ for every
+$0<q<1$ and $t\in\R$, with equality at $(q_*,t_*)$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{s03:prop-family},
+$1/\|k_{q,e(t)}\|=\beta(f_{q,e(t)})\le B=1/A_*$. Equality at $(q_*,t_*)$ is
+Proposition~\ref{s03:prop-attain}.
+\end{proof}
+
+\begin{leanremark}\raggedright
+Proposition~\ref{s03:prop-shape}: the seven sign certificates
+\lean{Certificates.ThetaAngular.first_positive_left} and, in the same namespace,
+\lean{second_negative_central}, \lean{first_negative_middle},
+\lean{second_positive_right}, \lean{first_positive_right},
+\lean{first_positive_at_left} and \lean{first_negative_at_right}
+(\lean{Certificates/ThetaAngularInfinite.lean}); the generic calculus
+\lean{ThetaAngularShape.SignPattern.complete_shape}
+(\lean{ThetaAngularShape.lean}); and the instantiation
+\lean{ThetaAngularShape.actual_signPattern},
+\lean{ThetaAngularShape.actual_complete_shape} and
+\lean{ThetaAngularShape.actual_derivative_injective_bracket}
+(\lean{ThetaAngularShapeActual.lean}).
+Proposition~\ref{s03:prop-attain}:
+\lean{ThetaAngularShape.actual_angularMaximumAtOne},
+\lean{ThetaCriticalAttainer.bilateralNorm_eq_activeNorm},
+\lean{ThetaCriticalAttainer.liminf_ratio_eq_inv_activeNorm},
+\lean{ThetaCriticalAttainer.entire_isTranscendental} and
+\lean{ThetaCriticalAttainer.inv_activeNorm_le_B}.
+Theorem~\ref{s03:thm-newton}:
+\lean{ValidatedRoot.existsUnique_root_closedBall_finiteDimensional},
+\lean{ValidatedRoot.root_distance_le_residual} and the matrix form
+\lean{ValidatedMatrix.existsUnique_root_fin_three}. The residual and
+its derivative: \lean{ThetaNewtonAnalytic.hasFDerivAt_actualResidual_inBox}
+and \lean{ThetaNewtonAnalytic.actualResidual_eq_zero_iff}.
+Proposition~\ref{s03:prop-newton-cert}:
+\lean{Certificates.ThetaNewton.actual_residual_bound},
+\lean{Certificates.ThetaNewton.actual_jacobian_bound} and
+\lean{Certificates.ThetaNewton.actual_squared_value_bounds}.
+Corollary~\ref{s03:cor-existence}:
+\lean{ThetaRoot.existsUnique_actualResidual_root},
+\lean{ThetaRoot.criticalPoint_parameterBox},
+\lean{ThetaRoot.criticalPoint_criticalEquations} and
+\lean{ThetaRoot.criticalPoint_activeNorm_bounds}; the second proof
+of the upper endpoint is \lean{ThetaCriticalBounds.activeNorm_lt_rational}.
+Theorem~\ref{s03:thm-rigidity}:
+\lean{PeriodicComparison.constant_curvature_rigidity}.
+Proposition~\ref{s03:prop-unique}:
+\lean{ThetaCriticalUniqueness.critical_parameters_unique},
+\lean{ThetaCriticalUniqueness.critical_triples_unique},
+\lean{LocalizationGeometry.norm_curvature_sub_center_lt},
+\lean{Theta.curvature_parameters_injective} and
+\lean{ThetaAngularShape.actual_critical_triples_unique}.
+Theorem~\ref{s03:thm-lower}: \lean{ThetaRoot.existsUnique_critical_triple_parameterBox}
+and the bundle \lean{ThetaRoot.exists_critical_triple_with_entire},
+which contains every conjunct of the target except the upper bound for $B$.
+\end{leanremark}

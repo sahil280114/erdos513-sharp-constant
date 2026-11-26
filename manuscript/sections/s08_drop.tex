@@ -1,0 +1,254 @@
+\section{Exclusion of a decrease after two equal gaps}\label{s08:anchor}
+
+This section gives the second and third local exclusions: two equal gaps cannot be followed
+by a smaller one, and, by finite reversal, a gap cannot be followed by a larger equal pair.
+The first is \cite[Theorem~10.1]{HHKK}; we follow \cite[Section~10]{HHKK} and its
+supplementary Table~D. The local configuration, the cap and the constants \(C_0\), \(C_1\),
+\(T_0\) are as in the section on the exclusion of a strict local maximum: radii
+\(r_0<r_1<r_2\), indices \(n_0<n_1<n_2<n_3\) with \(n_l,n_{l+1}\) maximal at \(r_l\), and
+three consecutive gaps.
+
+\begin{theorem}[{\cite[Theorem~10.1]{HHKK}}]\label{s08:drop-main}
+If a configuration of three knots is capped by \(C_0\), its gaps cannot be \(d,d,E\) with
+\(0<E<d\).
+\end{theorem}
+
+Unlike the peak exclusion, the cap \(C_0\) itself is allowed: no step of the proof reverses
+the configuration.
+
+\begin{leanremark}\raggedright
+The statement is \lean{Erdos513.DropExclusion} (\texttt{LocalKnots.lean}). It is proved as
+\lean{Erdos513.dropExclusion} (\texttt{DropExclusionProof.lean}), by
+\lean{DropCover.dropExclusion_of_covers} applied to the three generated covers
+\lean{Certificates.SurrogateDCover.order2.cover},
+\lean{Certificates.SurrogateDCover.orders3to5.cover} and
+\lean{Certificates.SurrogateDCover.order6up.cover}.
+\end{leanremark}
+
+\subsection{Normalization}\label{s08:normal}
+Let the gaps be \(d,d,E\) with \(0<E<d\), and put \(\rho=E/d\in(0,1)\). In units of \(d\)
+from the first exponent the four exposed indices are \(0,1,2,2+\rho\). Modulo \(d\) there
+are two residue classes: \(F\), containing \(n_0,n_1,n_2\), with frequencies \(n\in\Z\), and
+\(J\), containing \(n_3\), with frequencies \(n+\rho-1\). Their difference is the residue of
+\(E\) modulo \(d\), of order
+\[
+o=\frac d{\gcd(d,E)}\ge2 ,
+\]
+since \(\gcd(d,E)\le E<d\). Rotate the angle so that the first shared phase in \(F\) is
+\(1\), normalize by the positive maximum term, and multiply \(J\) by a unit factor fixing its
+anchor. The four known pivot coefficients \(F_0,F_1,F_2,J_3\) (the indices
+\(n_0,n_1,n_2,n_3\)) are then \(1,1,\xi,1\) with \(|\xi|=1\). All raw weights in the \(F_2\)
+column are multiplied by the same \(\xi\). The norms and the real pairing are invariant under
+conjugation of the whole profile together with angular reversal, so we may assume
+\(\Im\xi\ge0\) and write \(\xi=e^{i\pi t}\) with \(t\in[0,1]\).
+
+The radial parameters are those of the section on Fourier comparisons at three knots with
+middle gap \(d\): for a model denominator \(h\),
+\[
+a=\Bigl(\frac{r_0}{r_1}\Bigr)^{d/h},\qquad b=\Bigl(\frac{r_1}{r_2}\Bigr)^{d/h},
+\qquad (a,b,t)\in[0,1]^3 .
+\]
+
+\begin{leanremark}\raggedright
+\texttt{DropParameters.lean}: \lean{DropParameters.order}, \lean{DropParameters.model},
+\lean{DropParameters.xi}, \lean{DropParameters.point} (the point \((a,b,t)\)).
+\texttt{DropModelParameters.lean}: \lean{DropModelParameters.two_le_order},
+\lean{DropModelParameters.point_mem}, \lean{DropModelParameters.phase_t_of_im_nonneg},
+\lean{DropModelParameters.phase_t_of_im_nonpos}. The reduction to \(\Im\xi\ge0\) is
+\lean{DropModelGauge.margin_conj} (\texttt{DropModelGaugeMargin.lean}).
+\end{leanremark}
+
+\subsection{The three models of Table D}\label{s08:models}
+The order \(o\) selects the ceiling \(r/h\) and the two-residue norm \(\Psi^{(2)}_{\eta,\zeta}
+=\sqrt S-\eta|p_0p_1|^2/S^{3/2}-\zeta|p_0p_1|^4/S^{7/2}\), \(S=|p_0|^2+|p_1|^2\), as follows.
+\[
+\begin{array}{c|rrrr}
+o&h&r&\eta&\zeta\\ \hline
+2&2&1&0&0\\
+3\le o\le5&5&4&1/5&0\\
+o\ge6&1&1&1/4&15/64
+\end{array}
+\]
+
+\begin{lemma}[Ceilings and caps]\label{s08:ceil}
+In each model \(\rho\le r/h\), and \(\Psi^{(2)}_{\eta,\zeta}\) is a cyclic cap for the two
+residue classes \(F,J\) modulo \(d\).
+\end{lemma}
+
+\begin{proof}
+Write \(\rho=e/o\) in lowest terms; then \(1\le e\le o-1\). For \(o=2\), \(\rho=1/2=r/h\).
+For \(3\le o\le5\), \(\rho\le(o-1)/o\le4/5\). For \(o\ge6\), \(\rho<1=r/h\). The two residues
+are distinct and their difference has order \(o\); the cyclic estimates for two residues of
+\cite[Section~8.1]{HHKK} give the caps \((0,0)\) for any order, \((1/5,0)\) for order at least
+three, and \((1/4,15/64)\) for order at least six.
+\end{proof}
+
+\begin{proposition}[Model inequality, {\cite[Section~10]{HHKK}}]\label{s08:model-ineq}
+Let a configuration with gaps \(d,d,E\), \(0<E<d\), be capped by \(C_0\), and let \((h,r)\)
+and \(\Psi=\Psi^{(2)}_{\eta,\zeta}\) be chosen by its order. Relative to the second exposed
+index, use the scaled frequencies
+\[
+h(n-1)\quad\text{on }F,\qquad h(n-1)+r-h\quad\text{on }J,
+\]
+in the transport factors with base \((a,b)\), the known anchors \(F_0,F_1,F_2,J_3\) with
+phases \(1,1,e^{i\pi t},1\), and the cap \(C_0\). Then every raw test row has
+\(N-C_0\sum_{k=0}^2\langle\Psi(P_k)\rangle\le0\) at the actual point \((a,b,t)\).
+\end{proposition}
+
+\begin{proof}
+This is the duality of the section on Fourier comparisons at three knots. The only point
+that needs comment is the replacement of \(\rho\) by \(r/h\) in the radial transport. Since
+\(\rho\le r/h\) (Lemma~\ref{s08:ceil}), use the forward attenuation about the last knot:
+multiply the \(J\) component at each knot by \(e^{(r/h-\rho)(s-s_2)}\), where \(s\) is the
+log-radius in units of \(d\) and \(s_2\) its value at the last knot. These factors are at
+most one, equal one at the last knot, which carries the only \(J\) anchor \(J_3\), and turn
+the transport of frequency \(n+\rho-1\) into that of \(n+r/h-1\). As in the lemma on
+artificial ceilings of the previous section, pairing with the correspondingly multiplied
+test keeps the cancellation of unknown columns and the numerator, and the norm is
+coordinatewise increasing.
+\end{proof}
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s08:ceil}: \lean{DropModelParameters.ceiling_bound} and
+\lean{DropModelCyclic.cyclicCap}. The attenuation is \lean{DropModelTransport.model_transport}.
+Proposition~\ref{s08:model-ineq} is \lean{DropModelMargin.drop_margin_nonpos}, with box form
+\lean{DropModelMargin.margin_excludes}.
+\end{leanremark}
+
+\subsection{Energy and known-test prunes}\label{s08:prunes}
+Two single-knot tests at the middle knot discard boxes without a comparison. Both use the
+middle-knot coefficients of \(n_0\) and \(n_3\). By the transport rule of the previous
+section, these have normalized moduli \((r_0/r_1)^d=a^h\) and \((r_1/r_2)^E\), and
+\((r_1/r_2)^E\ge(r_1/r_2)^{dr/h}=b^r\) because \(E\le dr/h\) and \(r_1/r_2<1\).
+
+\begin{lemma}[Energy prune]\label{s08:energy}
+For a configuration as in Theorem~\ref{s08:drop-main}, \(a^{2h}+b^{2r}\le T_0\). Hence a box
+with \(a_{\rm lo}^{2h}+b_{\rm lo}^{2r}>T_0\) contains no actual parameter point.
+\end{lemma}
+
+\begin{proof}
+Parseval at \(r_1\), keeping the four indices \(n_0,\dots,n_3\), gives
+\((r_0/r_1)^{2d}+2+(r_1/r_2)^{2E}\le C_0^2\).
+\end{proof}
+
+\begin{lemma}[Known-coefficient test]\label{s08:known}
+Let \(0\le X\le a^h\) and \(0\le Y\le b^r\), put
+\[
+N=2+X^2+Y^2,\qquad M=(2+X)^2+Y^2,
+\]
+and let \(V\le2(1+2X^2+2X\cos(\pi t))\). Then
+\[
+N\le C_0\Bigl(\sqrt N-\frac{V}{2\sqrt N(\sqrt M+\sqrt N)^2}-\frac{\eta(2+X^2)Y^2}{M^{3/2}}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+At the middle knot, take the test vector with components \(q(z)=X+z+\xi z^2\) on \(F\) and
+\(Yz^3\) on \(J\), where \(z\) runs over the circle; the four monomials correspond to the
+indices \(n_0,n_1,n_2,n_3\). At the middle knot these indices have normalized coefficients
+\((r_0/r_1)^d\), \(1\), \(\xi\), \((r_1/r_2)^E\) after the gauge, so the real pairing of the test
+with the middle profile is
+\(X(r_0/r_1)^d+2+Y(r_1/r_2)^E\ge X^2+2+Y^2=N\). By the cyclic cap the pairing is at most
+\(C_0\langle\Psi(q,Yz^3)\rangle\).
+
+Let \(\Sigma=|q|^2+Y^2\) be the pointwise squared Euclidean norm. Then \(\langle\Sigma\rangle
+=N\) and \(\Sigma\le M\). Writing \(|q|^2-(2+X^2)=2\Re(c_1z+c_2z^2)\) with \(c_1=X+\xi\),
+\(c_2=X\xi\), the variance is \(\langle(\Sigma-N)^2\rangle=2(|c_1|^2+|c_2|^2)=
+2(1+2X^2+2X\cos\pi t)\ge V\). For \(0\le\Sigma\le M\) the square-root tangent identity gives
+\[
+\sqrt\Sigma\le\sqrt N+\frac{\Sigma-N}{2\sqrt N}-\frac{(\Sigma-N)^2}{2\sqrt N(\sqrt M+\sqrt N)^2},
+\]
+and averaging removes the linear term. The quadratic correction of \(\Psi\) is at least
+\(\eta|q|^2Y^2/M^{3/2}\) pointwise, with mean \(\eta(2+X^2)Y^2/M^{3/2}\); the \(\zeta\) term is
+nonnegative and is dropped.
+\end{proof}
+
+A box is discarded by the known test if \(N\) exceeds \(C_0\) times the bound of
+Lemma~\ref{s08:known} with \(X=a_{\rm lo}^h\), \(Y=b_{\rm lo}^r\), and \(V\) computed from a
+lower bound for \(\cos(\pi t_{\rm hi})\) (the cosine decreases on \([0,1]\)). The exact tests
+use upward roots in the subtracted denominators and a lower cosine in \(V\).
+
+In the Lean version the roots are rounded upward at scale \(2^{-40}\), \(V\) is replaced by
+\(\max(0,V)\), and the lower cosine comes from the Taylor enclosure of \(e^{i\pi t}\) already
+used for the corner certificates; all three changes are on the safe side.
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s08:energy}: \lean{DropPrune.energy}. Lemma~\ref{s08:known}:
+\lean{DropPrune.pairing_le}, \lean{DropPrune.value_testVector_le},
+\lean{DropPrune.known_test}. Rational tests and soundness: \lean{DropPrune.energyPrune},
+\lean{DropPrune.knownPrune}, \lean{DropPrune.prune_excludes}; the 559 box theorems are in
+\texttt{DropPruneBox*Part*.lean}.
+\end{leanremark}
+
+\subsection{Box comparisons and covers}\label{s08:boxes}
+The boxes of each model cover the closed unit cube in \((a,b,t)\). Each box that is not
+pruned carries either a fixed raw row or eight vertex rows, one per corner. The test
+vectors use the modes \(-9,\dots,9\) and the \(512\)-point grid of the directed integration
+of the section on Fourier comparisons at three knots. At each used corner the margin of
+Proposition~\ref{s08:model-ineq} is bounded below after the coefficient, phase and
+integration allowances. For a row interpolated from vertex rows, the smallest corner floor
+is lowered by the mixed interpolation allowance \(w^2MB_2/8+wDB_1/4\) for each raw entry and
+its factor (\(M\) bounds the endpoint magnitudes, \(D\) the edge differences, \(B_1,B_2\) the
+derivative bounds of the factor, \(w\) the width), summed over the coordinates and sent
+through the numerator and the Euclidean coefficient bound. A fixed row is the case \(D=0\).
+The counts are those of \cite[Section~10]{HHKK}:
+\[
+\begin{array}{c|r|r|r|rr|r}
+o&\text{boxes}&\text{interpolated}&\text{fixed}&
+\text{energy}&\text{known test}&10^9\,\text{minimum margin floor}\\ \hline
+2&1377&1213&0&81&83&9863\\
+3\text{--}5&2084&1859&0&93&132&11901\\
+\ge6&2345&2154&21&87&83&229
+\end{array}
+\]
+In all, \(5{,}806\) boxes: \(5{,}247\) comparison boxes and \(559\) prunes (\(261\) energy,
+\(298\) known test). The interpolated boxes use \(8{,}329\) distinct vertex rows.
+
+\begin{proof}[Proof of Theorem~\ref{s08:drop-main}]
+Let a configuration capped by \(C_0\) have gaps \(d,d,E\) with \(0<E<d\). Its order selects a
+model, and its parameter point lies in the unit cube, hence in some box of that model's
+cover. On a comparison box every point has a raw row with positive margin, which
+contradicts Proposition~\ref{s08:model-ineq}. On an energy box Lemma~\ref{s08:energy}
+fails, and on a known-test box Lemma~\ref{s08:known} fails. Hence no such configuration
+exists.
+\end{proof}
+
+\noindent\textit{The verified version.} Every box is checked by Lean's kernel. The corner
+floors are \(8{,}497\) natural-number certificates (\(1{,}853\), \(2{,}823\) and \(3{,}821\) for
+the three models), in \(1{,}063\) generated modules.
+The interpolation step is the paper's mixed allowance, computed in rational arithmetic. As in
+the previous section, coverage is not derived from volumes: each cover is a recursive binary
+partition of the unit cube whose split nodes are checked by exact subset tests.
+
+\begin{leanremark}\raggedright
+Boxes: \lean{SurrogateBox.boxCheck_sound8}, with the generated modules
+\texttt{Certificates/SurrogateDNat\_*} and \texttt{SurrogateDBox\_*}. Covers
+(\texttt{DropCover.lean}): \lean{DropCover.excluded_of_margin},
+\lean{DropCover.excluded_of_prune}, \lean{DropCover.excluded_split}.
+\end{leanremark}
+
+\subsection{The rise--flat exclusion by reversal}\label{s08:riseflat}
+
+\begin{corollary}[{\cite[Section~5]{HHKK}}]\label{s08:riseflat-cor}
+If a configuration of three knots is capped by some \(C<C_0\), its gaps cannot satisfy
+\(d_0<d_1=d_2\).
+\end{corollary}
+
+\begin{proof}
+Choose \(C'\) with \(C<C'<C_0\). For a Taylor polynomial \(p\) of degree \(m\), the
+reflected polynomial \(z^mp(1/z)\) reverses the exponents, and its ratio \(M/\mu\) at
+\(r^{-1}\) equals that of \(p\) at \(r\). For \(m\) large the Taylor polynomial keeps every
+maximum-term condition of the configuration at the three radii and approximates the
+norms uniformly there, so the reflected polynomial carries a configuration at the radii
+\(r_2^{-1}<r_1^{-1}<r_0^{-1}\), capped by \(C'\), with gaps \(d_2,d_1,d_0\). These are two
+equal gaps followed by a smaller one, which Theorem~\ref{s08:drop-main} excludes at the
+cap \(C_0\ge C'\).
+\end{proof}
+
+\begin{leanremark}\raggedright
+\texttt{LocalKnotsReversal.lean}: \lean{LocalKnots.reversed},
+\lean{LocalKnots.eventually_reversed_capped}, \lean{LocalKnots.exists_reversed}, and the
+corollary \lean{Erdos513.riseFlat_of_drop}, whose statement is
+\lean{Erdos513.RiseFlatExclusion}. Both exclusions of this section enter the final assembly
+in \lean{FinalAssembly.sharp_of_peakExclusion} (\texttt{FinalAssemblyDrop.lean}).
+\end{leanremark}

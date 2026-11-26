@@ -1,0 +1,548 @@
+% Group D: Section "The sharp arithmetic comparison"
+% Source: correction/main_corrected.tex, Section 12 (= HHKK, Section 12).
+\providecommand{\dRe}{\operatorname{Re}}
+\providecommand{\dIm}{\operatorname{Im}}
+
+\section{The sharp arithmetic comparison}\label{s10:sec}
+
+We keep the notation of the section on localization on arithmetic windows: curvature
+sequences $w$, the products $P_j^\pm(n)$, the half-angle profiles
+\[
+H_j(x)=2\cos x+\sum_{n\ge1}\Bigl(e^{iJ_nx}P_j^+(n)+e^{-iJ_nx}P_j^-(n)\Bigr),\qquad J_n=2n+1,
+\]
+bilateral models, and the constants $C_0$, $c_*$. Thus the first exterior coefficients of
+$H_j$ are $w_{j-1}$ and $w_j$. We also use the theta data: $T_n=n(n+1)/2$,
+$e(t)=(t^2-1+2it)/(1+t^2)$, the critical triple $(q_*,t_*,y_*)$ in the box $\mathcal B$ of
+the main theorem, the active value $A_*=\sqrt{R(q_*,t_*,1)}$ with
+$1.70917142<A_*<1.70917143$, and the base curvature $w_*=q_*e(t_*)$. Everything in this
+section follows \cite[Section 12]{HHKK}; where the Lean proof deviates, we say so.
+
+\begin{theorem}[{\cite[Theorem 12.1]{HHKK}}]\label{s10:thm:arith}
+If a transcendental entire function has arbitrarily late equal-gap runs of unbounded
+length, then $Q(f)\ge A_*$.
+\end{theorem}
+
+The theorem follows from the next statement about bilateral models.
+
+\begin{theorem}\label{s10:thm:bilateral}
+If $w$ is a bilateral model with some radius $R_0<1$ and cap $C$, then $C\ge A_*$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{s10:thm:arith} from Theorem~\ref{s10:thm:bilateral}]
+If $Q(f)<A_*$, choose $C$ with $Q(f)<C<A_*$. Since $A_*<\sqrt3$ we have $C^2<3$, and
+$M(r)\le C\mu(r)$ at all sufficiently large radii, so the late runs satisfy the
+hypotheses of the extraction proposition of the previous section. It yields a bilateral
+model with radius $\sqrt{C^2-2}<1$ and cap $C<A_*$, contradicting
+Theorem~\ref{s10:thm:bilateral}.
+\end{proof}
+
+\subsection{From the localized model to a periodic sequence}\label{s10:periodic}
+
+Put
+\[
+e_*=\frac{101}{4000},\qquad R_*=\frac{153}{500},\qquad A=\frac{171}{100}.
+\]
+
+\begin{lemma}\label{s10:lem:disk}
+For every $(q,t)$ in the $q,t$ box of $\mathcal B$, $|qe(t)-c_*|<1/4000$. Moreover
+$|c_*|+1/40<R_*$. Consequently a curvature with $|w-c_*|\le1/40$ satisfies $|w-w_*|\le e_*$
+and $|w|\le R_*$.
+\end{lemma}
+
+\begin{proof}
+Both inequalities follow by rational interval evaluation of the squared distances; then
+$1/40+1/4000=e_*$. (Numerically $|c_*|<0.2803$, so $|c_*|+1/40<0.3053<R_*=0.306$.)
+\end{proof}
+
+\begin{theorem}[Periodic comparison]\label{s10:thm:periodic}
+Let $L\ge1$ and let $v=(v_k)_{k\in\Z/L}$ satisfy $|v_k|\le e_*$. Extend $w_k=w_*+v_k$
+periodically to $\Z$. Then $|H_k(x)|\ge A_*$ for some knot $k$ and angle $x$. Moreover, if
+$|H_k(x)|\le A_*$ for all $k$ and $x$, then $v=0$.
+\end{theorem}
+
+The proof occupies \S\S\ref{s10:base}--\ref{s10:conclusion}. Here we show that it suffices.
+
+\begin{proposition}[Periodic closing]\label{s10:prop:closing}
+Let $u$ be a bilateral model with $|u_j-c_*|\le1/40$ for all $j$ and cap $C<A_*$. Then there
+is a periodic curvature sequence with values in
+$\mathcal K=\{z:|z|\le R_*,\ |z-w_*|\le e_*\}$ all of whose profiles have norm strictly below
+$A_*$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{s10:lem:disk}, $u$ takes values in the compact set $\mathcal K$. By the Gaussian
+tail bound $2R_*^{T_N}/(1-R_*^{N+1})$, uniform over all sequences with values in
+$\mathcal K$, we may retain finitely many terms of every profile so that the omitted part is
+smaller than $(A_*-C)/3$. The retained part of $H_k$ depends continuously, and uniformly in
+$x$, on the finite window $(u_{k-N},\dots,u_{k+N-1})$. By uniform continuity on the compact
+set $\mathcal K^{2N}$, there is $\delta>0$ such that moving every coordinate of a window by less
+than $\delta$ changes the retained part by less than $(A_*-C)/3$. Quantize $u$ with a finite
+$\delta$-net of $\mathcal K$ whose points lie in $\mathcal K$. Among the finitely many possible
+windows of length $2N$ of the quantized sequence, two occurrences coincide, at positions
+$p<p'$. Repeating the segment from $p$ to $p'-1$ produces a periodic sequence each of whose
+windows is a window of the quantized sequence. Its retained profiles differ from those of
+$u$ at the corresponding knots by less than $(A_*-C)/3$, and both omitted parts are below
+$(A_*-C)/3$, so every profile of the periodic sequence has norm less than
+$C+(A_*-C)=A_*$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{s10:thm:bilateral}]
+If $C>C_0$ then $C>A_*$. Otherwise the theorem on the final adjacent-pair disk gives,
+after possibly one common conjugation, a model with the same cap $C$ and
+$|w_j-c_*|\le1/40$ for all $j$. If $C<A_*$, Proposition~\ref{s10:prop:closing} gives a
+periodic sequence $w_*+v_k$ with $|v_k|\le e_*$ and all profile norms below $A_*$,
+contradicting Theorem~\ref{s10:thm:periodic}.
+\end{proof}
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s10:lem:disk} (strict form): \lean{LocalizationGeometry.localized_disk_bounds}.
+Proposition~\ref{s10:prop:closing}: \lean{PeriodicCyclicClosing.exists_cyclic_deviation_cap},
+built on \lean{Periodic.exists_periodic_in_compact_set_of_uniform_window_approximation}; it
+uses repeated windows over a finite alphabet, the directed-cycle argument of \cite{HHKK} in
+another form. Theorem~\ref{s10:thm:periodic}, for every positive period:
+\lean{PeriodicComparison.exists_profile_norm_ge}, \lean{PeriodicComparison.deviations_zero_of_profile_cap};
+the bilateral consequence is \lean{PeriodicComparison.localized_bilateral_cap_ge}.
+Theorem~\ref{s10:thm:bilateral} (for $C\le C_0$) is \lean{ArithmeticLocalizationK.bilateral_cap_ge},
+under the hypotheses \lean{Target.parameterBox} and \lean{Target.criticalEquations} on
+$(q,t,y)$, with conclusion $\lean{Theta.activeNorm q t}\le C$.
+\end{leanremark}
+
+\subsection{The base profile, the active angles and the weights}\label{s10:base}
+
+Fix $v$ as in Theorem~\ref{s10:thm:periodic}, write $w=w_*$, $w_k=w+v_k$ with cyclic
+indices, $\langle\cdot\rangle_k$ for the average over $\Z/L$, and
+\[
+\Delta^2=\langle|v_k|^2\rangle_k .
+\]
+By Lemma~\ref{s10:lem:disk}, $|w|\le R_*$ and $|w+v_k|\le R_*$ (here
+$0.2804+0.02525=0.30565<R_*$). The profile at knot $k$ is
+\[
+H_k(x)=2\cos x+\sum_{n\ge1}\Bigl[e^{iJ_nx}\prod_{r=0}^{n-1}(w+v_{k+r})^{n-r}
++e^{-iJ_nx}\prod_{r=0}^{n-1}(w+v_{k-1-r})^{n-r}\Bigr].
+\]
+At zero deviation it is the base profile
+\[
+H_*(x)=2\sum_{n\ge0}w^{T_n}\cos(J_nx).
+\]
+Since $\cos(J_nx)=\cos x\,S_n(\cos^2x)$, we have $|H_*(x)|^2=R(q_*,t_*,\cos^2x)$. Let
+$0<a<\pi/2$ with $\cos^2a=y_*$. By the critical equations of the main theorem,
+$|H_*|^2$ takes the value $A_*^2$ at $0,a,-a$, and $(|H_*|^2)'=0$ there (at $0$ by evenness,
+at $\pm a$ by the first equation and evenness).
+
+For $i=0$ (angle $0$) and $i=1$ (angle $\pm a$) let
+\[
+g_i=2\dRe\bigl(\overline{H_*(x_i)}\,\partial_wH_*(x_i)\bigr),\qquad
+\partial_wH_*(x)=2\sum_{n\ge1}T_nw^{T_n-1}\cos(J_nx),
+\]
+be the derivative of the active squared value in the direction of the real part of the
+curvature, and put $\lambda=-g_1/(g_0-g_1)$. We use the weights $\lambda$,
+$(1-\lambda)/2$, $(1-\lambda)/2$ at the angles $0,a,-a$.
+
+\begin{lemma}[Cancellation of the mean linear variation]\label{s10:lem:cancel}
+Suppose $g_0>0>g_1$ (proved in \S\ref{s10:certificates}). Then for every $c\in\C$,
+\[
+\lambda\,2\dRe\bigl(\overline{H_*(0)}\partial_wH_*(0)c\bigr)
++\frac{1-\lambda}2\sum_\pm2\dRe\bigl(\overline{H_*(\pm a)}\partial_wH_*(\pm a)c\bigr)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\Gamma_i=2H_*(x_i)\overline{\partial_wH_*(x_i)}$, so the directional derivative of
+$|H_*(x_i)|^2$ in direction $c$ is $\dRe(\bar\Gamma_ic)$ and $g_i=\dRe\Gamma_i$; since $H_*$
+is even, the angles $\pm a$ give the same $\Gamma_1$. With $w=qe(t)$, the active values
+$V_i(q,t)$ have partial derivatives $\dRe(\bar\Gamma_ie(t))$ and $\dRe(\bar\Gamma_iqe'(t))$.
+The third critical equation says that the gradients of $V_0$ and $V_1$ are linearly
+dependent. Since $|e(t)|=1$, $e'(t)=\tfrac{-2i}{1+t^2}e(t)$, so $e(t)$ and $qe'(t)$ are
+linearly independent over $\R$ for $q\ne0$: the parameter map has nonzero Jacobian. Hence
+$\Gamma\mapsto(\dRe(\bar\Gamma e),\dRe(\bar\Gamma qe'))$ is injective, and $\Gamma_0,\Gamma_1$
+are real multiples of each other. As $g_0>0$, $\Gamma_1=\mu\Gamma_0$ with $\mu=g_1/g_0<0$.
+Then $\lambda\Gamma_0+(1-\lambda)\Gamma_1=(\lambda+(1-\lambda)\mu)\Gamma_0=0$, which is the
+claim.
+\end{proof}
+
+Thus $\lambda\in(0,1)$ is the unique weight that cancels the linear variation under constant
+curvature perturbations in both real directions, and it agrees with the real-direction
+formula.
+
+\begin{leanremark}\raggedright
+\lean{ActiveAngles.norm_baseProfile_zero}, \lean{ActiveAngles.norm_baseProfile_active} and
+\lean{ActiveAngles.active_pairing_zero} (active values and stationarity);
+\lean{ActiveGradients.parameter_jacobian_ne_zero}, \lean{ActiveGradients.critical_gradients_collinear}
+and \lean{ActiveGradients.activeWeight_cancels_complexGradient} (Lemma~\ref{s10:lem:cancel});
+\lean{Certificates.SpectralWeight.activeWeight_cancels_gradient} (the real direction);
+\lean{MeanCancellation.weighted_mean_linearValue_zero} (the averaged form used below). The
+bound $\sup_x|H_*(x)|<A$ is proved in Lean throughout the whole $q,t$ box, independently of
+the existence of the minimizer, by \lean{UniformBaseCap.actual_base_amplitude_bound}; it
+combines a certified rational reference profile with the Lipschitz bound $13/5$ of the
+profile in the curvature.
+\end{leanremark}
+
+\subsection{Product remainders}\label{s10:remainders}
+
+Write $H_k=H_*+U_k+E_k$, where $U_k$ is the first variation (linear in $v$) and $E_k$
+collects the terms of degree at least two; let $E_{2,k}$ be the degree-two part. Explicitly
+\[
+U_k(x)=\sum_{n\ge1}w^{T_n-1}\Bigl[e^{iJ_nx}\sum_{r<n}(n-r)v_{k+r}
++e^{-iJ_nx}\sum_{r<n}(n-r)v_{k-1-r}\Bigr].
+\]
+Norms $\|\cdot\|_2$ below are root mean squares over the knots.
+
+\begin{lemma}\label{s10:lem:remainders}
+With $A_1=13/5$, $A_x=91/10$, $A_{xx}=34$ and $B_2=211/100$, $B_x=111/10$, $B_3=161/50$,
+for all $k$ and $x$:
+\[
+|H_k-H_*|\le e_*A_1,\qquad |H_k'-H_*'|\le e_*A_x,\qquad |H_k''-H_*''|\le e_*A_{xx},
+\]
+\[
+\begin{gathered}
+\|H-H_*\|_2\le A_1\Delta,\qquad\|H'-H_*'\|_2\le A_x\Delta,\\
+\|E\|_2\le e_*B_2\Delta,\qquad\|E'\|_2\le e_*B_x\Delta,\qquad
+\langle|E-E_2|\rangle_k\le e_*B_3\Delta^2 .
+\end{gathered}
+\]
+\end{lemma}
+
+\begin{proof}
+Each product in $H_k$ has $T_n$ factors $w+v_{\cdot}$, all of modulus at most $R_*$, and so
+do all points of the segment from $w$ to $w+v_\cdot$. Expanding a product to first order with
+remainder gives $|\prod(w+b_i)-w^{T_n}|\le T_nR_*^{T_n-1}\max|b_i|$, and the $j$-th
+angular derivative brings the factor $J_n^j$; summing over both sides, the constants are
+$2\sum_{n\ge1}J_n^jT_nR_*^{T_n-1}$, $j=0,1,2$, bounded by $A_1,A_x,A_{xx}$. For the averages,
+the second-order remainder of a product is a sum over pairs of factors of $b_ib_{i'}$ times
+products of modulus at most $R_*^{T_n-2}$; there are $\binom{T_n}{2}$ pairs, and
+$\|v_{k+r}v_{k+s}\|_2\le e_*\Delta$ by $|v|\le e_*$ and translation invariance of the mean.
+This gives $\|E\|_2\le e_*\cdot2\sum\binom{T_n}{2}R_*^{T_n-2}\Delta$, with the extra factor
+$J_n$ for $E'$. The third-order remainder uses triples, $\binom{T_n}{3}R_*^{T_n-3}$ and
+$\langle|v_iv_jv_l|\rangle_k\le e_*\Delta^2$ by Cauchy--Schwarz. The first-order average
+bounds are proved in the same way. The tails of all six series are controlled in
+\S\ref{s10:certificates}.
+\end{proof}
+
+\begin{remark}
+The paper expands the products along the segment from $w$ to $w_k$ with integral Taylor
+remainders. The Lean proof avoids integral remainders: it defines exact ordered-product
+remainders of every order, which satisfy
+$\mathcal R_{r+1}\bigl((a+b)\cdot\text{tail}\bigr)=a\,\mathcal R_{r+1}(\text{tail})+b\,\mathcal R_r(\text{tail})$,
+and proves the endpoint-radius binomial estimates by induction on the list of factors.
+Repeated shifts of the same deviation are allowed, so every period, including $L=1$, is
+covered.
+\end{remark}
+
+\begin{leanremark}\raggedright
+\lean{CurvatureVariations.actual_pointwise_variation_budgets},
+\lean{CurvatureVariations.actual_first_average_budgets} and
+\lean{CurvatureVariations.actual_average_remainder_budgets} (Lemma~\ref{s10:lem:remainders}
+for the actual infinite cyclic profiles, with Lean's \texttt{deriv});
+\texttt{ProductExpansion.lean} and \texttt{ProductAverages.lean} (ordered remainders,
+Cauchy--Schwarz and Minkowski); \lean{SpectralTail.six_infinite_variation_budgets} (the six
+infinite scalar budgets).
+\end{leanremark}
+
+\subsection{The pointwise test}\label{s10:pointwise}
+
+At each angle $x_i\in\{0,a,-a\}$ and knot $k$ put $F=|H_k(x_i)|^2$, $F'=(|H_k|^2)'(x_i)$ and
+consider the test
+\[
+F+K_i\bigl(F-A_*^2\bigr)^2+c_i(F')^2 .
+\]
+The constants are
+\[
+\begin{array}{l|rr}
+ &i=0&i=1\\ \hline
+ K_i&14/5&1/5\\
+ c_i&31/1000&17/500\\
+ d_i\text{ (window width)}&3/20&7/100\\
+ s_i\text{ (step)}&1/6&7/100\\
+ L_i\text{ (curvature bound)}&6&14\\
+ b_i\text{ (bound for }|H_*'(x_i)|)&0&6/5\\
+ p_i\text{ (value retention)}&5/8&7/10\\
+ q_i\text{ (derivative retention)}&1/4&3/4
+\end{array}
+\]
+
+\begin{lemma}[Taylor step]\label{s10:lem:taylor}
+Let $\Psi$ be twice differentiable on an interval $I\ni x$ with $\Psi''\ge-L$ on $I$ and
+$\Psi\le\Theta$ on $I$. If $s>0$ and $x+s\Psi'(x)\in I$, then
+$\Psi(x)+\gamma\Psi'(x)^2\le\Theta$, where $\gamma=s-Ls^2/2$.
+\end{lemma}
+
+\begin{proof}
+The function $\Psi(y)+\tfrac L2(y-x)^2$ is convex on $I$, so it lies above its tangent at
+$x$: $\Psi(y)\ge\Psi(x)+\Psi'(x)(y-x)-\tfrac L2(y-x)^2$. Take $y=x+s\Psi'(x)$.
+\end{proof}
+
+\begin{proposition}[Pointwise test cap]\label{s10:prop:testcap}
+If $|H_k(x)|\le A_*$ for all $k$ and $x$, then at every knot and every active angle the test
+is at most $A_*^2$.
+\end{proposition}
+
+\begin{proof}
+Write $H_k=H_*+G$ with $|G|\le e_*A_1$, $|G'|\le e_*A_x$, $|G''|\le e_*A_{xx}$
+(Lemma~\ref{s10:lem:remainders}), and $|H_*|\le A$. Expanding
+$(|H_k|^2)''=2\dRe(\bar H_kH_k'')+2|H_k'|^2$ and dropping $2|G'|^2\ge0$ gives, on
+$|x-x_i|\le d_i$,
+\[
+(|H_k|^2)''\ge(|H_*|^2)''-4e_*A_x|H_*'|-2e_*\bigl(AA_{xx}+A_1|H_*''|+e_*A_1A_{xx}\bigr)>-L_i ,
+\]
+where the last inequality is certified in \S\ref{s10:certificates}. At $x_i$, since
+$(|H_*|^2)'(x_i)=0$ and $|H_*'(x_i)|\le b_i$,
+\[
+|F'|\le2e_*\bigl(AA_x+b_iA_1+e_*A_1A_x\bigr),
+\]
+and the constants give $|s_iF'|<d_i$. Lemma~\ref{s10:lem:taylor} with $\Theta=A_*^2$ gives
+$F+\gamma_i(F')^2\le A_*^2$, with $\gamma_i=s_i-L_is_i^2/2>0$ (namely $\gamma_0=1/12$,
+$\gamma_1=357/10000$). Put $D=A_*^2-F\ge0$; then $(F')^2\le D/\gamma_i$. Since
+$|H_*(x_i)|=A_*$, the deviation bound gives
+\[
+D\le2AA_1e_*-(A_1e_*)^2<D_{\max}=\frac{111}{500}
+\]
+(treating separately the cases $|H_*(x_i)|\ge e_*A_1$ and $\le e_*A_1$, so no lower bound on
+$|H_*|$ is needed). Finally the test equals
+$A_*^2-D+K_iD^2+c_i(F')^2\le A_*^2-D\bigl(1-K_iD_{\max}-c_i/\gamma_i\bigr)\le A_*^2$, by the
+rational inequalities $K_iD_{\max}+c_i/\gamma_i<1$.
+\end{proof}
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s10:lem:taylor}: \lean{TaylorCap.quadratic_lower_bound},
+\lean{TaylorCap.step_gain_le_cap}, \lean{TaylorCap.nonlinear_test_le_cap_deriv}. Estimates:
+\lean{CurvatureTestCap.actual_second_derivative_lower}, \lean{CurvatureTestCap.actual_derivative_cap},
+\lean{CurvatureTestCap.actual_deficit_cap}. Proposition~\ref{s10:prop:testcap}:
+\lean{CurvatureWindowCaps.actual_zero_test_cap}, \lean{CurvatureWindowCaps.actual_interior_test_caps},
+\lean{CurvatureWindowCaps.actual_weighted_mean_test_cap}; each signed interior angle is treated
+separately, with no evenness of the perturbed profiles.
+\end{leanremark}
+
+\subsection{A lower bound for the mean test}\label{s10:mean}
+
+Let $\ell_k=2\dRe(\overline{H_*}U_k)$ and let $\ell_k'$ be its angular derivative. All norms
+are normalized over the knots.
+
+\begin{proposition}[Mean test]\label{s10:prop:meantest}
+At each active angle $x_i$, with $h=24/25$,
+\[
+\bigl\langle F+K_i(F-A_*^2)^2+c_i(F')^2\bigr\rangle_k\ge A_*^2+\langle\ell\rangle_k
++\bigl\langle2\dRe(\overline{H_*}E_2)+h|U|^2+K_ip_i\ell^2+c_iq_i(\ell')^2\bigr\rangle_k
+-b_{{\rm err},i}\Delta^2,
+\]
+where
+\[
+b_{{\rm err},i}=2Ae_*B_3+\frac h{1-h}(e_*B_2)^2+K_i\frac{p_i}{1-p_i}B_F^2
++c_i\frac{q_i}{1-q_i}B_{D,i}^2<1,
+\]
+$B_F=e_*(2AB_2+A_1^2)$ and $B_{D,i}=2e_*(AB_x+b_iB_2+A_1A_x)$. The two margins
+$1-b_{{\rm err},i}$ exceed $0.024721$ and $0.064883$.
+\end{proposition}
+
+\begin{proof}
+The exact identity
+$F-A_*^2-\ell=2\dRe(\overline{H_*}E)+|U+E|^2$ and Lemma~\ref{s10:lem:remainders} give
+\[
+\|F-A_*^2-\ell\|_2\le e_*(2AB_2+A_1^2)\Delta=B_F\Delta,\qquad
+\|F'-\ell'\|_2\le2e_*(AB_x+b_iB_2+A_1A_x)\Delta=B_{D,i}\Delta ;
+\]
+for instance $\|\,|U+E|^2\|_2\le\sup|U+E|\cdot\|U+E\|_2\le e_*A_1\cdot A_1\Delta$. For $0<h<1$,
+completing a square gives $|X+Y|^2\ge h|X|^2-h|Y|^2/(1-h)$ pointwise, hence
+$\|X+Y\|_2^2\ge h\|X\|_2^2-h\|Y\|_2^2/(1-h)$. Apply it to the central square $|U+E|^2$ with
+$h=24/25$ and $\|E\|_2\le e_*B_2\Delta$, to $(F-A_*^2)^2=(\ell+(F-A_*^2-\ell))^2$ with $p_i$,
+and to $(F')^2=(\ell'+(F'-\ell'))^2$ with $q_i$. Replacing $E$ by $E_2$ in the pairing with
+$H_*$ costs at most $2Ae_*B_3\Delta^2$. The margins follow by substitution of the
+constants.
+\end{proof}
+
+Averaging over the knots turns $\langle\ell\rangle_k$ into the linear variation of the
+active value under the constant deviation $\langle v_k\rangle_k$, since $U_k$ evaluated at a
+constant deviation $c$ is $c\,\partial_wH_*$. By Lemma~\ref{s10:lem:cancel} its angle-weighted
+mean vanishes.
+
+\begin{leanremark}\raggedright
+Identities and RMS bounds: \lean{MeanTest.value_error_identity},
+\lean{MeanTest.rms_value_error_le}, \lean{MeanTest.rms_derivative_error_le}; retention:
+\lean{ScalarComparison.norm_sq_retention}; budget: \lean{ScalarComparison.errorBudget}.
+Proposition~\ref{s10:prop:meantest} for the actual infinite profiles:
+\lean{CurvatureMeanTest.actual_mean_test_lower}. Combined with
+Proposition~\ref{s10:prop:testcap} and Lemma~\ref{s10:lem:cancel},
+\lean{PeriodicMeanComparison.actual_weighted_quadratic_le_margin} bounds the weighted quadratic
+part by $0.975279\,\Delta^2=(1-0.024721)\Delta^2$, the larger of the two budgets; the wrapper
+\lean{PeriodicTestBounds.actual_weighted_quadratic_le_rms_sq_of_norm_cap} discharges the radius
+and base-amplitude side conditions.
+\end{leanremark}
+
+\subsection{Fourier representation of the quadratic forms}\label{s10:fourier}
+
+Use the cyclic Fourier transform $\hat v(\omega)=\langle v_ke^{-ik\omega}\rangle_k$ on
+$\omega\in(2\pi/L)\Z/2\pi\Z$, and write $X=\cos\omega$. Define two polynomial sequences
+$C^\circ_r,S^\circ_r$ in $X$, both starting with $1$, with first successors $2X-1$ and $2X+1$
+and recurrence $P_{r+1}=2XP_r-P_{r-1}$. They are the quotients
+$\cos((r+\frac12)\omega)/\cos(\frac\omega2)$ and $\sin((r+\frac12)\omega)/\sin(\frac\omega2)$,
+with continuous endpoint values. Set, with $\mathcal T_r$ the Chebyshev polynomials,
+\[
+\begin{gathered}
+P_n=\sum_{r=0}^{n-1}(n-r)C^\circ_r,\qquad
+S_n^\sharp=\sum_{r=0}^{n-1}(n-r)S^\circ_r,\\
+K_n^\sharp=\sum_{r=0}^{n-1}\binom{n-r}2+\sum_{0\le r<s<n}(n-r)(n-s)\mathcal T_{s-r}(X).
+\end{gathered}
+\]
+Equivalently $2K_n^\sharp=\bigl|\sum_{r<n}(n-r)e^{ir\omega}\bigr|^2-T_n$. For an active angle
+$x$ define
+\[
+\begin{gathered}
+U_\omega=2\sum_{n\ge1}w^{T_n-1}\cos(J_nx)P_n,\qquad
+V_\omega=2\sum_{n\ge1}w^{T_n-1}\sin(J_nx)S_n^\sharp,\\
+Z_\omega=4\overline{H_*}\sum_{n\ge2}w^{T_n-2}\cos(J_nx)K_n^\sharp .
+\end{gathered}
+\]
+
+\begin{proposition}[Symbols]\label{s10:prop:symbols}
+Let $a_k=\dRe v_k$, $b_k=\dIm v_k$. Averaged over $\pm x$, the quadratic quantities of
+Proposition~\ref{s10:prop:meantest} are sums over $\omega$ of real quadratic forms in
+$(\hat a(\omega),\hat b(\omega))$:
+\begin{enumerate}
+\item $\tfrac12\langle|U(x)|^2+|U(-x)|^2\rangle_k=\sum_\omega\mathcal E(\omega)
+\bigl(|\hat a(\omega)|^2+|\hat b(\omega)|^2\bigr)$ with
+$\mathcal E=\tfrac{1+X}2|U_\omega|^2+\tfrac{1-X}2|V_\omega|^2$;
+\item $\langle2\dRe(\overline{H_*}E_2)\rangle_k$ is the form with matrix entries
+$\dRe Z_\omega,-\dIm Z_\omega,-\dRe Z_\omega$ at $00,01,11$;
+\item with $\mathsf T(z)=(\dRe z,-\dIm z)$, the averaged square of $\ell$ has matrix
+\[
+\frac{1+X}2\,\mathsf T(2\overline{H_*}U_\omega)^{\mathsf T}\mathsf T(2\overline{H_*}U_\omega)
++\frac{1-X}2\,\mathsf T(2i\overline{H_*}V_\omega)^{\mathsf T}\mathsf T(2i\overline{H_*}V_\omega),
+\]
+and the matrix for $\ell'$ is given by the same formula after differentiating the two row
+vectors in $x$.
+\end{enumerate}
+These identities hold also at zero and self-opposite frequencies, by the polynomial
+expressions and the endpoint trigonometric values.
+\end{proposition}
+
+\begin{proof}
+In $U_k$, a shift by $r$ in the positive term and by $-1-r$ in the negative term has
+Fourier multipliers $e^{ir\omega}$ and $e^{-i(r+1)\omega}$. Factoring $e^{-i\omega/2}$ and
+using $e^{iJ_nx}e^{i(r+1/2)\omega}+e^{-iJ_nx}e^{-i(r+1/2)\omega}
+=2\cos(J_nx)\cos((r+\frac12)\omega)-2\sin(J_nx)\sin((r+\frac12)\omega)$ gives the complex
+linear symbol $e^{-i\omega/2}\bigl(\cos(\frac\omega2)U_\omega-\sin(\frac\omega2)V_\omega\bigr)$.
+Since $U_\omega$ is even and $V_\omega$ odd in $x$, the mixed product cancels in the
+reflected average, leaving $\cos^2(\frac\omega2)|U_\omega|^2+\sin^2(\frac\omega2)|V_\omega|^2
+=\mathcal E$; this weight is even in $\omega$, so the cross terms of the Fourier series of the
+two real components cancel between opposite frequencies. For (2), the degree-two part of
+a product of $T_n$ factors $w+v_{k+r}$ is
+$w^{T_n-2}\bigl[\sum_r\binom{n-r}2v_{k+r}^2+\sum_{r<s}(n-r)(n-s)v_{k+r}v_{k+s}\bigr]$, and
+$\langle v_{k+r}v_{k+s}\rangle_k=\sum_\omega\hat v(\omega)\hat v(-\omega)\cos((s-r)\omega)$.
+Both sides of the profile give the same multiplier $K_n^\sharp$, and the two phases
+$e^{\pm iJ_nx}$ combine to $2\cos(J_nx)$, so
+$\langle2\dRe(\overline{H_*}E_2)\rangle_k=\sum_\omega\dRe\bigl(Z_\omega\hat v(\omega)\hat v(-\omega)\bigr)$.
+Writing $\hat v(\omega)\hat v(-\omega)=|\hat a|^2-|\hat b|^2+2i\dRe(\hat a\bar{\hat b})$ gives
+the stated matrix. For (3), the real linear variation has symbol, after the same unit
+factor, $\cos(\frac\omega2)\mathsf T(2\overline{H_*}U_\omega)+i\sin(\frac\omega2)
+\mathsf T(2i\overline{H_*}V_\omega)$, by combining the coefficients at $\omega$ and $-\omega$
+when taking a real part; the mixed term again cancels in the reflected average. At zero
+angle $V_\omega=0$ and $\partial_x(\overline{H_*}U_\omega)=0$, so each mixed term vanishes there
+separately.
+\end{proof}
+
+\begin{leanremark}\raggedright
+The Fourier identification is proved for the actual production quantities in
+\lean{CyclicFourier.weightedQuadraticMean_eq_fourierEnergy}, built from
+\lean{CyclicFourier.reflected_quadraticMean_eq_spectral} and
+\lean{CyclicFourier.quadraticMean_zero_eq_spectral} in \texttt{CurvatureSpectralIdentity.lean},
+with the supporting modules \texttt{CyclicFourier.lean} (normalized DFT from Mathlib's
+\lean{ZMod.dft}, Parseval, shifts), \texttt{CyclicQuadraticSymbols.lean} (the identity for
+$2K_n^\sharp$), \texttt{CurvatureFourier.lean}, \texttt{CurvatureQuadraticFourier.lean} and
+\texttt{CurvatureLinearFourier.lean}. It holds for every positive period, including zero and
+self-opposite frequencies and wrapped repeated shifts, and avoids division by
+$\sin(\omega/2)$ or $\cos(\omega/2)$ by stating the half-angle identities after
+multiplication.
+\end{leanremark}
+
+\subsection{The exact interval tests}\label{s10:certificates}
+
+All remaining inequalities are checked on the parameter box $\mathcal B$, with $X\in[-1,1]$
+and fixed-point scale $2^{60}$. One retains $n\le8$ and encloses the omitted part of each
+raw complex sum, before products, by adding $[-10^{-12},10^{-12}]$ to each coordinate. An
+upper majorant for every needed raw tail is
+\[
+2\sum_{n\ge9}(n+1)^6(2n+1)^2R_*^{T_n-3}<10^{-12}.
+\]
+Here $|C_r^\circ|,|S_r^\circ|\le2r+1$ from the finite geometric sums for the quotients, and the
+bound for $K_n^\sharp$ follows from $\binom{T_n}2$. The ratio of consecutive majorant terms is at
+most $16R_*^{10}<1/2$, and twice the initial term is below $10^{-12}$; the same majorant bounds
+the tails of the six derivative and remainder constants of Lemma~\ref{s10:lem:remainders}.
+Trigonometric terms are enclosed through $y=\cos^2x$: $\cos(J_nx)=\sqrt y\,S_n(y)$, and
+$\sin(J_nx)=\sqrt{1-y}$ times the sequence with initial terms $1,4y-1$ and recurrence
+$P_{n+1}=(4y-2)P_n-P_{n-1}$.
+
+\paragraph{Weights} For $g_i$ one evaluates $2\dRe(\overline{H_*}\partial_wH_*)$. At $y=1$,
+$g_0>0$. In the interior angle range one tests
+\[
+-g_1>0,\qquad(1-\tfrac7{25})(-g_1)-\tfrac7{25}g_0>0,\qquad
+\tfrac3{10}g_0-(1-\tfrac3{10})(-g_1)>0,\qquad\tfrac65-|\partial_xH_*|>0,
+\]
+which give $7/25<\lambda<3/10$ and $|H_*'(a)|<b_1$. Midpoint bisection of the $y$ range gives
+six leaves with lower margin exceeding $0.001503$.
+
+\paragraph{Angular windows} For the second-derivative inequalities of
+Proposition~\ref{s10:prop:testcap} use $y\in[391/400,1]$ about zero and
+$y\in[563/1000,713/1000]$ about either interior angle; these contain the windows
+$|x|\le3/20$ and $|x\mp a|\le7/100$ by $|\sin x|\le|x|$ and $|(\cos^2x)'|\le1$. Substitute
+$(|H_*|^2)''=2\dRe(\overline{H_*}H_*'')+2|H_*'|^2$ in the bound with $-L_i$ and bisect in $y$.
+There are six and four leaves, with lower margins exceeding $0.012456$ and $0.238432$.
+
+\paragraph{The spectral matrices} At zero angle use $y=1$, and at the interior angles
+$y\in[.633,.643]$. The interval matrix is the sum of $h\mathcal EI$, the matrix for $Z_\omega$,
+$K_ip_i$ times the value row matrix and $c_iq_i$ times the derivative row matrix
+(Proposition~\ref{s10:prop:symbols}). At each endpoint weight $\lambda=7/25,3/10$ form the
+weighted sum, subtract $\frac43I$, and test that both diagonal entries and the determinant
+have positive lower endpoints. Bisect an unaccepted rectangle in $X$ if its $X$-width is at
+least three times its $y$-width, and in $y$ otherwise. The resulting cover has $46$ leaves,
+depth at most $10$, and minimum lower endpoint among the three tests greater than
+$0.357326$. Since the weighted form is affine in $\lambda$ and positive definiteness is a
+convex condition, the bound holds for every intermediate weight. The polynomial frequency
+recurrences are used throughout $[-1,1]$.
+
+\begin{leanremark}\raggedright
+The Lean proof uses its own certificates: center--radius interval arithmetic with
+denominator $2^{60}$ over an expression graph of $2{,}050$ instructions, whose $28$ error inputs
+are filled with the actual real and imaginary parts of the infinite tails, each proved below
+$10^{-12}$ (\lean{SpectralTail.majorant_tail_lt}, \lean{SpectralPolynomials.abs_kCoeff_le}).
+The spectral matrix bound uses $42$ boxes (the paper uses $46$), with $13$ reciprocal or
+square-root witnesses per box; the determinant identities are proved exactly, so positivity is
+a theorem, not a floating-point eigenvalue check
+(\lean{Certificates.Spectral.actual_spectral_matrix_positive}, for all
+$\lambda\in[7/25,3/10]$, with the actual infinite sums). The weights use five leaves (paper:
+six), \lean{Certificates.SpectralWeight.actual_weight_and_derivative_bounds}; the windows use
+seven and four leaves (paper: six and four),
+\lean{Certificates.SpectralWindows.zero_window_curvature_lower} and
+\lean{Certificates.SpectralWindows.interior_window_curvature_lower}; there, proposed upper
+bounds for $|H_*'|,|H_*''|$ are certified inside the check and then eliminated. Parseval turns
+the matrix bound into the energy bound $\frac43\Delta^2$ in
+\lean{SpectralCoercivity.actual_fourierEnergy_lower}.
+\end{leanremark}
+
+\subsection{Conclusion}\label{s10:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{s10:thm:periodic}]
+Suppose that $|H_k(x)|\le A_*$ for all $k,x$. By Proposition~\ref{s10:prop:testcap} the test is
+at most $A_*^2$ at every knot and active angle, hence so is its angle-weighted mean. By
+Proposition~\ref{s10:prop:meantest}, Lemma~\ref{s10:lem:cancel} and $b_{{\rm err},i}<1$, that
+weighted mean is at least $A_*^2+Q-\Delta^2$, where $Q$ is the weighted quadratic part. By
+Proposition~\ref{s10:prop:symbols}, the matrix test of \S\ref{s10:certificates} and Fourier
+orthogonality (Parseval), $Q\ge\frac43\sum_\omega(|\hat a(\omega)|^2+|\hat b(\omega)|^2)=\frac43\Delta^2$.
+Hence $A_*^2\ge A_*^2+(\frac43-1)\Delta^2$, so $\Delta=0$ and $v=0$. This proves the rigidity
+statement. If all profile norms were strictly below $A_*$, rigidity would give $v=0$, so all
+curvatures equal $w_*$ and $|H_k(0)|=|H_*(0)|=A_*$, a contradiction. Thus some knot norm is at
+least $A_*$.
+\end{proof}
+
+With Proposition~\ref{s10:prop:closing} this completes the proofs of
+Theorems~\ref{s10:thm:bilateral} and \ref{s10:thm:arith}.
+
+\begin{leanremark}\raggedright
+\lean{PeriodicComparison.actual_energy_upper_of_norm_cap} (the upper bound
+$\le\Delta^2$ for the Fourier energy), \lean{PeriodicRigidity.deviations_zero_of_energy_upper}
+and \lean{PeriodicRigidity.norm_zero_angle_of_energy_upper} (the final comparison with
+$\frac43\Delta^2$), \lean{PeriodicComparison.exists_profile_norm_ge},
+\lean{PeriodicComparison.deviations_zero_of_profile_cap}. As a by-product, Lean derives
+\lean{PeriodicComparison.constant_curvature_rigidity}: no distinct constant curvature within
+$e_*$ of $w_*$ has all profile values below $A_*$. The Lean development uses this rigidity in
+\texttt{ThetaCriticalUniqueness.lean} to prove uniqueness of the critical triple, a shorter
+route than the cross-Hessian argument of \cite{HHKK}; see the section on the theta minimax.
+\end{leanremark}

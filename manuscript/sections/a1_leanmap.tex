@@ -1,0 +1,165 @@
+\section{Map from the manuscript to the Lean development}\label{a1:anchor}
+
+\makeatletter
+% Typeset a Lean name in typewriter type, allowing line breaks after dots and underscores.
+% Typeset file paths in typewriter type, allowing line breaks after slashes and dots.
+\def\aOne@split#1.#2\@nil{\aOne@usplit#1_\@nil\ifx\relax#2\relax\else.\allowbreak\aOne@split#2\@nil\fi}
+\def\aOne@usplit#1_#2\@nil{\detokenize{#1}\ifx\relax#2\relax\else\string_\allowbreak\aOne@usplit#2\@nil\fi}
+\def\aOne@fsplit#1/#2\@nil{\aOne@split#1.\@nil\ifx\relax#2\relax\else/\allowbreak\aOne@fsplit#2\@nil\fi}
+\newcommand*{\aOneN}[1]{\texttt{\aOne@split#1.\@nil}}
+\newcommand*{\aOneF}[1]{\texttt{\aOne@fsplit#1/\@nil}}
+\newcommand*{\aOneRow}[2]{\raggedright\aOneN{#1}&\raggedright\aOneF{#2}\tabularnewline}
+\newcommand*{\aOneHead}[1]{\multicolumn{2}{@{}l@{}}{\rule{0pt}{2.6ex}\textbf{#1}}\tabularnewline\midrule}
+\makeatother
+
+The table lists, for each mathematical section, the main Lean declarations that check it and
+the files containing them, in the order in which they appear in the argument; the
+corresponding section of \cite{HHKK} is given in each heading. Names are relative to the
+namespace \texttt{Erdos513}, except those beginning with \texttt{Mt51a}; files are relative to
+\texttt{lean/Erdos513/}. Every name was checked against the sources. The list is a guide to the
+main endpoints, not an index: the development has \(5{,}816\) modules and \(447{,}281\) theorem
+declarations, all audited as described in the formal-verification section.
+\lean{PeakExclusion}, \lean{DropExclusion} and \lean{RiseFlatExclusion} are the statements of
+the three local exclusions; \lean{peakExclusion} and \lean{dropExclusion} are their proofs. In
+the peak-exclusion block, the
+declarations in \texttt{Correction.lean} check the counterexample in \(\Z/13\Z\) and the
+reflection \(\{0,u,v\}\mapsto\{0,v,3v\}\) for the relation \(u+2v=0\), and
+\lean{ResidueClassGap.gap_classification} is the corrected classification.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.56\textwidth}p{0.40\textwidth}@{}}
+\toprule
+Declaration & File\tabularnewline
+\midrule
+\endfirsthead
+\toprule
+Declaration & File\tabularnewline
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\aOneHead{Section 2: the problem (\cite[Section~1]{HHKK})}
+\aOneRow{Mt51a.coeff}{Tomar/Statement.lean}
+\aOneRow{Mt51a.maxTerm}{Tomar/Statement.lean}
+\aOneRow{Mt51a.maxModulus}{Tomar/Statement.lean}
+\aOneRow{Mt51a.IsTranscendentalEntire}{Tomar/Statement.lean}
+\aOneRow{Mt51a.B}{Tomar/Statement.lean}
+\aOneRow{Analytic.lowerRatio}{AnalyticBasic.lean}
+\aOneRow{Analytic.ratio_eventually_mem_Ioc}{AnalyticBasic.lean}
+\aOneRow{Analytic.exp_isTranscendentalEntire}{AnalyticBasic.lean}
+\aOneRow{Analytic.B_le_one}{AnalyticBasic.lean}
+\aOneRow{Analytic.B_eq_of_upper_and_attainer}{AnalyticBasic.lean}
+\aOneRow{Target.parameterBox}{Target.lean}
+\aOneRow{Target.criticalEquations}{Target.lean}
+\aOneRow{Target.SharpMaximumTermTheorem}{Target.lean}
+\aOneHead{Section 3: the lower bound and the theta minimax (\cite[Sections~2--4]{HHKK})}
+\aOneRow{Theta.entire}{Theta.lean}
+\aOneRow{Theta.activeNorm}{Theta.lean}
+\aOneRow{Theta.bilateral_scale_pow}{ThetaBilateral.lean}
+\aOneRow{Theta.isTranscendentalEntire_entire}{ThetaAnalytic.lean}
+\aOneRow{Theta.lowerRatio_entire}{ThetaLimit.lean}
+\aOneRow{Theta.inv_bilateralNorm_le_B}{ThetaLimit.lean}
+\aOneRow{Certificates.Section3.truncated_theta_bound}{Certificates/Section3Theta.lean}
+\aOneRow{Certificates.Section3.full_theta_squared_bound}{Certificates/Section3Infinite.lean}
+\aOneRow{Certificates.Section3.explicit_bilateralNorm_lt}{ThetaExplicitBound.lean}
+\aOneRow{NumericalLowerBound.B_gt_rational}{NumericalLowerBound.lean}
+\aOneRow{ThetaMinimaxFirstOrder.active_and_partial_determinant_zero_of_isMinOn}{ThetaMinimaxFirstOrder.lean}
+\aOneRow{ThetaRoot.existsUnique_critical_triple_parameterBox}{ThetaRoot.lean}
+\aOneRow{ThetaRoot.criticalPoint_activeNorm_bounds}{ThetaRoot.lean}
+\aOneRow{ThetaRoot.exists_critical_triple_with_entire}{ThetaRoot.lean}
+\aOneRow{ThetaAngularShape.actual_critical_triples_unique}{ThetaAngularShapeActual.lean}
+\aOneRow{ThetaCriticalAttainer.liminf_ratio_eq_inv_activeNorm}{ThetaCriticalAttainer.lean}
+\aOneHead{Section 4: reduction for arbitrary entire functions (\cite[Section~5]{HHKK})}
+\aOneRow{StrictCapKnots.exists_eventual_cap}{StrictCapKnots.lean}
+\aOneRow{StrictCapKnots.exists_knots_of_liminf_gt}{StrictCapKnots.lean}
+\aOneRow{MixedTaylorTruncation.eventually_strict_cap}{MixedTaylorTruncation.lean}
+\aOneRow{Analytic.exists_consecutive_exposed_sequence_of_cap}{ExposedSequence.lean}
+\aOneRow{LocalKnots}{LocalKnots.lean}
+\aOneRow{PeakExclusion}{LocalKnots.lean}
+\aOneRow{DropExclusion}{LocalKnots.lean}
+\aOneRow{RiseFlatExclusion}{LocalKnots.lean}
+\aOneRow{LocalKnots.exists_reversed}{LocalKnotsReversal.lean}
+\aOneRow{eventually_constant_or_strictlyIncreasing}{GapSequence.lean}
+\aOneRow{FinalAssembly.lateGapExclusions_of_exclusions}{FinalAssemblyCore.lean}
+\aOneRow{FinalAssembly.lowerRatio_le_inv_activeNorm}{FinalAssemblyCore.lean}
+\aOneRow{FinalAssembly.sharp_of_exclusions}{FinalAssembly.lean}
+\aOneHead{Section 5: plateaus and increasing gaps (\cite[Sections~6--7]{HHKK})}
+\aOneRow{PlateauProfileExclusion.Profiles.impossible}{PlateauProfileExclusion.lean}
+\aOneRow{PlateauActualKnots.plateau_bound}{PlateauActualKnots.lean}
+\aOneRow{Analytic.nonsummable_log_plateau_lengths}{ExposedSequence.lean}
+\aOneRow{MixedPlateauLength.reversed_plateau_bound}{MixedPlateauLength.lean}
+\aOneRow{MixedPlateauLength.reciprocal_nonsummable}{MixedPlateauLength.lean}
+\aOneRow{MixedSeparatedCertificate.separated_integral_comparison}{MixedSeparatedCertificate.lean}
+\aOneRow{Certificates.MixedArithmeticData.vertex_margin_checked}{Certificates/MixedArithmeticData.lean}
+\aOneRow{MixedArithmeticComparisonCore.comparison_of_ball_margin}{MixedArithmeticComparisonCore.lean}
+\aOneRow{MixedArithmeticComparison.arithmetic_test_comparison}{MixedArithmeticComparison.lean}
+\aOneRow{MixedGapReductionVerified.increasing_impossible}{MixedGapReductionVerified.lean}
+\aOneRow{MixedGapReductionVerified.eventually_constant_gap}{MixedGapReductionVerified.lean}
+\aOneRow{MixedGapReductionVerified.bilateral_of_gap_comparisons}{MixedGapReductionVerified.lean}
+\aOneHead{Section 6: Fourier comparisons at three knots (\cite[Section~8]{HHKK})}
+\aOneRow{ThreeKnotTransport.actual_transport}{ThreeKnotTransport.lean}
+\aOneRow{ThreeKnotAnchors.norm_pivot_of_known}{ThreeKnotAnchors.lean}
+\aOneRow{SurrogateFourierDuality.re_pairing_le}{SurrogateFourierDuality.lean}
+\aOneRow{ThreeKnotDuality.actual_margin_nonpos}{ThreeKnotDuality.lean}
+\aOneRow{LocalKnotsDuality.attenuated_margin_nonpos}{LocalKnotsDuality.lean}
+\aOneRow{CyclicLoss.weighted_cubic_loss}{CyclicLoss.lean}
+\aOneRow{SurrogateCyclicCaps.two_quarter_cap}{SurrogateNormsCyclicCaps.lean}
+\aOneRow{SurrogateCyclicCaps.ap_cap}{SurrogateNormsCyclicCaps.lean}
+\aOneRow{SurrogateCyclicCaps.corrected_all_pairs_cap}{SurrogateNormsCyclicCaps.lean}
+\aOneRow{CyclicRelationFree.relationFreeEstimate}{CyclicRelationFree.lean}
+\aOneRow{CyclicTwoEdge.twoEdgeEstimate}{CyclicTwoEdge.lean}
+\aOneRow{SurrogateGrid.directed_angular_quadrature_bound}{SurrogateNormsDirectedQuadrature.lean}
+\aOneHead{Section 7: peak exclusion, with the correction (\cite[Section~9]{HHKK})}
+\aOneRow{PeakRadial.two_point}{PeakRadialTwoPoint.lean}
+\aOneRow{PeakWeighted.profileTailBound}{PeakWeightedFinal.lean}
+\aOneRow{PeakWeighted.weightedTailBound}{PeakWeightedFinal.lean}
+\aOneRow{PeakWeighted.bootstrap}{PeakWeightedBootstrap.lean}
+\aOneRow{sameSignRelation_reflect}{Correction.lean}
+\aOneRow{mod13_same_sign_relation}{Correction.lean}
+\aOneRow{mod13_no_midpoint}{Correction.lean}
+\aOneRow{mod13_sparse_reflection}{Correction.lean}
+\aOneRow{ResidueClassGap.gap_classification}{ResidueClassGap.lean}
+\aOneRow{PeakModelExclusion.three_excludes}{PeakModelExclusion.lean}
+\aOneRow{PeakModelCaps.order4up_margin_nonpos}{PeakModelCaps.lean}
+\aOneRow{PeakCover.Peak.reversed}{PeakCoverModels.lean}
+\aOneRow{PeakCover.no_peak3}{PeakCoverModels.lean}
+\aOneRow{PeakCover.no_peak2}{PeakCoverModels.lean}
+\aOneRow{PeakCover.no_peak9}{PeakCoverModels.lean}
+\aOneRow{PeakCover.nineAmbient}{PeakCoverNine.lean}
+\aOneRow{PeakCover.peakExclusion_of_covers}{PeakExclusionAssembly.lean}
+\aOneRow{cover_nine}{PeakExclusionProof.lean}
+\aOneRow{peakExclusion_of}{PeakExclusionProof.lean}
+\aOneRow{peakExclusion}{SharpMaximumTerm.lean}
+\aOneHead{Section 8: drop exclusion (\cite[Section~10]{HHKK})}
+\aOneRow{DropModelMargin.drop_margin_nonpos}{DropModelMargin.lean}
+\aOneRow{DropModelMargin.margin_excludes}{DropModelExclusion.lean}
+\aOneRow{DropPrune.energy}{DropPruneEnergy.lean}
+\aOneRow{DropPrune.known_test}{DropPruneKnown.lean}
+\aOneRow{DropCover.dropExclusion_of_covers}{DropCover.lean}
+\aOneRow{Certificates.SurrogateDCover.order2.cover}{Certificates/SurrogateDCover_order2.lean}
+\aOneRow{Certificates.SurrogateDCover.orders3to5.cover}{Certificates/SurrogateDCover_orders3to5.lean}
+\aOneRow{Certificates.SurrogateDCover.order6up.cover}{Certificates/SurrogateDCover_order6up.lean}
+\aOneRow{dropExclusion}{DropExclusionProof.lean}
+\aOneRow{riseFlat_of_drop}{LocalKnotsReversal.lean}
+\aOneHead{Section 9: localization on arithmetic windows (\cite[Section~11]{HHKK})}
+\aOneRow{LongArithmeticRuns.exists_bilateral_of_arithmetic_runs}{LongArithmeticRuns.lean}
+\aOneRow{ArithmeticLocalizationA1.bounded_by}{ArithmeticLocalizationA1.lean}
+\aOneRow{ArithmeticLocalizationA4.exists_model}{ArithmeticLocalizationA4.lean}
+\aOneRow{ArithmeticLocalizationA5.exists_model}{ArithmeticLocalizationA5.lean}
+\aOneRow{ArithmeticLocalizationA11.exists_model}{ArithmeticLocalizationA11.lean}
+\aOneRow{ArithmeticWindowBridge.rowLower_le_cap}{ArithmeticWindowBridge.lean}
+\aOneRow{ArithmeticPairBridge.rowLower_le_cap}{ArithmeticPairBridge.lean}
+\aOneRow{Certificates.ArithmeticKData.alternative}{Certificates/ArithmeticKData.lean}
+\aOneRow{ArithmeticLocalizationK.exists_model}{ArithmeticLocalizationK.lean}
+\aOneRow{ArithmeticLocalizationK.bilateral_cap_ge}{ArithmeticLocalizationK.lean}
+\aOneHead{Section 10: the sharp arithmetic comparison (\cite[Section~12]{HHKK})}
+\aOneRow{CyclicFourier.weightedQuadraticMean_eq_fourierEnergy}{CurvatureSpectralIdentity.lean}
+\aOneRow{SpectralCoercivity.active_fourierEnergy_lower}{SpectralCoercivity.lean}
+\aOneRow{PeriodicMeanComparison.actual_weighted_quadratic_le_margin}{PeriodicMeanComparison.lean}
+\aOneRow{PeriodicComparison.constant_curvature_rigidity}{PeriodicComparison.lean}
+\aOneRow{PeriodicComparison.localized_bilateral_cap_ge}{PeriodicComparison.lean}
+\aOneHead{Final theorem}
+\aOneRow{FinalAssembly.sharp_of_peakExclusion}{FinalAssemblyDrop.lean}
+\aOneRow{sharpMaximumTermTheorem}{SharpMaximumTerm.lean}
+\end{longtable}
+}

@@ -1,0 +1,637 @@
+% Section 4: reduction for arbitrary entire functions (group A).
+% Source: Section 5 of correction/main_corrected.tex (Howe--Huffman--Kohlmeyer--Kruer);
+% Lean: StrictCapKnots.lean, ExposedTies.lean, ExposedSequence.lean, MixedTransport.lean,
+% LocalKnots.lean, LocalKnotsReversal*.lean, MixedTaylorTruncation.lean,
+% MixedPolynomialReflection.lean, GapSequence.lean, MixedGapResidues.lean, MixedTest.lean,
+% MixedBlockExclusion.lean, MixedTelescoping.lean, MixedPlateauLength.lean,
+% IncreasingGapReduction.lean, MixedGapReductionVerified.lean, FinalAssemblyCore.lean,
+% FinalAssembly.lean, FinalAssemblyDrop.lean, SharpMaximumTerm.lean.
+\section{Reduction for arbitrary entire functions}\label{s04:reduction}
+
+In this section we prove the upper bound.
+
+\begin{theorem}[{\cite[Section~5]{HHKK}}]\label{s04:thm-upper}
+For every transcendental entire function $f$,
+\[
+\beta(f)=\liminf_{r\to\infty}\frac{\mu(r,f)}{M(r,f)}\le\frac1{A_*}.
+\]
+Consequently $B\le1/A_*$.
+\end{theorem}
+
+Together with Theorem~\ref{s03:thm-lower} this proves
+Theorem~\ref{s02:thm-main}; see Subsection~\ref{s04:assembly}. The proof is by
+contradiction and follows \cite[Section~5]{HHKK}. If $\beta(f)>1/A_*$, then
+all late knots of $f$ are capped by a constant $C<A_*$. Local comparisons at
+three consecutive knots, proved in the later sections, forbid three patterns
+of consecutive gaps; an elementary argument then shows that the gaps are
+eventually constant or eventually strictly increasing. Strictly increasing
+gaps are excluded by a telescoping sum of two-sided Fourier tests, and
+eventually constant gaps by the sharp arithmetic comparison. We state the
+local comparisons precisely in Subsection~\ref{s04:inputs} and prove
+everything else here.
+
+\subsection{A strict cap}\label{s04:cap}
+
+\begin{lemma}\label{s04:lem-cap}
+Let $f$ be transcendental entire and $A>0$ with $\beta(f)>1/A$. Then there are
+$0<C<A$ and $R_0>0$ such that $M(r,f)\le C\mu(r,f)$ for all $r\ge R_0$.
+\end{lemma}
+
+\begin{proof}
+Choose $b$ with $1/A<b<\beta(f)$. By definition of the limit inferior,
+$\mu(r,f)/M(r,f)>b$ for all large $r$, that is $M(r,f)<b^{-1}\mu(r,f)$. Put $C=b^{-1}<A$.
+\end{proof}
+
+If $A=A_*$, then $C<A_*<1.70917143<C_0$ and $C^2<3$ (Subsection~\ref{s02:constants}).
+
+\subsection{The exposed sequence}\label{s04:exposed}
+
+\begin{lemma}\label{s04:lem-triple}
+Let $f$ be entire and $r>0$ with $M(r,f)\le C\mu(r,f)$, where $C<\sqrt3$ and
+$\mu(r,f)>0$. Then at most two indices are maximal at $r$.
+\end{lemma}
+
+\begin{proof}
+If $S$ is a set of maximal indices at $r$, Lemma~\ref{s02:lem-basic}(2) gives
+$|S|\,\mu(r,f)^2\le M(r,f)^2\le C^2\mu(r,f)^2<3\mu(r,f)^2$.
+\end{proof}
+
+\begin{lemma}[Lifespan of a maximal index]\label{s04:lem-lifespan}
+Let $f$ be transcendental entire, $r>0$, and $n$ maximal at $r$. There are
+$R\ge r$ and $m>n$ such that $n$ is maximal at every $\rho\in[r,R]$, both $n$
+and $m$ are maximal at $R$, and $n$ is not maximal at any $\rho>R$.
+\end{lemma}
+
+\begin{proof}
+Let $I=\{\rho\ge r: n\text{ is maximal at }\rho\}$. By
+Lemma~\ref{s02:lem-basic}(4), $I$ is an interval containing $r$. It is closed,
+because maximality of $n$ at $\rho$ is the intersection of the closed
+conditions $|a_n|\rho^n\ge|a_j|\rho^j$. It is bounded: $f$ is not a polynomial,
+so some $j>n$ has $a_j\ne0$, and $|a_j|\rho^j>|a_n|\rho^n$ for large $\rho$. Hence
+$I=[r,R]$. Take $\rho_i\downarrow R$ with $\rho_i\in(R,R+1)$ and let $k_i$ be
+maximal at $\rho_i$. Then $k_i\ne n$, and by Lemma~\ref{s02:lem-basic}(3)
+$n\le k_i\le k'$, where $k'$ is any index maximal at $R+1$. Some value $m>n$
+occurs infinitely often among the $k_i$, and by continuity $m$ is maximal at $R$.
+\end{proof}
+
+\begin{proposition}[{\cite[Section~5]{HHKK}}]\label{s04:prop-exposed}
+Let $f$ be transcendental entire and $R_0>0$, and assume that no radius
+$r\ge R_0$ has three maximal indices. Then there are radii
+$R_0\le r_1<r_2<\cdots$ with $r_k\to\infty$ and indices $n_0<n_1<n_2<\cdots$ such
+that, for every $k\ge1$:
+\begin{enumerate}
+\item the maximal indices at $r_k$ are exactly $n_{k-1}$ and $n_k$;
+\item $n_k$ is maximal on $[r_k,r_{k+1}]$ and is the only maximal index on $(r_k,r_{k+1})$.
+\end{enumerate}
+Moreover $\sum_k\Delta_k=\infty$, where $\Delta_k=\log r_{k+1}-\log r_k>0$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{s04:lem-lifespan} to an index maximal at $R_0$; it yields a
+radius $r_1\ge R_0$ at which two indices $n_0<n_1$ are maximal, and by
+hypothesis no others. Given $r_k$ with exactly $n_{k-1},n_k$ maximal there,
+apply Lemma~\ref{s04:lem-lifespan} to $n_k$ at $r_k$. It yields
+$r_{k+1}\ge r_k$ and $n_{k+1}>n_k$ with $n_k,n_{k+1}$ maximal at $r_{k+1}$ and
+$n_k$ maximal on $[r_k,r_{k+1}]$. If $r_{k+1}=r_k$, then $n_{k-1},n_k,n_{k+1}$
+would all be maximal at $r_k$; so $r_{k+1}>r_k$, and (1), (2) follow from the
+hypothesis and Lemma~\ref{s02:lem-basic}(4). If the radii were bounded by
+$\rho$, Lemma~\ref{s02:lem-basic}(3) would bound every $n_k$ by an index
+maximal at $2\rho$, contradicting $n_k\ge k$. Finally
+$\sum_{k<K}\Delta_k=\log r_K-\log r_1\to\infty$.
+\end{proof}
+
+The paper \cite{HHKK} describes the same sequence through the upper envelope
+of the affine functions $\log|a_n|+n\tau$, which is locally the maximum of
+finitely many of them. The formal proof builds it from maximal lifespans as
+above; the argument for the endpoint of a lifespan adapts Tomar's proof of
+the existence of transition events in \cite{Tomar}.
+
+From now on we use the notation of Subsection~\ref{s02:knots}: gaps
+$d_k=n_k-n_{k-1}$, plateau lengths $\Delta_k$ and normalized profiles $H_k$
+with coefficients $h_k(j)$ and phases $A_k=h_k(d_k)$. We also put
+\[
+x_k=e^{-d_{k-1}\Delta_{k-1}}=(r_{k-1}/r_k)^{d_{k-1}},\qquad
+y_k=e^{-d_{k+1}\Delta_k}=(r_k/r_{k+1})^{d_{k+1}},
+\]
+both in $(0,1)$.
+
+\begin{lemma}[Coefficient transport]\label{s04:lem-transport}
+For every $k\ge1$ and $j\in\Z$,
+\[
+h_{k+1}(j)=\overline{A_k}\,e^{j\Delta_k}\,h_k(j+d_k).
+\]
+In particular $h_k(-d_{k-1})=x_k\overline{A_{k-1}}$ and
+$h_k(d_k+d_{k+1})=y_kA_kA_{k+1}$. If $M(r_k,f)\le C\mu(r_k,f)$, then
+$2+x_k^2+y_k^2\le C^2$.
+\end{lemma}
+
+\begin{proof}
+By definition $h_k(j+d_k)=a_{n_k+j}r_k^{\,j+d_k}/a_{n_{k-1}}$ and
+$A_k=a_{n_k}r_k^{\,d_k}/a_{n_{k-1}}$, so $h_k(j+d_k)/A_k=a_{n_k+j}r_k^{\,j}/a_{n_k}$.
+Multiplying by $(r_{k+1}/r_k)^j=e^{j\Delta_k}$ gives $h_{k+1}(j)$, and
+$1/A_k=\overline{A_k}$. Taking $j=-d_k$ gives
+$h_{k+1}(-d_k)=x_{k+1}\overline{A_k}$ since $h_k(0)=1$; taking $j=d_{k+1}$ gives
+$A_{k+1}=\overline{A_k}y_k^{-1}h_k(d_k+d_{k+1})$. For the last claim, the four
+coefficients of $H_k$ at the distinct frequencies $-d_{k-1},0,d_k,d_k+d_{k+1}$
+have moduli $x_k,1,1,y_k$, and Bessel's inequality gives
+$2+x_k^2+y_k^2\le\langle|H_k|^2\rangle\le C^2$.
+\end{proof}
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s04:lem-cap}: \lean{StrictCapKnots.exists_eventual_cap}.
+Lemma~\ref{s04:lem-triple}: \lean{Analytic.card_isMax_le_two_of_cap},
+\lean{Analytic.not_three_distinct_isMax} and
+\lean{Analytic.noTripleMaxAt_of_cap} (\lean{ExposedTies.lean}).
+Lemma~\ref{s04:lem-lifespan}: \lean{Analytic.exists_last_transition},
+adapted from \lean{Mt51a.exists_event} \cite{Tomar}.
+Proposition~\ref{s04:prop-exposed}:
+\lean{Analytic.exists_successor_transitionState},
+\lean{Analytic.exposed_radii_tendsto_atTop},
+\lean{Analytic.exists_consecutive_exposed_sequence},
+\lean{Analytic.exists_consecutive_exposed_sequence_of_cap} and
+\lean{Analytic.nonsummable_log_plateau_lengths}
+(\lean{ExposedSequence.lean}); the cap and the sequence are combined in
+\lean{StrictCapKnots.exists_knots_of_liminf_gt}. The sequence is the
+structure \lean{MixedTransport.Knots}; its field
+\lean{index k} is the lower tied index at \lean{radius k}, so Lean's
+\lean{radius k}, \lean{index k}, \lean{index (k+1)} and \lean{gap k}
+correspond to $r_k$, $n_{k-1}$, $n_k$ and $d_k$ here. Lemma~\ref{s04:lem-transport}:
+\lean{MixedTransport.Knots.transport},
+\lean{MixedTransport.Knots.left_anchor},
+\lean{MixedTransport.Knots.right_anchor} and
+\lean{MixedBlockExclusion.four_term_energy}.
+\end{leanremark}
+
+\subsection{Three consecutive knots, truncation and reversal}\label{s04:reversal}
+
+The local comparisons concern only three radii and four tied indices. We
+state them for an arbitrary entire function, not necessarily transcendental,
+so that they apply to Taylor polynomials.
+
+\begin{definition}\label{s04:def-local}
+Let $g$ be entire. A \emph{local knot triple} of $g$ consists of radii
+$0<\rho_0<\rho_1<\rho_2$ and indices $m_0<m_1<m_2<m_3$ such that $m_l$ and
+$m_{l+1}$ are maximal for $g$ at $\rho_l$, $l=0,1,2$. Its gaps are
+$g_l=m_{l+1}-m_l$. It is \emph{capped by $C$} if $M(\rho_l,g)\le C\mu(\rho_l,g)$
+for $l=0,1,2$.
+\end{definition}
+
+Three consecutive knots $r_{k-1},r_k,r_{k+1}$ of Proposition~\ref{s04:prop-exposed}
+with the indices $n_{k-2},n_{k-1},n_k,n_{k+1}$ form a local knot triple with
+gaps $(d_{k-1},d_k,d_{k+1})$.
+
+\begin{lemma}[Truncation {\cite[Section~5]{HHKK}}]\label{s04:lem-truncation}
+Let $f$ be entire, let $\rho_1,\dots,\rho_L>0$ be radii with $\mu(\rho_l,f)>0$,
+let $n_l$ be maximal at $\rho_l$ and $M(\rho_l,f)\le C\mu(\rho_l,f)$, and let
+$D>C$. For $m\ge1$ let $p_m(z)=\sum_{n<m}a_nz^n$. For all sufficiently large
+$m$, every index $n<m$ that is maximal for $f$ at some $\rho_l$ is maximal for
+$p_m$ at $\rho_l$, $\mu(\rho_l,p_m)=\mu(\rho_l,f)$, and
+$M(\rho_l,p_m)\le D\mu(\rho_l,p_m)$ for all $l$.
+\end{lemma}
+
+\begin{proof}
+For $m>n$ the coefficients of $p_m$ agree with those of $f$ up to index $m-1$
+and vanish afterwards, so every term of $p_m$ is at most the corresponding
+term of $f$ while the term of index $n$ is unchanged. This gives the first two
+claims. Since $p_m\to f$ uniformly on compact sets,
+$M(\rho_l,p_m)\le M(\rho_l,f)+(D-C)\mu(\rho_l,f)\le D\mu(\rho_l,p_m)$ for large $m$.
+\end{proof}
+
+\begin{lemma}[Reflection]\label{s04:lem-reflection}
+Let $p$ be a polynomial of degree at most $m$ and $p^\sharp(z)=z^mp(1/z)$. For
+$r>0$ the index $m-j$ is maximal for $p^\sharp$ at $1/r$ if and only if $j$ is
+maximal for $p$ at $r$, and
+\[
+\mu(1/r,p^\sharp)=r^{-m}\mu(r,p),\qquad M(1/r,p^\sharp)=r^{-m}M(r,p).
+\]
+In particular the normalized norms of $p^\sharp$ at $1/r$ and of $p$ at $r$ coincide.
+\end{lemma}
+
+\begin{proof}
+The coefficient of $z^{m-j}$ in $p^\sharp$ is $a_j$, and
+$|a_j|r^{-(m-j)}=r^{-m}|a_j|r^j$. For $|z|=1/r$ we have
+$|p^\sharp(z)|=r^{-m}|p(1/z)|$, and $1/z$ runs over the circle $|w|=r$.
+\end{proof}
+
+\begin{proposition}[Finite Taylor reversal {\cite[Section~5]{HHKK}}]\label{s04:prop-reversal}
+Let $f$ be entire and let $(\rho_l;m_l)$ be a local knot triple of $f$ capped
+by $C$, with $\mu(\rho_l,f)>0$. For every $D>C$ there is a polynomial $g$ with
+a local knot triple capped by $D$ whose radii are
+$1/\rho_2<1/\rho_1<1/\rho_0$ and whose gaps are $(g_2,g_1,g_0)$.
+\end{proposition}
+
+\begin{proof}
+Choose $m>m_3$ as in Lemma~\ref{s04:lem-truncation} for the three radii and
+let $g=p_m^\sharp$. By Lemmas~\ref{s04:lem-truncation} and~\ref{s04:lem-reflection},
+the indices $m-m_3<m-m_2<m-m_1<m-m_0$ and the radii $1/\rho_2<1/\rho_1<1/\rho_0$
+form a local knot triple of $g$, capped by $D$, with gaps $g_2,g_1,g_0$.
+\end{proof}
+
+\begin{leanremark}\raggedright
+Definition~\ref{s04:def-local}: the structure \lean{LocalKnots} and
+\lean{LocalKnots.Capped} (\lean{LocalKnots.lean}); a global sequence
+gives local triples by \lean{MixedTransport.Knots.toLocal}.
+Lemma~\ref{s04:lem-truncation}: \lean{MixedTaylorTruncation.isMax_taylor},
+\lean{MixedTaylorTruncation.maxTerm_taylor} and
+\lean{MixedTaylorTruncation.eventually_strict_cap}.
+Lemma~\ref{s04:lem-reflection}: \lean{MixedPolynomialReflection.reflected_isMax},
+\lean{MixedPolynomialReflection.reflected_maxTerm},
+\lean{MixedPolynomialReflection.reflected_maxModulus_le} and
+\lean{MixedPolynomialReflection.reflected_cap} (the inequality
+$M(1/r,p^\sharp)\le r^{-m}M(r,p)$ suffices).
+Proposition~\ref{s04:prop-reversal}: \lean{LocalKnots.reversed},
+\lean{LocalKnots.reversed_gap},
+\lean{LocalKnots.eventually_reversed_capped} and
+\lean{LocalKnots.exists_reversed} (\lean{LocalKnotsReversal.lean}), with the
+explicit forms \lean{LocalKnots.exists_reversed_gaps} and
+\lean{LocalKnots.exists_reversed_ratios}
+(\lean{LocalKnotsReversalSymmetry.lean}).
+\end{leanremark}
+
+\subsection{The local comparisons}\label{s04:inputs}
+
+The following results of \cite{HHKK} are proved in later sections of this
+paper; here they are used as stated.
+
+\begin{theorem}[Strict peak, {\cite[Theorem~9.1]{HHKK}}]\label{s04:thm-peak}
+Let $g$ be entire and let a local knot triple of $g$ be capped by some
+$C<C_0$. Then it is not the case that $g_0<g_1$ and $g_2<g_1$.
+\end{theorem}
+
+This is the result whose proof required the correction of the residue
+classification of \cite[Section~9.2]{HHKK}; see the section on the strict peak.
+
+\begin{theorem}[Drop after two equal gaps, {\cite[Theorem~10.1]{HHKK}}]\label{s04:thm-drop}
+Let $g$ be entire and let a local knot triple of $g$ be capped by $C_0$.
+Then it is not the case that $g_0=g_1$ and $g_2<g_1$.
+\end{theorem}
+
+\begin{corollary}[Rise followed by equality]\label{s04:cor-riseflat}
+Let $g$ be entire and let a local knot triple of $g$ be capped by some
+$C<C_0$. Then it is not the case that $g_0<g_1$ and $g_1=g_2$.
+\end{corollary}
+
+\begin{proof}
+If $g_0<g_1=g_2$, Proposition~\ref{s04:prop-reversal} with $D=C_0$ gives a
+local knot triple capped by $C_0$ with gaps $(g_2,g_1,g_0)$, that is two equal
+gaps followed by a strictly smaller one. This contradicts
+Theorem~\ref{s04:thm-drop}.
+\end{proof}
+
+\begin{theorem}[Plateau bound, {\cite[Theorem~6.1]{HHKK}}]\label{s04:thm-plateau}
+Let $g$ be entire, $0<t<r<s$, and $0<E<d$. Suppose that $N$ is maximal at $t$
+and $r$, that $N+d$ is maximal at $r$ and $s$, that $N+d+E$ is maximal at $s$,
+and that $M\le C_0\mu$ at $r$ and at $s$. Then $(t/r)^d>1/2500$.
+\end{theorem}
+
+\begin{corollary}[{\cite[Section~5]{HHKK}}]\label{s04:cor-plateau}
+In the setting of Proposition~\ref{s04:prop-exposed}, let $k\ge2$ with
+$d_{k-1}<d_k$, and suppose that $r_{k-1}$ and $r_k$ are capped by some $C<C_0$.
+Then $d_k\Delta_k<\log2500$.
+\end{corollary}
+
+\begin{proof}
+Put $N=n_{k-2}$, $P=d_{k-1}$, $D=d_k$, and $t=r_{k-1}$, $r=r_k$, $s=r_{k+1}$.
+Then $N,N+P$ are maximal at $t$, $N+P,N+P+D$ at $r$, and $N+P+D$ at $s$. Choose
+$m>N+P+D$ as in Lemma~\ref{s04:lem-truncation} for the radii $t,r,s$ with
+$D'=C_0>C$, and let $g=p_m^\sharp$. By Lemma~\ref{s04:lem-reflection}, with
+$N'=m-(N+P+D)$, the index $N'$ is maximal for $g$ at $1/s$ and $1/r$, $N'+D$
+at $1/r$ and $1/t$, and $N'+D+P$ at $1/t$, and $g$ is capped by $C_0$ at $1/r$
+and $1/t$. Since $0<P<D$, Theorem~\ref{s04:thm-plateau} applies to $g$ at
+$1/s<1/r<1/t$ and gives $(r/s)^{D}>1/2500$, that is $d_k\Delta_k<\log2500$.
+\end{proof}
+
+In the original order, Corollary~\ref{s04:cor-plateau} bounds the plateau
+that follows the larger gap of an increase; in the reversed order it is the
+plateau preceding a decrease, which is the situation of Theorem~\ref{s04:thm-plateau}.
+
+For the increasing case we use the two-sided Fourier test of
+\cite[Sections~5 and~7]{HHKK}. For integers $0<P<D<R$, reals $x,y\ge0$ and unit
+complex numbers $\sigma,\sigma_-,\sigma_+$, put $z=\sigma e^{iD\theta}$,
+$u=\sigma_- e^{iP\theta}$, $v=\sigma_+ e^{iR\theta}$ and
+\[
+T(\theta)=\tfrac13z^{-1}(1+z)^3+\tfrac13x\,(u^{-1}-u)+\tfrac13y\,z\,(v-v^{-1}),
+\qquad N(x,y)=2+\tfrac13(x^2+y^2).
+\]
+Explicitly, $T$ is the trigonometric polynomial with frequencies
+$-D,0,D,2D,-P,P,D+R,D-R$ and coefficients
+$\bar\sigma/3,\ 1,\ \sigma,\ \sigma^2/3,\ x\bar\sigma_-/3,\ -x\sigma_-/3,\ y\sigma\sigma_+/3,\ -y\sigma\bar\sigma_+/3$.
+
+\begin{theorem}[Two-sided tests, {\cite[Lemma~7.1]{HHKK}}]\label{s04:thm-mix}
+Let $0<P<D<R$, $x,y\ge0$ with $x^2+y^2\le1$, and $|\sigma|=|\sigma_-|=|\sigma_+|=1$.
+\begin{enumerate}
+\item If the residues $P,-P,R,-R\pmod D$ are distinct and nonzero, then
+$\tfrac{43}{25}\|T\|_1<N(x,y)$.
+\item If $P+R=2D$ and $D/\gcd(D,P)\ge2048$, then $\tfrac{12}{7}\|T\|_1<N(x,y)$.
+\end{enumerate}
+In both cases $\tfrac{12}{7}\|T\|_1\le N(x,y)$.
+\end{theorem}
+
+The last sentence follows from $12/7<43/25$. The sharp arithmetic comparison
+enters through the following statement, which combines the localization on
+arithmetic windows \cite[Section~11]{HHKK} with \cite[Theorem~12.1]{HHKK}.
+
+\begin{theorem}[Constant gaps, {\cite[Sections~11--12]{HHKK}}]\label{s04:thm-arith}
+Let $f$ be entire and let $(r_k,n_k)$ be a sequence of radii and indices as
+in Proposition~\ref{s04:prop-exposed}, at least from some index on, such that
+$d_k=d$ is constant for $k\ge K$ and every knot $r_k$, $k\ge K$, is capped by
+$C$, where $C\le C_0$. Then $A_*\le C$.
+\end{theorem}
+
+In the formal proof the hypotheses produce a bilateral sequence of curvatures
+$w_j$, $j\in\Z$, limits of the ratios $a_{n_{j-1}}a_{n_{j+1}}/a_{n_j}^2$ along
+longer and longer arithmetic runs, with $|w_j|\le\sqrt{C^2-2}<1$ and all
+bilateral profiles bounded by $C$. The localization and the sharp comparison
+then give $A_*\le C$.
+
+\begin{leanremark}\raggedright
+The three local statements are the propositions \lean{PeakExclusion},
+\lean{DropExclusion} and \lean{RiseFlatExclusion} in
+\lean{LocalKnots.lean}. They are proved as \lean{peakExclusion}
+(\lean{SharpMaximumTerm.lean}), \lean{dropExclusion}
+(\lean{DropExclusionProof.lean}) and \lean{FinalAssembly.riseFlatExclusion}
+(\lean{FinalAssemblyDrop.lean}); Corollary~\ref{s04:cor-riseflat} is
+\lean{riseFlat_of_drop}. Theorem~\ref{s04:thm-plateau} is
+\lean{PlateauActualKnots.plateau_bound}, and
+Corollary~\ref{s04:cor-plateau} is
+\lean{MixedPlateauLength.reversed_plateau_bound} and
+\lean{MixedPlateauLength.knot_length_bound}. The test $T$ and $N$ are
+\lean{MixedTest.test} and \lean{MixedTest.numerator}.
+Theorem~\ref{s04:thm-mix}(1) enters through the proposition
+\lean{MixedSeparatedIntegral.SeparatedIntegralComparison}, proved as
+\lean{MixedSeparatedCertificate.separated_integral_comparison}, and
+\lean{MixedSeparatedIntegral.separated_margin}; part~(2) is the
+proposition \lean{IncreasingGapReduction.ArithmeticTestComparison}
+(stated with the non-strict conclusion, which suffices), proved as
+\lean{MixedArithmeticComparison.arithmetic_test_comparison}.
+Theorem~\ref{s04:thm-arith} is the composition of
+\lean{LongArithmeticRuns.exists_bilateral_of_constant_exposed_gap}
+and \lean{ArithmeticLocalizationK.bilateral_cap_ge}, the latter
+resting on \lean{PeriodicComparison.localized_bilateral_cap_ge}.
+\end{leanremark}
+
+\subsection{Classification of gap sequences}\label{s04:classification}
+
+Let $(d_k)$ be any sequence of natural numbers and $K$ an index. We say that
+$(d_k)$ has
+\begin{itemize}
+\item \emph{no late peak} if there is no $k\ge K$ with $d_k<d_{k+1}$ and $d_{k+2}<d_{k+1}$;
+\item \emph{no late flat drop} if there is no $k\ge K$ with $d_k=d_{k+1}$ and $d_{k+2}<d_{k+1}$;
+\item \emph{no late rise-flat} if there is no $k\ge K$ with $d_k<d_{k+1}$ and $d_{k+1}=d_{k+2}$.
+\end{itemize}
+
+\begin{lemma}\label{s04:lem-descent}
+Assume no late peak and no late flat drop. If $k\ge K$ and $d_{k+2}<d_{k+1}$,
+then $d_{k+1}<d_k$. Consequently, if $m\ge0$ and $d_{K+m+1}<d_{K+m}$, then
+$d_{K+m+1}+m+1\le d_K$.
+\end{lemma}
+
+\begin{proof}
+If $d_k<d_{k+1}$ we would have a late peak, and if $d_k=d_{k+1}$ a late flat
+drop; hence $d_{k+1}<d_k$. The second claim follows by induction on $m$: a
+descent at $K+m$ forces descents at $K+m-1,\dots,K$, and a strictly decreasing
+chain of $m+2$ natural numbers starting at $d_K$ ends at most at $d_K-m-1$.
+\end{proof}
+
+\begin{lemma}\label{s04:lem-nondecreasing}
+Assume no late peak and no late flat drop. Then $d_k\le d_{k+1}$ for all
+$k\ge K+d_K$. If moreover there is no late rise-flat, then $d_k<d_{k+1}$ for
+some $k\ge K+d_K$ implies $d_{k+1}<d_{k+2}$.
+\end{lemma}
+
+\begin{proof}
+If $d_{k+1}<d_k$ with $k=K+m$ and $m\ge d_K$, Lemma~\ref{s04:lem-descent}
+gives $m+1\le d_K$, a contradiction. For the second claim, $d_{k+1}\le d_{k+2}$
+by the first, and equality would be a late rise-flat.
+\end{proof}
+
+\begin{proposition}[{\cite[Section~5]{HHKK}}]\label{s04:prop-dichotomy}
+If $(d_k)$ has no late peak, no late flat drop and no late rise-flat, then
+there is $N\ge K$ such that either $d_{N+j}=d_N$ for all $j\ge0$, or
+$(d_{N+j})_{j\ge0}$ is strictly increasing.
+\end{proposition}
+
+\begin{proof}
+Let $N_0=K+d_K$. If $d_k<d_{k+1}$ for some $k\ge N_0$, then by
+Lemma~\ref{s04:lem-nondecreasing} and induction the sequence is strictly
+increasing from $N=k$ on. Otherwise $d_k\le d_{k+1}$ and $d_k\not<d_{k+1}$ for
+all $k\ge N_0$, so the sequence is constant from $N=N_0$ on.
+\end{proof}
+
+\begin{leanremark}\raggedright
+The three conditions are \lean{NoLatePeak}, \lean{NoLateFlatDrop}
+and \lean{NoLateRiseFlat} (\lean{GapSequence.lean}).
+Lemma~\ref{s04:lem-descent}: \lean{descent_propagates_backwards} and
+\lean{descent_chain_bound}. Lemma~\ref{s04:lem-nondecreasing}:
+\lean{eventually_nondecreasing_of_forbidden_patterns} and
+\lean{increase_propagates_forward}.
+Proposition~\ref{s04:prop-dichotomy}:
+\lean{eventually_constant_or_strictlyIncreasing}.
+\end{leanremark}
+
+\subsection{Exclusion of increasing gaps}\label{s04:increasing}
+
+\begin{lemma}\label{s04:lem-reciprocal}
+Let $d_k>0$ and $\Delta_k\ge0$ with $\sum_k\Delta_k=\infty$, and suppose
+$d_k\Delta_k\le c$ for all large $k$. Then $\sum_k1/d_k=\infty$.
+\end{lemma}
+
+\begin{proof}
+For large $k$, $\Delta_k\le c/d_k$; summability of $1/d_k$ would give
+summability of $\Delta_k$.
+\end{proof}
+
+\begin{lemma}[{\cite[Section~5]{HHKK}}]\label{s04:lem-blocks}
+Let $(d_k)$ be positive and nondecreasing from some index on with
+$\sum_k1/d_k=\infty$. For every $\theta>1$, every length $L\ge1$ and every $K$
+there is $b\ge K$ with $d_{b+i+1}\le\theta d_{b+i}$ for $0\le i<L$.
+\end{lemma}
+
+\begin{proof}
+Suppose not, for some $\theta,L,K$, which we may take beyond the index where
+monotonicity starts. Then every block $\{K+Lj,\dots,K+L(j+1)\}$ contains a
+step with $d_{i+1}>\theta d_i$, and by monotonicity
+$d_{K+L(j+1)}>\theta d_{K+Lj}$. Hence $1/d_{K+Lj}$ decays geometrically, and,
+again by monotonicity, $\sum_{k\ge K}1/d_k\le L\sum_{j\ge0}1/d_{K+Lj}<\infty$, a
+contradiction.
+\end{proof}
+
+\begin{lemma}[{\cite[Section~5]{HHKK}}]\label{s04:lem-residues}
+Let $\varepsilon=10^{-4}$ and $0<P<D<R$ be integers with $D\le(1+\varepsilon)P$ and
+$R\le(1+\varepsilon)D$. Then either the residues $P,-P,R,-R\pmod D$ are distinct
+and nonzero, or $P+R=2D$ and $D/\gcd(D,P)\ge10001$.
+\end{lemma}
+
+\begin{proof}
+The residues are represented by $P$, $D-P$, $R-D$ and $2D-R$, all in $(0,D)$
+because $R<2D$. Two of them are small, $D-P\le\varepsilon D/(1+\varepsilon)$ and
+$R-D\le\varepsilon D$, and two are large, $P\ge D/(1+\varepsilon)$ and
+$2D-R\ge(1-\varepsilon)D$; so a small one never equals a large one. Moreover
+$P=2D-R$ and $D-P=R-D$ are both equivalent to $P+R=2D$. If $P+R=2D$, then
+$\gcd(D,P)$ divides $D-P>0$, so
+$D/\gcd(D,P)\ge D/(D-P)\ge(1+\varepsilon)/\varepsilon=10001$.
+\end{proof}
+
+At a knot $k\ge2$ of Proposition~\ref{s04:prop-exposed} let $T_k$ be the test
+with $P=d_{k-1}$, $D=d_k$, $R=d_{k+1}$, $x=x_k$, $y=y_k$, $\sigma=A_k$,
+$\sigma_-=A_{k-1}$, $\sigma_+=A_{k+1}$, let $N_k=N(x_k,y_k)$, and put
+\[
+U_k=\tfrac13h_k(-d_k)A_k,\qquad V_k=\tfrac13h_k(2d_k)\overline{A_k}^{\,2},
+\]
+so that $|U_k|,|V_k|\le1/3$.
+
+\begin{lemma}[Pairing identity {\cite[Section~5]{HHKK}}]\label{s04:lem-pairing}
+For every $k\ge2$,
+\[
+\Re\,\bigl\langle H_k\overline{T_k}\bigr\rangle
+=N_k+\Re(U_k-U_{k+1})+\Re(V_k-V_{k-1})
+\le\frac{M(r_k,f)}{\mu(r_k,f)}\,\|T_k\|_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+By orthogonality, $\langle H_k\overline{T_k}\rangle$ is the sum over the eight
+frequencies of $T_k$ of $h_k(\omega)$ times the conjugate coefficient. Using
+$h_k(0)=1$, $h_k(d_k)=A_k$ and the anchors of Lemma~\ref{s04:lem-transport},
+the frequencies $0,D,-P,D+R$ contribute $1+1+x_k^2/3+y_k^2/3=N_k$, and the
+frequencies $-D$ and $2D$ contribute $U_k+V_k$. The remaining two
+contributions are $-\tfrac13x_kh_k(d_{k-1})\overline{A_{k-1}}$ and
+$-\tfrac13y_kh_k(d_k-d_{k+1})\overline{A_k}A_{k+1}$. By the transport identity,
+$h_k(d_{k-1})=\overline{A_{k-1}}e^{d_{k-1}\Delta_{k-1}}h_{k-1}(2d_{k-1})$, and
+since $x_ke^{d_{k-1}\Delta_{k-1}}=1$ the first equals $-V_{k-1}$. Likewise
+$h_{k+1}(-d_{k+1})=\overline{A_k}\,y_k\,h_k(d_k-d_{k+1})$, so the second equals
+$-U_{k+1}$. The inequality is H\"older's inequality,
+$|\langle H_k\overline{T_k}\rangle|\le\sup|H_k|\,\|T_k\|_1$.
+\end{proof}
+
+The terms $U_k$ and $V_k$ thus cancel between neighbouring knots: this is the
+cancellation of $z_k^2/3$ at knot $k$ against $-x_{k+1}z_k/3$ at knot $k+1$, and
+of $z_{k+1}^{-1}/3$ at knot $k+1$ against $-y_kz_kz_{k+1}^{-1}/3$ at knot $k$,
+described in \cite[Section~5]{HHKK}.
+
+\begin{proposition}[{\cite[Section~5]{HHKK}}]\label{s04:prop-224}
+There is no index $b\ge1$ such that, for the $224$ knots $k=b+1,\dots,b+224$,
+each $r_k$ is capped by $C_0$ and $\tfrac{12}{7}\|T_k\|_1\le N_k$.
+\end{proposition}
+
+\begin{proof}
+Summing Lemma~\ref{s04:lem-pairing} over $k=b+1,\dots,b+224$, the boundary
+terms telescope:
+\[
+\sum_kN_k+\Re(U_{b+1}-U_{b+225})+\Re(V_{b+224}-V_b)\le C_0\sum_k\|T_k\|_1
+\le\frac{7C_0}{12}\sum_kN_k .
+\]
+The four remaining boundary terms are at most $4/3$ in absolute value, and
+$N_k\ge2$. Since $1-7C_0/12=1787/600000>0$,
+\[
+\frac43\ge\Bigl(1-\frac{7C_0}{12}\Bigr)\sum_kN_k\ge2\cdot224\cdot\frac{1787}{600000}
+=\frac{800576}{600000}>\frac{800000}{600000}=\frac43,
+\]
+a contradiction.
+\end{proof}
+
+\begin{proposition}[{\cite[Section~5]{HHKK}}]\label{s04:prop-increasing}
+In the setting of Proposition~\ref{s04:prop-exposed}, suppose that all knots are
+capped by some $C<C_0$. Then the gap sequence is not eventually strictly increasing.
+\end{proposition}
+
+\begin{proof}
+Suppose $d_k<d_{k+1}$ for all $k\ge K$, where we may take $K\ge1$. By Corollary~\ref{s04:cor-plateau},
+$d_k\Delta_k<\log2500$ for $k>K$, and $\sum_k\Delta_k=\infty$ by
+Proposition~\ref{s04:prop-exposed}; Lemma~\ref{s04:lem-reciprocal} gives
+$\sum_k1/d_k=\infty$. Lemma~\ref{s04:lem-blocks} with $\theta=1+10^{-4}$ and
+$L=225$ gives $b\ge K$ with $d_{i+1}\le(1+10^{-4})d_i$ for $b\le i<b+225$. At each
+knot $k=b+1,\dots,b+224$ the gaps $P=d_{k-1}<D=d_k<R=d_{k+1}$ satisfy the
+hypotheses of Lemma~\ref{s04:lem-residues}, and $x_k^2+y_k^2\le C_0^2-2<1$ by
+Lemma~\ref{s04:lem-transport}. By Lemma~\ref{s04:lem-residues} and
+Theorem~\ref{s04:thm-mix} (case (1), or case (2) since $10001\ge2048$), we get
+$\tfrac{12}{7}\|T_k\|_1\le N_k$ at all $224$ knots, contradicting
+Proposition~\ref{s04:prop-224}.
+\end{proof}
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s04:lem-reciprocal}: \lean{nonsummable_reciprocal_of_plateau_bound}
+and \lean{IncreasingGapReduction.reciprocal_nonsummable_of_length_bound};
+for the knot sequence, \lean{MixedPlateauLength.reciprocal_nonsummable}.
+Lemma~\ref{s04:lem-blocks}: \lean{nonsummable_reciprocal_nearEqual_blocks}
+and \lean{nonsummable_reciprocal_nearEqual_blocks_of_monotone_tail}.
+Lemma~\ref{s04:lem-residues}: \lean{MixedGapResidues.dichotomy},
+\lean{MixedGapResidues.separated_of_not_arithmetic} and
+\lean{MixedGapResidues.large_relative_order}.
+Lemma~\ref{s04:lem-pairing}: \lean{MixedTest.rawPairing_identity},
+\lean{MixedTest.left_cancellation}, \lean{MixedTest.right_cancellation},
+\lean{MixedTest.actual_pairing} and
+\lean{MixedBlockExclusion.local_pairing_cap}; the bound
+$x_k^2+y_k^2\le1$ is \lean{MixedBlockExclusion.parameters_in_unit_ball}.
+Proposition~\ref{s04:prop-224}: \lean{MixedTelescoping.block_bound},
+\lean{MixedTelescoping.impossible_224} and
+\lean{MixedBlockExclusion.impossible_224_actual}.
+Proposition~\ref{s04:prop-increasing}:
+\lean{IncreasingGapReduction.mixed_knot_margin},
+\lean{IncreasingGapReduction.increasing_impossible} and
+\lean{MixedGapReductionVerified.increasing_impossible}.
+\end{leanremark}
+
+\subsection{Proof of the main theorem}\label{s04:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{s04:thm-upper}]
+Suppose $\beta(f)>1/A_*$ for a transcendental entire $f$. By
+Lemma~\ref{s04:lem-cap} there are $C<A_*$ and $R_0$ with $M\le C\mu$ on
+$[R_0,\infty)$; then $C<C_0$ and $C^2<3$. By Lemma~\ref{s04:lem-triple} no
+radius $r\ge R_0$ has three maximal indices, so
+Proposition~\ref{s04:prop-exposed} gives the exposed sequence, all of whose knots
+are capped by $C$. Any three consecutive knots form a local knot triple capped by
+$C$, so by Theorem~\ref{s04:thm-peak}, Theorem~\ref{s04:thm-drop} (as $C<C_0$)
+and Corollary~\ref{s04:cor-riseflat} the gap sequence $(d_k)$ has no peak, no
+flat drop and no rise-flat at all. By Proposition~\ref{s04:prop-dichotomy} it
+is eventually constant or eventually strictly increasing. The second
+alternative is excluded by Proposition~\ref{s04:prop-increasing}. In the first,
+Theorem~\ref{s04:thm-arith} gives $A_*\le C$, contradicting $C<A_*$. Hence
+$\beta(f)\le1/A_*$ for every $f$, and $B\le1/A_*$ by the definition of $B$ as a
+supremum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{s02:thm-main}]
+Theorem~\ref{s03:thm-lower} gives the unique critical triple in $\mathcal B$, the
+enclosure $1.70917142<A_*<1.70917143$, transcendence of $f_{q_*,e(t_*)}$, the
+equality $\beta(f_{q_*,e(t_*)})=1/A_*$ and hence $B\ge1/A_*$.
+Theorem~\ref{s04:thm-upper} gives $B\le1/A_*$.
+\end{proof}
+
+The differences between the argument of this section and
+\cite[Section~5]{HHKK} are matters of organization. The local comparisons are
+stated for local knot triples of arbitrary entire functions, which makes the
+reversal of Proposition~\ref{s04:prop-reversal} a formal operation on these
+triples. The strict peak exclusion is used under a strict cap below $C_0$, which
+suffices because $C<A_*<C_0$. The residue dichotomy produces relative order at
+least $10001$ while Theorem~\ref{s04:thm-mix}(2) needs only $2048$. Finally, the
+constant-gap case uses one eventually constant run, which is a special case of
+the hypothesis of \cite[Theorem~12.1]{HHKK}.
+
+\begin{leanremark}\raggedright
+The final assembly is in \lean{FinalAssemblyCore.lean},
+\lean{FinalAssembly.lean}, \lean{FinalAssemblyDrop.lean} and
+\lean{SharpMaximumTerm.lean}. The local exclusions give the pattern
+conditions along a capped knot sequence by
+\lean{FinalAssembly.lateGapExclusions_of_exclusions};
+\lean{MixedGapReductionVerified.eventually_constant_gap} combines the
+dichotomy with the increasing case. Theorem~\ref{s04:thm-upper} is
+\lean{FinalAssembly.lowerRatio_le_inv_activeNorm}, and
+\lean{Analytic.B_le_of_lowerRatio_le} turns it into $B\le1/A_*$.
+The dependency tree is:
+\begin{center}\small
+\begin{tabular}{l}
+\lean{sharpMaximumTermTheorem}\\
+\quad$\leftarrow$ \lean{peakExclusion}\\
+\quad$\leftarrow$ \lean{FinalAssembly.sharp_of_peakExclusion}\\
+\qquad$\leftarrow$ \lean{dropExclusion}, \lean{FinalAssembly.riseFlatExclusion}\\
+\qquad$\leftarrow$ \lean{FinalAssembly.sharp_of_exclusions}\\
+\qquad\quad$\leftarrow$ \lean{MixedArithmeticComparison.arithmetic_test_comparison}\\
+\qquad\quad$\leftarrow$ \lean{FinalAssembly.sharp_of_exclusions_and_arith}\\
+\qquad\qquad$\leftarrow$ \lean{ThetaRoot.exists_critical_triple_with_entire}\\
+\qquad\qquad$\leftarrow$ \lean{StrictCapKnots.exists_knots_of_liminf_gt}\\
+\qquad\qquad$\leftarrow$ \lean{MixedGapReductionVerified.bilateral_of_gap_comparisons}\\
+\qquad\qquad$\leftarrow$ \lean{ArithmeticLocalizationK.bilateral_cap_ge}
+\end{tabular}
+\end{center}
+\end{leanremark}

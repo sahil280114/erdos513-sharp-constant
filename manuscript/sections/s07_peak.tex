@@ -1,0 +1,858 @@
+\section{Exclusion of a strict local maximum of the gaps}\label{s07:anchor}
+
+This section gives the first of the three local exclusions used in the reduction for
+arbitrary entire functions. The theorem, the test functions, the constants and the tables are
+those of \cite[Section~9]{HHKK}; we expand the arguments and record where the verified proof
+differs. The one place where the printed argument is wrong, the residue classification of
+\cite[Section~9.2]{HHKK}, is corrected in Subsection~\ref{s07:correction}.
+
+\subsection{Setting and statement}\label{s07:setting}
+Throughout, \(f(z)=\sum_n a_nz^n\) is entire, and we use the following local configuration.
+There are radii \(0<r_0<r_1<r_2\) and indices \(n_0<n_1<n_2<n_3\) such that, for
+\(l=0,1,2\), both \(n_l\) and \(n_{l+1}\) are maximum-term indices at \(r_l\):
+\(|a_{n_l}|r_l^{n_l}=|a_{n_{l+1}}|r_l^{n_{l+1}}=\mu(r_l,f)\). We call \(r_l\) the
+\emph{knots} and write
+\[
+d=n_1-n_0,\qquad E=n_2-n_1,\qquad D=n_3-n_2
+\]
+for the three consecutive gaps. The configuration is \emph{capped by \(C\)} if
+\(M(r_l,f)\le C\mu(r_l,f)\) for \(l=0,1,2\). We fix the constants of \cite{HHKK}:
+\[
+C_0=\frac{85459}{50000},\qquad C_1=\frac{171}{100},\qquad T_0=C_0^2-2,\qquad T=C_1^2-2 .
+\]
+Note \(C_0<C_1\); the tables below are evaluated with the weaker cap \(C_1\).
+
+\begin{theorem}[{\cite[Theorem~9.1]{HHKK}}]\label{s07:peak-main}
+Let a configuration of three knots be capped by some \(C<C_0\). Then the gaps cannot satisfy
+\(d<E\) and \(D<E\).
+\end{theorem}
+
+The cap is strict because several steps reverse the configuration by finite Taylor
+reversal (the reflected Taylor polynomial \(z^mp_m(1/z)\) of a long Taylor polynomial
+\(p_m\)). Reversal exchanges \(d\) and \(D\), keeps \(E\), and turns a cap \(C\) into any
+cap \(C'>C\); with \(C<C'<C_0\) the reversed configuration still satisfies the hypothesis.
+
+\begin{leanremark}\raggedright
+The statement is \lean{Erdos513.PeakExclusion} in \texttt{LocalKnots.lean}, where the
+configuration is the structure \lean{Erdos513.LocalKnots} (three radii, four indices, the
+six maximum-term conditions) and the cap is \lean{LocalKnots.Capped}. It is proved,
+with no hypotheses, as \lean{Erdos513.peakExclusion} in \texttt{SharpMaximumTerm.lean}, which
+applies \lean{Erdos513.peakExclusion_of} (\texttt{PeakExclusionProof.lean}) to the
+relation-free estimate \lean{CyclicRelationFree.relationFreeEstimate}, the two-edge estimate
+\lean{CyclicTwoEdge.twoEdgeEstimate} and the weighted tail bound
+\lean{PeakWeighted.weightedTailBound}. Finite reversal of a configuration is
+\lean{LocalKnots.exists_reversed} (\texttt{LocalKnotsReversal.lean}); its peak form is
+\lean{PeakCover.Peak.reversed}.
+\end{leanremark}
+
+\medskip\noindent\textit{Plan of the proof.} Subsections~\ref{s07:radial}--\ref{s07:weighted}
+prove bounds on the two radial parameters from single-knot tests. Subsection~\ref{s07:boot}
+uses them to show that in the coincident case \(d+D=E\) neither outer gap is tiny.
+Subsections~\ref{s07:models}--\ref{s07:nine} reduce every strict peak to one of nine
+parameterized model inequalities, and Subsection~\ref{s07:boxes} shows that each model
+inequality fails on a finite cover of its parameter box.
+
+\subsection{Radial parameters and Parseval budgets}\label{s07:radial}
+Put
+\[
+u=\frac dE,\qquad v=\frac DE,\qquad y=\Bigl(\frac{r_0}{r_1}\Bigr)^{E},\qquad
+\beta=\Bigl(\frac{r_1}{r_2}\Bigr)^{E},
+\]
+so \(y=e^{-L}\) and \(\beta=e^{-R}\) with \(L=E\log(r_1/r_0)\), \(R=E\log(r_2/r_1)\), as in
+\cite[Section~8]{HHKK}. Both \(y,\beta\in(0,1)\). For a model denominator \(h\) we also use
+\(a=y^{1/h}\) and \(b=\beta^{1/h}\).
+
+At a knot \(r\) with maximum-term index \(m\), the \emph{normalized coefficient} of index
+\(n\) is \(a_nr^n/\mu(r,f)\), rotated by the phase of \(a_m\). It has modulus at most one,
+and moving from \(r\) to \(r'\) multiplies its modulus by \((r'/r)^{n-m}\) when \(m\) is a
+maximum-term index at both radii. In particular, at the middle knot the indices
+\(n_0\) and \(n_3\) have normalized moduli \((r_0/r_1)^d=y^u\) and \((r_1/r_2)^D=\beta^v\),
+because \(n_0,n_1\) tie at \(r_0\) and \(n_2,n_3\) tie at \(r_2\).
+
+\begin{lemma}[Middle Parseval inequality]\label{s07:middle}
+If the configuration is capped by \(C\), then \(y^{2u}+2+\beta^{2v}\le C^2\).
+\end{lemma}
+
+\begin{proof}
+By Parseval on the circle of radius \(r_1\),
+\(\sum_n|a_n|^2r_1^{2n}=\langle|f(r_1e^{i\theta})|^2\rangle\le M(r_1,f)^2\le C^2\mu(r_1,f)^2\).
+Divide by \(\mu(r_1,f)^2\) and keep the four terms \(n_0,n_1,n_2,n_3\), whose normalized
+moduli are \(y^u,1,1,\beta^v\).
+\end{proof}
+
+\begin{lemma}[Plateau lower bounds]\label{s07:plateau}
+Let the configuration be capped by \(C\le C_0\). If \(D<E\) then \(y>1/2500\). If \(d<E\)
+and \(C<C_0\) then \(\beta>1/2500\).
+\end{lemma}
+
+\begin{proof}
+Apply the theorem of the section on a decrease preceded by a long plateau
+(\cite[Theorem~6.1]{HHKK}) to the radii \(r_0<r_1<r_2\) with base index \(n_1\), first gap
+\(E\) and second gap \(D<E\): the indices \(n_1,n_2\) are maximal at \(r_1\), \(n_2,n_3\)
+at \(r_2\), and \(n_1\) at \(r_0\). The theorem uses only the caps at \(r_1,r_2\) and gives
+\((r_0/r_1)^E>1/2500\). For \(\beta\), reverse the configuration with a cap \(C'\in(C,C_0)\):
+the reversed gaps are \(D,E,d\) and the reversed first radial parameter is \(\beta\).
+\end{proof}
+
+\begin{lemma}[Outer budgets]\label{s07:outer}
+Let the configuration be capped by \(C\). If \(d<E\), the normalized coefficients
+\(\ell_j\) at \(r_0\) of the indices \(n_1-jE\), \(j\ge1\), satisfy
+\(\sum_{j\ge1}|\ell_j|^2\le C^2-2-y^2\). If \(D<E\), the normalized coefficients \(\rho_j\)
+at \(r_2\) of the indices \(n_2+jE\), \(j\ge1\), satisfy \(\sum_{j\ge1}|\rho_j|^2\le
+C^2-2-\beta^2\). At the middle knot these coefficients have moduli \(y^j|\ell_j|\) and
+\(\beta^j|\rho_j|\).
+\end{lemma}
+
+\begin{proof}
+At \(r_0\) the indices \(n_1-jE\) differ from the ties \(n_0=n_1-d\), \(n_1\) because
+\(0<d<E\), and from \(n_2=n_1+E\). The ties have normalized modulus one and \(n_2\) has
+\((r_0/r_1)^E=y\), since \(n_1,n_2\) tie at \(r_1\). Parseval at \(r_0\) gives the first
+budget. The second is symmetric, with the ties \(n_2,n_3=n_2+D\) and the index \(n_1\) of
+normalized modulus \(\beta\) at \(r_2\). The transport factors are \((r_1/r_0)^{-jE}=y^j\) and
+\((r_1/r_2)^{jE}=\beta^j\).
+\end{proof}
+
+\begin{leanremark}\raggedright
+\texttt{PeakRadialBasic.lean}: \lean{PeakRadial.y}, \lean{PeakRadial.β}, and the plateau
+bounds \lean{PeakRadial.y_gt}, \lean{PeakRadial.β_gt}. \texttt{PeakPruneEnergy.lean}:
+\lean{PeakPrune.middle_energy} (Lemma~\ref{s07:middle}, stated with the factors
+\((r_0/r_1)^d\), \((r_1/r_2)^D\) and no gap hypothesis). \texttt{PeakRadialBessel.lean}:
+\lean{PeakRadial.left_energy}, \lean{PeakRadial.right_energy},
+\lean{PeakRadial.lower_transport}, \lean{PeakRadial.upper_transport}.
+\end{leanremark}
+
+\subsection{The two-point inequality}\label{s07:twopoint}
+For \(0\le Y<1\) and \(c=\cos(\theta/2)\) put
+\[
+S(Y,c)=\sum_{j\ge1}Y^{2j}\cos^2\bigl((j+\tfrac12)\theta\bigr),\qquad
+B(U,c;T')=\sqrt{(T'-U^2)\,S(U,c)} .
+\]
+
+\begin{lemma}\label{s07:Sclosed}
+With \(h=2c^2-1=\cos\theta\),
+\[
+S(Y,c)=\frac{Y^2}{2(1-Y^2)}+\frac{Y^2(4h^3-3h-Y^2h)}{2(1-2Y^2(2h^2-1)+Y^4)} .
+\]
+If \(2Y^2\le T'\), then \(U\mapsto B(U,c;T')\) is increasing on \([0,Y]\); it is also
+increasing in \(T'\).
+\end{lemma}
+
+\begin{proof}
+Write \(\cos^2x=(1+\cos2x)/2\). The first part sums to \(Y^2/(2(1-Y^2))\). For the second,
+\(\sum_{j\ge1}Y^{2j}\cos((2j+1)\theta)=\Re\,\bigl(e^{3i\theta}Y^2/(1-Y^2e^{2i\theta})\bigr)
+=Y^2(\cos3\theta-Y^2\cos\theta)/(1-2Y^2\cos2\theta+Y^4)\), and
+\(\cos3\theta=4h^3-3h\), \(\cos2\theta=2h^2-1\). For monotonicity it suffices that each
+\((T'-U^2)U^{2j}\) increases on \([0,Y]\): its derivative is
+\(2U^{2j-1}(j(T'-U^2)-U^2)\ge2U^{2j-1}(T'-2U^2)\ge0\).
+\end{proof}
+
+\begin{proposition}[Two-point inequality, {\cite[Section~9.1]{HHKK}}]\label{s07:twopoint-prop}
+Let a configuration with \(d<E\), \(D<E\) be capped by \(C\). For every \(\theta\), with
+\(c=\cos(\theta/2)\),
+\[
+2c+\Re\sum_{j\ge1}\lambda_j\,y^j\ell_j+\Re\sum_{j\ge1}\lambda'_j\,\beta^j\rho_j\le C,
+\qquad |\lambda_j|=|\lambda_j'|=|\cos((j+\tfrac12)\theta)|,
+\]
+with \(\ell_j,\rho_j\) as in Lemma~\ref{s07:outer}. Consequently
+\[
+2c\le C+B(y,c;C^2-2)+B(\beta,c;C^2-2),
+\]
+and the same holds with \(C\) replaced by any \(C'\ge C\) and \(y,\beta\) by ceilings
+\(Y\ge y\), \(Z\ge\beta\) with \(2Y^2,2Z^2\le C'^2-2\).
+\end{proposition}
+
+\begin{proof}
+At the middle knot, average the normalized profile over the rotations by \(E\)-th roots of
+unity after shifting \(n_1\) to frequency zero. This keeps exactly the indices
+\(n_1+kE\) and does not increase the maximum modulus. Gauge the two tied coefficients to
+\(1\) by a unit constant and a rotation, and call the result \(F(e^{i\theta})=\sum_kc_k
+e^{ik\theta}\) (frequency \(k\) is the index \(n_1+kE\); \(c_0=c_1=1\)). The quantity
+\(\Re\bigl(e^{-i\theta/2}F(e^{i\theta})+e^{i\theta/2}F(e^{-i\theta})\bigr)/2\) has modulus at
+most \(C\). The coefficient \(c_k\) contributes \(\Re(c_k)\cos((k-\frac12)\theta)\): the
+ties give \(2\cos(\theta/2)\) and the coefficients at displacement \(j\ge1\) below \(n_1\)
+and above \(n_2\) carry the weight \(\cos((j+\frac12)\theta)\). This is the first
+inequality. By Cauchy--Schwarz and Lemma~\ref{s07:outer},
+\(|\sum_j\lambda_jy^j\ell_j|\le(C^2-2-y^2)^{1/2}S(y,c)^{1/2}\), and similarly on the right.
+The last assertion is Lemma~\ref{s07:Sclosed}.
+\end{proof}
+
+\begin{leanremark}\raggedright
+\texttt{PeakRadialTwoPoint.lean}: the single-knot test \lean{PeakRadial.two_point}.
+\texttt{PeakRadialPairing.lean}: the middle-knot inequality with both tails kept as weighted
+sums, \lean{PeakRadial.two_point_middle}, with the tails \lean{PeakRadial.lowerTail},
+\lean{PeakRadial.upperTail}. \texttt{PeakRadialSeries.lean}: \lean{PeakRadial.hasSum_S}
+(the closed form), \lean{PeakRadial.B_mono}. \texttt{PeakRadialBound.lean}:
+\lean{PeakRadial.two_point_bound}, \lean{PeakRadial.two_point_bound_ceil} and the
+kernel-checkable form \lean{PeakRadial.two_point_exclusion}.
+\end{leanremark}
+
+\subsection{The weighted tail bound}\label{s07:weighted}
+When the reduced orders of the right gap are large, the right tail admits a sharper bound
+than \(B(\beta,c;T)\). Let \(g=\gcd(D,E)\), and put
+\[
+B_0=\frac{12451}{10000},\qquad G_0=\frac{107}{200},\qquad
+L_0=S(Y,c),\qquad L_2=\frac{Y^{12}}{1-Y^2},
+\]
+\[
+L_5=\frac{Y^{10}}{1-Y^2},\qquad J_0=\frac2{21}\bigl(2\sqrt{L_0L_2}+L_2\bigr),
+\]
+\begin{equation}\label{s07:eq-weighted}
+B_{\rm w}(Y,c)=\sqrt{(B_0G_0-Y^2)\bigl(L_0+J_0/G_0\bigr)}+\frac{25Y}{280}\sqrt{L_5}
++\frac{\sqrt{L_2}}{40}.
+\end{equation}
+
+\begin{proposition}[{\cite[eq.~(9.1)]{HHKK}}]\label{s07:weighted-prop}
+Let a configuration be capped by \(C\le C_1\), and suppose \(D/g\ge6\) and \(E/g\ge7\). Let
+\(\beta\le Y<1\) and \(2Y^2\le B_0G_0\). Then for every \(\theta\) and all complex weights
+\(w_j\) with \(|w_j|\le\beta^j|\cos((j+\frac12)\theta)|\),
+\[
+\Bigl|\sum_{j\ge1}w_j\rho_j\Bigr|\le B_{\rm w}(Y,\cos(\theta/2)),
+\]
+where \(\rho_j\) are the normalized coefficients at \(r_2\) of the indices \(n_2+jE\). In
+particular the right tail of Proposition~\ref{s07:twopoint-prop} is at most
+\(B_{\rm w}(Y,c)\).
+\end{proposition}
+
+No inequality between the gaps is needed. We work with the right-knot profile
+\(G(\theta)\), the function \(f(r_2e^{i\theta})\) divided by \(\mu(r_2,f)\) and by the
+monomial of index \(n_2\), rotated and multiplied by a unit constant so that its Fourier
+coefficients satisfy \(\hat G(0)=\hat G(D)=1\). Then \(|G|\le C\le C_1\) everywhere,
+\(|\hat G(-E)|=\beta\) (the index \(n_1\)), and \(|\hat G(jE)|=|\rho_j|\). The rotation
+changes the phases of the weights only, which the statement allows. Let \(P(\varphi)=
+3(1+e^{i\varphi})\), \(\alpha=C_1/6=57/200\), \(t_0=\arccos\alpha\), and
+\[
+W(\varphi)=\max\bigl(1,|P(\varphi)|/C_1\bigr),\qquad V(\varphi)=P(\varphi)/W(\varphi).
+\]
+Since \(|P(\varphi)|=6|\cos(\varphi/2)|\), for \(|\varphi|\le\pi\) we have
+\(W=\cos(\varphi/2)/\alpha\) and \(V=C_1e^{i\varphi/2}\) on \(|\varphi|\le2t_0\), and
+\(W=1\), \(V=P\) otherwise. All functions of \(\varphi\) below are evaluated at
+\(\varphi=D\theta\).
+
+\begin{lemma}[Weighted energy]\label{s07:wenergy}
+For every \(z\in\C\), \(|z-P|^2=|P-V|^2+W|z-V|^2+(W-1)(C_1^2-|z|^2)\). Consequently
+\(\langle W|G-V|^2\rangle\le B_0\).
+\end{lemma}
+
+\begin{proof}
+Since \(P=WV\) and \((W-1)(|V|^2-C_1^2)=0\), expanding \(|z-V-(W-1)V|^2\) and comparing
+gives the identity. As \(|G|\le C_1\) and \(W\ge1\), the last term is nonnegative, so
+\(\langle W|G-V|^2\rangle\le\langle|G-P|^2\rangle-\langle|P-V|^2\rangle\). Here
+\(\langle|G-P|^2\rangle=\langle|G|^2\rangle-2\Re(3\hat G(0)+3\hat G(D))+\langle|P|^2\rangle
+\le C_1^2-12+18\). Direct integration over the inner arc gives
+\[
+\langle|P-V|^2\rangle=\frac1{2\pi}\int_{-2t_0}^{2t_0}\bigl(6\cos\tfrac\varphi2-C_1\bigr)^2\dd\varphi
+=\frac2\pi\bigl((18+C_1^2)t_0-9C_1\sin t_0\bigr)>7.679,
+\]
+and \(C_1^2+6-7.679=B_0\).
+\end{proof}
+
+\begin{lemma}[Gram symbol]\label{s07:gram}
+Let \(g_0=\langle1/W\rangle\). Then
+\(g_0=1-\frac2\pi\bigl(t_0-\alpha\log((1+\sin t_0)/\alpha)\bigr)\) and \(\alpha\le g_0\le
+G_0\). The Fourier coefficient of \(\theta\mapsto1/W(D\theta)\) at \(k\) vanishes unless
+\(D\mid k\); at \(k=mD\), \(m\ne0\), its modulus is at most \(\tan t_0/(\pi m^2)<
+7/(2\pi m^2)\).
+\end{lemma}
+
+\begin{proof}
+On the inner arc \(1/W=\alpha\sec(\varphi/2)\), whose integral is
+\(4\alpha\log((1+\sin t_0)/\cos t_0)\); this gives the formula, and \(1/W\ge\alpha\) gives
+\(g_0\ge\alpha\). For \(m\ne0\) the coefficient of \(1/W\) equals minus that of the loss
+\(\lambda=1-\alpha\sec(\varphi/2)\) on \(|\varphi|\le2t_0\) (zero outside). Integrate by parts
+twice: \(\lambda\) vanishes at \(\pm2t_0\) and \(\lambda''\le0\), so
+\(|\int\lambda e^{im\varphi}|\le(|\lambda'(-2t_0)|+|\lambda'(2t_0)|+\lambda'(-2t_0)-
+\lambda'(2t_0))/m^2=2\tan t_0/m^2\), because \(\lambda'(\pm2t_0)=\mp\tan(t_0)/2\). Divide by
+\(2\pi\). A function of \(D\theta\) has Fourier support in \(D\Z\), with the coefficient at
+\(mD\) equal to the \(m\)-th coefficient of the function of \(\varphi\). The rational
+bounds \(g_0\le107/200\) and \(\tan t_0<7/2\) follow from rational enclosures of \(t_0\),
+\(\sin t_0\), \(\log\) and \(\pi\).
+\end{proof}
+
+\begin{lemma}[Coefficients of \(V\)]\label{s07:vcoeff}
+The coefficient of \(\theta\mapsto V(D\theta)\) at \(k\) vanishes unless \(D\mid k\). For
+\(m\ge2\),
+\[
+\hat V(1-m)=-\frac{3}{2\pi(m-\frac12)}\Bigl(\frac{\sin(2(m-1)t_0)}{m-1}-
+\frac{\sin(2mt_0)}m\Bigr),\qquad |\hat V(1-m)|\le\frac{3}{\pi m(m-1)},
+\]
+and \(|\hat V(m)|=|\hat V(1-m)|\le7/(2\pi m^2)\) for \(m\ge7\).
+\end{lemma}
+
+\begin{proof}
+For \(m\ge2\), \(\hat P(1-m)=0\), so \(\hat V(1-m)=-\widehat{(P-V)}(1-m)\), and \(P-V\) is
+supported on the inner arc, where it equals \(3(1+e^{i\varphi})-C_1e^{i\varphi/2}\).
+Integrate against \(e^{i(m-1)\varphi}\) and use \(C_1=6\cos t_0\). The modulus bound follows
+from \(|\sin|\le1\), and \(3/(m(m-1))\le7/(2m^2)\) for \(m\ge7\). Finally
+\(\overline{V(\varphi)}=e^{-i\varphi}V(\varphi)\) gives \(|\hat V(m)|=|\hat V(1-m)|\).
+\end{proof}
+
+\begin{lemma}[Row sums]\label{s07:rows}
+Let \(q=D/g\ge6\), \(e=E/g\ge7\), and let \(\gamma_{jl}\) be the coefficient of \(1/W(D\theta)\)
+at \((j-l)E\), for \(j,l\ge1\). Then \(\gamma_{jj}=g_0\), \(\gamma_{jl}=0\) unless
+\(q\mid j-l\), and \(\sum_{l\ne j}|\gamma_{jl}|<2/21\). In particular \(\gamma_{jl}=0\) for
+\(j\ne l\) in \(\{1,\dots,5\}\). For real \(u_j\ge0\),
+\[
+\sum_{j,l}u_ju_l|\gamma_{jl}|\le g_0\sum_ju_j^2+2\cdot\frac2{21}\Bigl(\sum_ju_j^2\Bigr)^{1/2}
+\Bigl(\sum_{j\ge6}u_j^2\Bigr)^{1/2}.
+\]
+The coefficients of \(1/W(D\theta)\) at \((j+1)E\) vanish unless \(q\mid j+1\) (so \(j\ge5\)),
+the coefficients of \(V(D\theta)\) at \(jE\) vanish unless \(q\mid j\) (so \(j\ge6\)), and in
+both cases the squared moduli sum to less than \(1/40^2\).
+\end{lemma}
+
+\begin{proof}
+Since \(\gcd(q,e)=1\), \(D\mid(j-l)E\) iff \(q\mid j-l\). Then \((j-l)E=mD\) with
+\(m=ke\), \(k=(j-l)/q\), and Lemma~\ref{s07:gram} gives \(|\gamma_{jl}|\le7/(2\pi e^2k^2)\le
+1/(14\pi k^2)\). Summing over \(k\ne0\) gives \(2\cdot\pi^2/(6\cdot14\pi)=\pi/42<2/21\).
+Every nonzero off-diagonal entry has \(\max(j,l)\ge6\), so the off-diagonal part is at most
+twice the sum over \(l\ge6\); the Schur test with row and column sums \(2/21\) bounds it by
+\(2(2/21)\|u\|\,\|u_{\ge6}\|\). For the last two sequences the same computation gives
+moduli at most \(1/(14\pi k^2)\) (Lemmas~\ref{s07:gram} and \ref{s07:vcoeff} with
+\(m=ke\ge7\)), and \(\sum_k(14\pi k^2)^{-2}=\pi^2/(196\cdot90)<1/1600\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{s07:weighted-prop}]
+Use the weighted inner product \((X,Y)_W=\langle WX\bar Y\rangle\). The coefficient
+\(\hat G(k)\) equals \((G,e_k/W)_W\) with \(e_k(\theta)=e^{ik\theta}\), and
+\((e_k/W,e_l/W)_W\) is the coefficient of \(1/W(D\theta)\) at \(l-k\). Let \(\kappa=-E\).
+Since \(D\nmid E\), \(\hat V(\kappa)=0\), so projecting \(G-V\) orthogonally off \(e_\kappa/W\)
+leaves a residual \(R\) with
+\[
+0\le(R,R)_W=(G-V,G-V)_W-|\hat G(\kappa)|^2/g_0\le B_0-\beta^2/g_0
+\]
+by Lemma~\ref{s07:wenergy}. Write
+\(\hat G(jE)=(R,e_{jE}/W)_W+\hat G(\kappa)g_0^{-1}(e_\kappa/W,e_{jE}/W)_W+\hat V(jE)\) and sum
+against \(w_j\). By Cauchy--Schwarz and Lemma~\ref{s07:rows} the first part is at most
+\[
+\sqrt{B_0-\beta^2/g_0}\,\sqrt{g_0\|w\|^2+2\cdot\tfrac2{21}\|w\|\|w_{\ge6}\|},
+\]
+the second at most \((\beta/g_0)(1/40)\|w_{\ge5}\|\), and the third at most
+\((1/40)\|w_{\ge6}\|\). Since \(\beta\le Y\), \(\beta^{2j}\le(\beta/Y)^2Y^{2j}\) for
+\(j\ge1\), hence \(\|w\|^2\le(\beta/Y)^2L_0\), \(\|w_{\ge6}\|^2\le(\beta/Y)^2L_2\),
+\(\|w_{\ge5}\|^2\le L_5\), \(\|w_{\ge6}\|^2\le L_2\). With \(1/g_0\le1/\alpha<25/7\) the last
+two parts are at most \(\frac{25Y}{280}\sqrt{L_5}+\frac{\sqrt{L_2}}{40}\). The first part is
+at most \(\bigl((\beta/Y)^2(B_0g_0-\beta^2)(L_0+J_0/g_0)\bigr)^{1/2}\), because
+\(2\cdot\frac2{21}\sqrt{L_0L_2}\le J_0\). The product \((B_0g_0-\beta^2)(L_0+J_0/g_0)\) is
+increasing in \(g_0\le G_0\), and \(s\mapsto s(B_0G_0-s)\) is increasing for
+\(s\le B_0G_0/2\), so \((\beta^2/Y^2)(B_0G_0-\beta^2)\le B_0G_0-Y^2\) when
+\(\beta^2\le Y^2\le B_0G_0/2\). All estimates hold for finite sums and pass to the limit by
+geometric decay.
+\end{proof}
+
+\begin{remark}[Differences from the printed argument]\label{s07:weighted-diff}
+The verified proof differs from \cite[Section~9.1]{HHKK} in three harmless ways. (i) The
+paper reflects the right knot, so that the ties sit at \(0,D\), the known coefficient at
+\(D+E\) and the tail at \(D-jE\); we work in the unreflected frame (known coefficient at
+\(-E\), tail at \(jE\)), which is equivalent by \(|\hat V(m)|=|\hat V(1-m)|\). (ii) The paper
+bounds the off-diagonal Gram contribution by splitting the weights into \(j\le5\) and
+\(j\ge6\), which gives \((\beta/Y)^2J_0\); the Schur test with one truncated factor gives
+\(2(2/21)\|w\|\|w_{\ge6}\|\le(\beta/Y)^2J_0\), so \eqref{s07:eq-weighted} is unchanged.
+(iii) The rational enclosures differ: the paper uses \(t_0>64089/50000\),
+\(\sin t_0<47927/50000\), \(\pi<22/7\) and \(g_0>7/25\); the Lean proof uses
+\(t_0>12816/10000\), \(\sin t_0<9586/10000\), \(\pi<3.1416\) and \(g_0\ge\alpha\), which give
+the same rational conclusions.
+\end{remark}
+
+\begin{leanremark}\raggedright
+Lemma~\ref{s07:wenergy}: \lean{PeakWeighted.weighted_identity},
+\lean{PeakWeighted.weighted_energy_le}. Lemma~\ref{s07:gram}: \lean{PeakWeighted.g0_le},
+\lean{PeakWeighted.alpha_le_g0}, \lean{PeakWeighted.norm_gram_mul_le}.
+Lemma~\ref{s07:vcoeff}: \lean{PeakWeighted.norm_coeff_V_le'}. Lemma~\ref{s07:rows}:
+\lean{PeakWeighted.gram_form_le}, \lean{PeakWeighted.cross_le}. The proof:
+\lean{PeakWeighted.projected_energy}, \lean{PeakWeighted.tail_general},
+\lean{PeakWeighted.profileTailBound} and \lean{PeakWeighted.weightedTailBound}, with
+\(B_{\rm w}\) defined as \lean{PeakWeighted.Bw}.
+\end{leanremark}
+
+\subsection{The coincident case and the bootstrap \texorpdfstring{\(u>1/46\)}{u>1/46}}\label{s07:boot}
+
+\begin{proposition}[{\cite[Section~9.1]{HHKK}}]\label{s07:bootstrap}
+Let a configuration with \(d+D=E\) be capped by some \(C<C_0\). Then \(u>1/46\) and
+\(v>1/46\).
+\end{proposition}
+
+\begin{proof}
+Suppose \(u\le1/46\), that is \(46d\le E\). Then \(d<E\), \(D<E\). Since \(g=\gcd(D,E)=
+\gcd(d,E)\) and \(d/g\ge1\), we get \(E/g\ge46\) and \(D/g\ge45\), so
+Proposition~\ref{s07:weighted-prop} applies. Lemma~\ref{s07:middle} gives
+\(y^{2u}+\beta^{2v}\le T_0\). As \(1/(2u)\ge23\) and \(T_0<1\),
+\(y\le(y^{2u})^{23}\le T_0^{23}<0.15177\).
+
+Suppose \(y\le Y\) for one of the values \(Y\) below. If also \(\beta\le b\), then
+Proposition~\ref{s07:twopoint-prop} with the left bound \(B(Y,c;T_0)\) and the right bound
+\(B_{\rm w}(b,c)\) (both monotone, \(2Y^2\le T_0\), \(2b^2\le B_0G_0\)) gives
+\(2c\le C_0+B(Y,c;T_0)+B_{\rm w}(b,c)\). The three tests
+\[
+\begin{array}{c|ccc|c}
+Y&b&c&10^9\,(2c-B(Y,c;T_0)-B_{\rm w}(b,c)-C_0)&\text{next upper bound for }y\\ \hline
+0.15177&0.27&0.915&162141&0.0228\\
+0.0228&0.425&0.95&309529&0.00101\\
+0.00101&0.46&0.955&169068&0.00038
+\end{array}
+\]
+contradict this, so \(\beta>b\). Then \(\beta^{2v}\ge\beta^2>b^2\) since \(v<1\), hence
+\(y^{2u}<T_0-b^2\) and \(y<(T_0-b^2)^{23}\), which is the next bound in the last column.
+After three steps \(y<0.00038<1/2500\), contradicting Lemma~\ref{s07:plateau}. Reversal
+exchanges \(u\) and \(v\) and gives \(v>1/46\).
+\end{proof}
+
+The excesses are certified with rational upper bounds for the subtracted roots.
+
+\begin{leanremark}\raggedright
+\texttt{PeakWeightedBootstrap.lean}: the certificates \lean{PeakWeighted.B_boot1},
+\lean{PeakWeighted.Bw_boot1} (and \texttt{2}, \texttt{3}), the core
+\lean{PeakWeighted.bootstrap_core} (which proves \(y\le38/100000\)) and
+\lean{PeakWeighted.bootstrap}; the reversed half is \lean{PeakWeighted.bootstrap_right}.
+\end{leanremark}
+
+\subsection{Residue classes and models}\label{s07:models}
+Let \(d+D\ne E\) first. Modulo \(E\), relative to \(n_1\), the indices fall into three
+classes: \(F\) (the class of \(n_1\) and \(n_2\), residue \(0\)), \(H\) (the class of \(n_0\),
+residue \(u_0=-d\)) and \(G\) (the class of \(n_3\), residue \(v_0=D\)). They are distinct:
+\(u_0,v_0\ne0\) since \(0<d,D<E\), and \(u_0\ne v_0\) since \(d+D\ne E\) and \(d+D<2E\). In
+units of \(E\) relative to \(n_1\) the three components have frequencies \(n\), \(n-u\),
+\(n+1+v\), \(n\in\Z\); their known pivot anchors are \(F_0,F_1\) (the indices \(n_1,n_2\)),
+\(H_0\) (\(n_0\)) and \(G_0\) (\(n_3\)). An angular rotation fixes \(F_1\) relative to \(F_0\)
+and independent unit factors on the components fix \(H_0,G_0\).
+
+As in the section on Fourier comparisons at three knots, the angular mean of a test at
+fixed \(z=e^{iE\theta}\) is an average over the \(E\) rotations by \(E\)-th roots of unity,
+and equals a cyclic mean
+\(\frac1E\sum_{j\in\Z/E}\bigl|\sum_ip_i\,\chi_i(j)\bigr|\) of the component values \(p_i\),
+where \(\chi_i(j)=e^{2\pi ir_ij/E}\) are the characters of the residues \(r_i\). We say that a
+magnitude-dependent norm \(\Psi\) is a \emph{cyclic cap} for the residues \((r_i)\) if this
+mean is at most \(\Psi(p)\) for all \(p\). The norms used are the Euclidean norm
+\(\sqrt S\), \(S=\sum|p_i|^2\); the edge norms \(\Psi_{\eta,\mathcal G}=\sqrt S-
+\eta\sum_{\{i,j\}\in\mathcal G}|p_ip_j|^2/S^{3/2}\) for the complete graph with
+\(\eta=21/125\) (\emph{all pairs}) and for the two edges at a distinguished component with
+\(\eta=1/5\) (\emph{two edges}); the progression norm \(\Psi_{\rm AP}\) with a distinguished
+midpoint; and the two-component norms \(\Psi^{(2)}_{\eta,\zeta}\). The cyclic estimates of
+\cite[Section~8.1]{HHKK} state when each is a cyclic cap:
+\begin{itemize}
+\item the Euclidean norm, for any distinct residues;
+\item \(\Psi_{\rm AP}\), for a translated progression \(s,s+j,s+2j\) with \(\operatorname{ord}
+(j)\ge7\), the midpoint being \(s+j\);
+\item all pairs, for \(0,j,3j\) with \(\operatorname{ord}(j)\ge10\) (the \emph{sparse} case),
+and for \(0,u_0,v_0\) admitting no relation \(mu_0+nv_0=0\) with
+\(0<\max(|m|,|n|,|m+n|)\le3\) (the \emph{relation-free} case);
+\item two edges centred at \(r_0\), when \(r_2-r_1\) has order \(o\in\{2,3\}\) and
+\(o(r_1-r_0)\) has order at least four;
+\item \(\Psi^{(2)}\) with \((\eta,\zeta)=(0,0)\), \((1/5,0)\), \((1/4,0)\), \((1/4,15/64)\) for two
+residues whose difference has order at least \(2,3,4,6\), respectively.
+\end{itemize}
+Each norm is invariant under permutations of the components that preserve its graph or
+midpoint, under independent unit phases, and is coordinatewise increasing in the magnitudes.
+
+\begin{lemma}[Artificial ceilings, {\cite[Section~9.2]{HHKK}}]\label{s07:atten}
+Let \(\bar u=r/h\ge u\) and \(\bar v=s_1/h\ge v\) with integers \(h,r,s_1\ge1\). Then the test
+margin inequality of a three-knot test, built with the transport factors of the
+frequencies \(n\), \(n-r/h\), \(n+1+s_1/h\) and with the actual characters, holds for every
+configuration with the actual frequencies \(n,n-u,n+1+v\).
+\end{lemma}
+
+\begin{proof}
+Let \(s\in\{0,L,L+R\}\) be the log-radius of the knots in units of \(E\), measured from the
+first knot. Multiply the \(H\) component at each knot by \(e^{-(\bar u-u)s}\) and the \(G\)
+component by \(e^{(\bar v-v)(s-L-R)}\). These factors are at most one, equal one at the
+knots carrying the anchors \(H_0\) (first knot) and \(G_0\) (last knot), and turn the
+transport factors \(e^{(n-u)L}\), \(e^{(n+1+v-1)R}\) of the actual coefficients into those of
+the artificial frequencies. Pair the actual profiles with the test whose components are
+multiplied by the same factors: the real pairing equals the pairing of the attenuated
+coefficients with the original test, so the unknown columns still cancel and the known
+columns still give the numerator \(N\). The angular mean of the multiplied test is at most
+that of the original test because the norm is coordinatewise increasing.
+\end{proof}
+
+\begin{leanremark}\raggedright
+Cyclic caps are \lean{SurrogateFourierDuality.CyclicCap}; the caps quoted are in
+\texttt{SurrogateNormsCyclicCaps.lean} (e.g.\ \lean{SurrogateCyclicCaps.ap_cap},
+\lean{SurrogateCyclicCaps.sparse_all_pairs_cap}), and the relation-free and two-edge
+estimates are \lean{CyclicRelationFree.relationFreeEstimate} and
+\lean{CyclicTwoEdge.twoEdgeEstimate}. Lemma~\ref{s07:atten} is
+\lean{LocalKnotsDuality.attenuated_margin_nonpos} with the attenuation of
+\lean{PeakModelTransport.attenuated_transport}.
+\end{leanremark}
+
+\begin{theorem}[Residue classification, non-coincident case]\label{s07:classif}
+Let \(0<d<E\), \(0<D<E\), \(d+D\ne E\), and write \(o_H=\operatorname{ord}(u_0)=E/\gcd(E,d)\),
+\(o_G=\operatorname{ord}(v_0)=E/\gcd(E,D)\) in \(\Z/E\). Then, after possibly reversing the
+configuration, one of the following holds, with the cyclic cap and the ceilings
+\((h,r,s_1)\) indicated.
+\begin{enumerate}
+\item \(o_H,o_G\le9\): Euclidean norm, \((9,8,8)\).
+\item \(o_H\in\{2,3\}\), \(o_G\ge10\): two edges centred at \(G\), \((3,2,3)\).
+\item \(o_H,o_G\ge4\), \(\max(o_H,o_G)\ge10\), and \(v_0-u_0\) of order two or three: two
+edges centred at \(F\), \((1,1,1)\).
+\item \(u_0+v_0=0\): \(\Psi_{\rm AP}\) with midpoint \(F\), \((1,1,1)\).
+\item \(v_0=2u_0\): \(\Psi_{\rm AP}\) with midpoint \(H\), \((1,1,1)\).
+\item otherwise (both orders at least four, one at least ten, every remaining short
+relation, and the relation-free case): all pairs, \((1,1,1)\).
+\end{enumerate}
+The models (1), (3), (4), (6) apply in both orientations.
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} If \(o\le9\) is the order of \(d\) modulo \(E\), then \(d/E=(d/g)/(E/g)\) with
+\(E/g=o\) and \(d/g\le o-1\), so \(u\le8/9\); likewise \(v\le8/9\). The residues are
+distinct, so the Euclidean norm is a cyclic cap.
+
+\emph{(2)} If one order is two or three and the other at least ten, reverse if necessary so
+that \(o_H\in\{2,3\}\). Then \(u\le2/3\) by the argument of (1), and \(v\le1\). Factor the
+character of \(G\) out of the scalar test, leaving \(p_G+(p_F+\delta p_H)\chi\), where
+\(\delta=\chi_H\) is a root of unity of order \(o_H\) and \(\chi=\overline{\chi_G}\). Conditional on \(\delta\), the
+character \(\chi\) runs over a rotated polygon of order at least
+\(\operatorname{ord}(o_Hv_0)\ge o_G/3\ge4\): taking a second or third power divides the order
+by at most two or three. This is the two-edge estimate centred at \(G\).
+
+Now both orders are at least four and one is at least ten.
+
+\emph{(3)} If \(v_0-u_0\) has order two or three, the same conditioning with distinguished
+component \(F\) applies: if \(o\in\{2,3\}\) is the order of \(v_0-u_0\), then \(ou_0=ov_0\) has
+order at least \(\max(o_H,o_G)/3\), hence at least four.
+
+Otherwise classify the relations \(mu_0+nv_0=0\) with \(0<\max(|m|,|n|,|m+n|)\le3\). Neither
+multiplier is zero, because \(ku_0\ne0\) and \(kv_0\ne0\) for \(k\le3\) when the orders are
+at least four. Up to overall sign and interchange of \(u_0,v_0\), the same-sign pairs are
+\((m,n)=(1,1)\) and \((1,2)\), and the opposite-sign magnitude pairs are
+\((1,1),(1,2),(1,3),(2,2),(2,3),(3,3)\).
+\begin{itemize}
+\item Same sign \((1,1)\), \(u_0+v_0=0\): the residues \(-v_0,0,v_0\) form a progression with
+midpoint \(F\) and step order \(o_H=o_G\ge10\). This is (4).
+\item Same sign \((1,2)\), \(u_0+2v_0=0\) or \(2u_0+v_0=0\): this is the corrected case of
+Subsection~\ref{s07:correction}. It is \emph{not} a progression; after an affine reflection
+it is the sparse configuration \(0,j,3j\) with \(\operatorname{ord}(j)\ge10\), and the all-pairs
+norm is a cyclic cap. It belongs to (6).
+\item Opposite sign \((1,1)\): \(u_0=v_0\), impossible by distinctness.
+\item Opposite sign \((1,2)\): \(v_0=2u_0\) gives the progression \(0,u_0,2u_0\) with midpoint
+\(H\) and step order \(o_H\ge o_G\), hence \(o_H\ge10\); this is (5). The relation
+\(u_0=2v_0\) is the same after reversal, which exchanges \(H\) and \(G\).
+\item Opposite sign \((2,2)\) and \((3,3)\): \(v_0-u_0\) has order two or three, case (3).
+\item Opposite sign \((1,3)\) and \((2,3)\): translates or reflections of \(0,j,3j\). For
+example \(2u_0=3v_0\) gives \(u_0=3j\), \(v_0=2j\) with \(j=u_0-v_0\), and
+\(r\mapsto3j-r\) maps \(\{0,3j,2j\}\) to \(\{3j,0,j\}\). Since all three residues are
+multiples of \(j\), \(\operatorname{ord}(j)\ge\max(o_H,o_G)\ge10\). This belongs to (6).
+\end{itemize}
+In the relation-free case the relation-free estimate applies. The progression norm is
+valid for any midpoint, and the sparse and relation-free bounds use the same all-pairs norm.
+Models (1), (3), (4), (6) are invariant under exchanging \(H\) and \(G\), hence under reversal.
+The ceilings in (3)--(6) are \(u,v\le1\).
+\end{proof}
+
+In the coincident case \(d+D=E\) the residues of \(n_0\) and \(n_3\) coincide (\(D\equiv-d\)),
+and the exterior coefficients form one residue class \(J\) with frequency \(n-u\). Its
+anchors are \(J_0\) (the index \(n_0\)) and \(J_2\) (the index \(n_3\)). After gauging,
+\(F_0=F_1=J_0=1\) and \(J_2=\nu\) is a single unit phase, which multiplies all raw weights of
+the \(J_2\) column. The norms and the real pairing are invariant under conjugation of the
+whole profile combined with angular reversal, so we may take \(\nu=e^{i\pi t}\) with
+\(0\le t\le1\); this phase is fixed before any test row is chosen. The order of \(d\) modulo
+\(E\) splits the case: by finite reversal we may assume \(2d\le E\), and then either
+\(2d=E\) (order two; reversal also permits \(a\le b\)), or \(3d=E\) (order three), or
+\(2d<E\), \(3d\ne E\), and the order is at least four. The cyclic caps are \(\Psi^{(2)}\) with
+\((\eta,\zeta)=(0,0)\), \((1/5,0)\) and \((1/4,0)\) respectively.
+
+\begin{leanremark}\raggedright
+Theorem~\ref{s07:classif} is \lean{ResidueClassPeak.classification}, with the caps of
+\texttt{ResidueClassCaps.lean} (\lean{ResidueClass.cap_twoEdgesG},
+\lean{ResidueClass.cap_apMiddleH}, \lean{ResidueClass.cap_allPairs}, \dots) and the order
+lemmas \lean{ResidueClass.ceiling_of_order}, \lean{ResidueClass.four_le_addOrderOf_nsmul}.
+The form used by the assembly is \lean{ResidueClassGap.gap_classification}. The coincident
+split is \lean{ResidueClassPeak.coincident_classification}, with the caps
+\lean{PeakModelCaps.cyclicCap_order2}, \lean{PeakModelCaps.cyclicCap_order3},
+\lean{PeakModelCaps.cyclicCap_nine}.
+\end{leanremark}
+
+\subsection{The corrected residue classification}\label{s07:correction}
+This subsection is the new mathematics of the present manuscript. It concerns only the
+classification step of Theorem~\ref{s07:classif}; the cyclic estimates, the models and the
+tables of \cite{HHKK} are unchanged.
+
+\medskip\noindent\textit{The original claim.} In the branch where both exterior orders are
+at least four, one is at least ten, and \(v_0-u_0\) has order at least four, the printed
+classification \cite[Section~9.2]{HHKK} lists the same-sign relations up to sign and
+interchange as \((1,1)\) and \((1,2)\) and asserts that both give an arithmetic progression:
+``the same-sign pairs are \((1,1),(1,2)\), giving an arithmetic progression''. Both would then
+be handled by the progression norm \(\Psi_{\rm AP}\). The assertion is correct for
+\((1,1)\) but false for \((1,2)\).
+
+A three-element subset \(\{a,b,c\}\) of an abelian group is a three-term arithmetic
+progression (some translate of \(\{0,j,2j\}\)) exactly when one of its elements is the
+midpoint of the other two: \(2a=b+c\), \(2b=a+c\) or \(2c=a+b\).
+
+\begin{proposition}[Counterexample]\label{s07:counter}
+In \(\Z/13\Z\) let \(u_0=1\), \(v_0=6\). Then \(u_0+2v_0=0\), the residues \(0,1,6\) are
+distinct, \(u_0\), \(v_0\) and \(v_0-u_0\) have order \(13\), and \(\{0,1,6\}\) is not of
+the form \(\{a,a+j,a+2j\}\) for any \(a,j\in\Z/13\Z\). The peak gaps \((d,E,D)=(12,13,6)\)
+realize these residues: \(u_0=-12\equiv1\), \(v_0=6\), and \(d+D=18\ne13\).
+\end{proposition}
+
+\begin{proof}
+\(1+12=13\). The midpoint conditions read \(0=7\), \(2=6\), \(12=1\) modulo \(13\), all
+false. Since \(13\) is prime every nonzero residue has order \(13\), and \(v_0-u_0=5\ne0\).
+\end{proof}
+
+The configuration of Proposition~\ref{s07:counter} lies in the branch at issue (orders
+\(13\ge10\), difference of order \(13\ge4\)), and it is not a degenerate exception: in that
+branch the relation \(u_0+2v_0=0\) \emph{never} yields a progression. Indeed
+\(\{0,-2v_0,v_0\}\) has a midpoint only if \(v_0=0\), \(5v_0=0\) or \(4v_0=0\), while
+\(\operatorname{ord}(u_0)\) divides \(\operatorname{ord}(v_0)\) (Lemma~\ref{s07:corr} below), so
+\(\operatorname{ord}(v_0)=\max(o_H,o_G)\ge10\). Applying \(\Psi_{\rm AP}\) here is therefore
+unjustified: its cyclic estimate uses the harmonic structure \(U=p_1\bar p_0+p_2\bar p_1\),
+\(W=p_2\bar p_0\) of a genuine progression.
+
+\medskip\noindent\textit{The replacement.}
+
+\begin{lemma}\label{s07:corr}
+Let \(\Gamma\) be an abelian group and \(u_0,v_0\in\Gamma\) with \(u_0+2v_0=0\). Then
+\(u_0=-2v_0\), the involution \(\sigma(r)=v_0-r\) maps \(\{0,u_0,v_0\}\) onto
+\(\{0,v_0,3v_0\}\), and \(\operatorname{ord}(u_0)\) divides \(\operatorname{ord}(v_0)\). If
+\(\Gamma\) is finite and \(\max(\operatorname{ord}u_0,\operatorname{ord}v_0)\ge10\), then
+\(\operatorname{ord}(v_0)\ge10\).
+\end{lemma}
+
+\begin{proof}
+\(\sigma(0)=v_0\), \(\sigma(v_0)=0\), \(\sigma(u_0)=v_0+2v_0=3v_0\), and \(\sigma\circ\sigma
+=\mathrm{id}\). Since \(u_0=-2v_0\), \(\operatorname{ord}(u_0)=\operatorname{ord}(2v_0)\) divides
+\(\operatorname{ord}(v_0)\). In a finite group orders are positive, so
+\(\operatorname{ord}(u_0)\le\operatorname{ord}(v_0)\) and the maximum is \(\operatorname{ord}(v_0)\).
+\end{proof}
+
+\begin{proposition}[Corrected same-sign branch]\label{s07:corr-cap}
+Let \(u_0,v_0\in\Z/E\) satisfy \(u_0+2v_0=0\) and \(\max(\operatorname{ord}u_0,\operatorname{ord}v_0)
+\ge10\). Then for all \(p,q,t\in\C\), with \(A=(|p|^2+|q|^2+|t|^2)^{1/2}\),
+\[
+\frac1E\sum_{j\in\Z/E}\bigl|p+q\chi(u_0j)+t\chi(v_0j)\bigr|\le
+A-\frac{21}{125}\cdot\frac{|p|^2|q|^2+|p|^2|t|^2+|q|^2|t|^2}{A^3},
+\]
+where \(\chi(x)=e^{2\pi ix/E}\). That is, the all-pairs norm is a cyclic cap for the
+residues \(0,u_0,v_0\). The same holds for \(2u_0+v_0=0\) by interchanging the variables.
+\end{proposition}
+
+\begin{proof}
+Since \(\chi(v_0j)\overline{\chi(u_0j)}=\chi((v_0-u_0)j)=\chi(3v_0j)\) by Lemma~\ref{s07:corr},
+\[
+\bar t+\bar p\,\chi(v_0j)+\bar q\,\chi(3v_0j)
+=\chi(v_0j)\,\overline{\bigl(p+q\chi(u_0j)+t\chi(v_0j)\bigr)},
+\]
+so the two sample moduli agree for every \(j\). The left side is the sample of the sparse
+configuration \(0,v_0,3v_0\) with coefficients \((\bar t,\bar p,\bar q)\), and
+\(\operatorname{ord}(v_0)\ge10\) by Lemma~\ref{s07:corr}. The sparse cyclic estimate of
+\cite[Section~8.1]{HHKK} bounds its cyclic mean by the all-pairs expression in
+\(|\bar t|,|\bar p|,|\bar q|\), which is symmetric and equals the right side.
+\end{proof}
+
+\noindent\textit{Consequences.} In the classification, the relation \(u_0+2v_0=0\) (and its
+interchange) moves from the progression models to the all-pairs model (6) of
+Theorem~\ref{s07:classif}, which already contains the other sparse cases and the
+relation-free case. That model uses unit ceilings \((h,r,s_1)=(1,1,1)\), which remain valid
+since \(u,v<1\), and its norm and table are unchanged. Hence the correction needs no
+reordering of radial anchors, no new model and no new certificate. The all-pairs table of
+\cite{HHKK} consists of \(81\) boxes, \(48\) directed comparisons and \(33\) prunes; an
+independent exact replay of all of them passed, with minimum angular margin larger than
+\(0.0017764236\). These replay figures are results of an exact-arithmetic checker separate
+from the Lean development; in Lean the same table is covered by kernel-checked
+certificates (Subsection~\ref{s07:boxes}).
+
+
+\begin{leanremark}\raggedright
+\texttt{Correction.lean} (all in namespace \lean{Erdos513}): the algebra of
+Lemma~\ref{s07:corr} in every additive commutative group,
+\lean{sameSignRelation_eq_neg_double}, \lean{sameSignRelation_reflect},
+\lean{sameSignRelation_reflection_image}, \lean{affineReflection_involutive},
+\lean{sameSignRelation_order_dvd}, \lean{sameSignRelation_order_max}, and the finite-group
+order bound \lean{sameSignRelation_finite_step_order_at_least}. The counterexample of
+Proposition~\ref{s07:counter}: \lean{mod13_same_sign_relation}, \lean{mod13_distinct},
+\lean{mod13_orders}, \lean{mod13_no_midpoint}, the finite check over every start and step
+\lean{mod13_not_affine_AP}, and \lean{mod13_sparse_reflection}. The definition of a
+midpoint triple is \lean{HasMidpointAmong}. Proposition~\ref{s07:corr-cap}:
+\lean{CyclicSparseMoments.norm_corrected_reflected_test} (the pointwise identity),
+\lean{CyclicSparseMoments.cyclic_sparse_residue_bound} (the sparse estimate) and
+\lean{CyclicSparseMoments.corrected_same_sign_residue_bound}; as a cap of the all-pairs norm,
+\lean{SurrogateCyclicCaps.corrected_all_pairs_cap}. It enters the classification in the
+first two cases of \lean{ResidueClass.cap_allPairs}. All of these depend only on the three
+standard axioms.
+\end{leanremark}
+
+\subsection{The nine models of Table S}\label{s07:nine}
+The classification leaves nine model inequalities, listed in Table~\ref{s07:tab-models}.
+For a model with ceilings \((h,r,s_1)\), the scaled frequencies are \(m=hn\), \(hn-r\),
+\(hn+h+s_1\) on \(F,H,G\) in the three-component models and \(m=hn\), \(h(n-u)\) on \(F,J\)
+in the coincident models; they enter the transport factors of the section on Fourier
+comparisons at three knots with base \((a,b)=(y^{1/h},\beta^{1/h})\). A model inequality says:
+for every raw test row, \(N-C_1\sum_{k=0}^2\langle\Psi(P_k)\rangle\le0\) at the actual
+parameter point, where \(P_k\) are the transported test vectors and \(N\) the numerator of
+the known columns. It follows from the duality of that section, the cyclic cap of the model
+(Theorem~\ref{s07:classif} or the coincident split) and Lemma~\ref{s07:atten}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llllll}
+\toprule
+model&residues&norm&\((h,r,s_1)\)&parameters&box\\
+\midrule
+Euclidean&\(o_H,o_G\le9\)&\(\sqrt S\)&\((9,8,8)\)&\(a,b\)&\([0,1]^2\)\\
+midpoint \(F\)&\(u_0+v_0=0\)&\(\Psi_{\rm AP}\), mid.\ \(F\)&\((1,1,1)\)&\(a,b\)&\([0,1]^2\)\\
+midpoint \(H\)&\(v_0=2u_0\)&\(\Psi_{\rm AP}\), mid.\ \(H\)&\((1,1,1)\)&\(a,b\)&\([0,1]^2\)\\
+all pairs&sparse, rel.-free&\(\Psi_{21/125}\), complete&\((1,1,1)\)&\(a,b\)&\([0,1]^2\)\\
+two edges at \(F\)&\(\operatorname{ord}(v_0-u_0)\le3\)&\(\Psi_{1/5}\), star at \(F\)&\((1,1,1)\)&\(a,b\)&\([0,1]^2\)\\
+two edges at \(G\)&\(o_H\le3\), \(o_G\ge10\)&\(\Psi_{1/5}\), star at \(G\)&\((3,2,3)\)&\(a,b\)&\([0,1]^2\)\\
+coincident 2&\(2d=E\)&\(\Psi^{(2)}_{0,0}\)&\((2,1,1)\)&\(a,b,t\)&\([0,1]^3\)\\
+coincident 3&\(3d=E\)&\(\Psi^{(2)}_{1/5,0}\)&\((3,1,2)\)&\(a,b,t\)&\([0,1]^3\)\\
+coincident \(\ge4\)&order \(\ge4\), \(2d<E\)&\(\Psi^{(2)}_{1/4,0}\)&\((8,8u,8(1-u))\)&\(a,b,u,t\)&\(\mathcal B_9\)\\
+\bottomrule
+\end{tabular}
+\caption{The nine models of Table~S \cite{HHKK}. In the last model
+\(\mathcal B_9=[3/8,199/200]^2\times[1/46,1/2]\times[0,1]\).}
+\label{s07:tab-models}
+\end{table}
+
+In the last model \(u\) is a real parameter, the exponents of \(a\) and \(b\) are affine in
+\(u\), and on the \(J\) column the pivot is the same at each \(n\) throughout the box because
+\(0<u\le1/2\).
+
+\begin{lemma}[Ambient box of the ninth model]\label{s07:ambient}
+Let a configuration with \(d+D=E\), \(2d<E\) be capped by some \(C<C_0\), and let
+\(a=y^{1/8}\), \(b=\beta^{1/8}\). Then \((a,b,u,t)\in\mathcal B_9\).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{s07:plateau}, \(a^8=y>1/2500>(3/8)^8\), and likewise \(b\ge3/8\). Since
+\(2d<E\), \(y=(r_0/r_1)^E\le(r_0/r_1)^{2d}\le T_0<(199/200)^8\) by Lemma~\ref{s07:middle},
+so \(a\le199/200\). Since \(D<E\), \(\beta^2\le(r_1/r_2)^{2D}\le T_0<(199/200)^{16}\), so
+\(b\le199/200\); here the cap \(C_0\) rather than \(C_1\) is needed (the margin is about
+\(1.6\cdot10^{-3}\)). Finally \(u>1/46\) by Proposition~\ref{s07:bootstrap}, \(u<1/2\), and
+\(t\in[0,1]\) by construction.
+\end{proof}
+
+\cite{HHKK} derive the bound on \(a\) from \(y^2\le T_0\); the verified proof uses the
+stronger \(y\le(r_0/r_1)^{2d}\).
+
+\begin{leanremark}\raggedright
+Models: \lean{SurrogateSModels.Three.Model}, \lean{SurrogateSModels.Two.Model}
+(\texttt{SurrogateSModels.lean}) and \texttt{SurrogateS9Model.lean} for the ninth model.
+Parameters: \lean{PeakModelParameters.pointThree}, \lean{PeakModelParameters.pointTwo},
+\lean{PeakModelNine.point}. Model inequalities at actual configurations:
+\lean{PeakModelThree.peak_margin_nonpos}, \lean{PeakModelTwo.peak_margin_nonpos},
+\lean{PeakModelNine.peak_margin_nonpos}, and their box forms
+\lean{PeakModelExclusion.three_excludes}, \lean{PeakModelExclusion.nine_excludes}. The bridge
+from the classification to the caps of each model is \texttt{PeakModelCycBridge.lean}.
+Lemma~\ref{s07:ambient} is \lean{PeakCover.nineAmbient} (\texttt{PeakCoverNine.lean}), with
+the statement \lean{PeakCover.NineAmbient}.
+\end{leanremark}
+
+\subsection{Box comparisons, prunes and covers}\label{s07:boxes}
+For each model the supplementary Table~S of \cite{HHKK} gives a finite set of closed boxes
+covering the model's parameter box and, for each box, either a raw test row or a reason to
+discard it. A box is of one of the following kinds.
+
+\smallskip\noindent\emph{Comparison boxes.} The raw row is substituted into the transport
+factors; at each corner the margin \(N-C_1\sum_k\langle\Psi(P_k)\rangle\) is bounded below by
+directed integration (equiangular grid, rounding of the coefficients, root and phase
+allowances, curvature term), and the interpolation allowance over the box is subtracted.
+For fractional powers \(a^{p(u)}b^{q(u)}\) rational endpoint enclosures are used and their
+radii charged at the corners. A positive result contradicts the model inequality on the
+whole box.
+
+\smallskip\noindent\emph{Energy prunes.} In the six three-component models and the two
+integer coincident models, Lemma~\ref{s07:middle} with the ceilings gives
+\(a^{2r}+b^{2s_1}\le T\) (in the coincident models \(r=hu\), \(s_1=h(1-u)\)); a box with
+\(a_{\rm lo}^{2r}+b_{\rm lo}^{2s_1}>T\) is discarded. In the ninth model the corresponding
+\emph{central-energy} test is \(a_{\rm lo}^{16u_{\rm hi}}+b_{\rm lo}^{16(1-u_{\rm lo})}>T\).
+
+\smallskip\noindent\emph{Reflection boxes.} In the symmetric models (Euclidean, midpoint \(F\),
+all pairs, two edges at \(F\), coincident 2), finite reversal exchanges \(a\) and \(b\) and
+preserves the model, so we may assume \(a\le b\); boxes with \(a_{\rm lo}>b_{\rm hi}\) are
+discarded. Reversal preserves the strict cap by using a small slack, and the model is then
+applied with the new actual phases.
+
+\smallskip\noindent\emph{Radial, two-point and weighted boxes} (ninth model only), all from
+Proposition~\ref{s07:twopoint-prop} with \(y=a^8\), \(\beta=b^8\). (i) \(180\) radial boxes
+with ceilings \(\max(y,\beta)\le0.19\), or \(\min(y,\beta)\le0.15\) and
+\(\max(y,\beta)\le0.23\): with \(c=0.91\) and \(T\), \(2c-B(Y,c;T)-B(Z,c;T)\) exceeds \(C_1\)
+by \(0.001076624\) and \(0.000286547\) respectively. (ii) \(32\) ordinary two-point boxes
+with \(a\le0.65\), \(b\le0.87\), \(c=0.935\): the adverse bounds are at most \(3/200\) and
+\(143/1000\), and \(1.87-0.015-0.143>C_1\). (iii) Four weighted boxes with \(a\le0.72\),
+\(b\le0.87\), \(u\le0.08\), \(c=0.94\): the bound on \(u\) gives \(D/g\ge6\), \(E/g\ge7\), so
+by Proposition~\ref{s07:weighted-prop} the left bound \(B(0.72^8,0.94;T)\le7/200\) and the
+right bound \(B_{\rm w}(0.87^8,0.94)\le16/125\) give \(1.88-7/200-16/125>C_1\).
+
+\smallskip
+The counts, which agree with \cite[Section~9.3]{HHKK}, are in Table~\ref{s07:tab-counts}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccrrr r}
+\toprule
+model&\((h,r,s_1)\)&degree&grid&boxes&comparisons&other&\(10^9\)\,floor\\
+\midrule
+Euclidean&\((9,8,8)\)&7&512&143&97&46&49174\\
+midpoint \(F\)&\((1,1,1)\)&7&512&144&83&61&738\\
+midpoint \(H\)&\((1,1,1)\)&6&256&83&77&6&207092\\
+all pairs&\((1,1,1)\)&6&256&81&48&33&1776421\\
+two edges at \(F\)&\((1,1,1)\)&6&256&81&48&33&4485532\\
+two edges at \(G\)&\((3,2,3)\)&6&256&81&79&2&971842\\
+coincident 2&\((2,1,1)\)&6&256&446&329&117&48684\\
+coincident 3&\((3,1,2)\)&6&256&336&312&24&201452\\
+coincident \(\ge4\)&\((8,8u,8(1-u))\)&6&256&1628&1216&412&24754\\
+\midrule
+total&&&&3023&2289&734&\\
+\bottomrule
+\end{tabular}
+\caption{Table S of \cite{HHKK}: boxes per model. ``Other'' counts energy, reflection,
+central-energy, radial, two-point and weighted boxes. The floor is the authors' lower margin
+after the interpolation loss, in units of \(10^{-9}\).}
+\label{s07:tab-counts}
+\end{table}
+
+The \(734\) non-comparison boxes are: \(97\) energy boxes in the eight integer models
+(\(1,8,6,6,6,2,44,24\)), \(225\) reflection boxes (\(45,53,27,27,73\) in the five symmetric
+models), and in the ninth model \(196\) central-energy, \(180\) radial, \(32\) two-point and
+\(4\) weighted boxes.
+
+\begin{proof}[Proof of Theorem~\ref{s07:peak-main}]
+Let a configuration capped by \(C<C_0\) have \(d<E\), \(D<E\). If \(d+D\ne E\),
+Theorem~\ref{s07:classif} (after a reversal if needed) puts it in one of the six
+three-component models, whose model inequality holds at its parameter point
+\((a,b)\in[0,1]^2\). If \(d+D=E\), after a reversal \(2d\le E\) and it lies in one of the
+coincident models, with parameter point in \([0,1]^3\) or, by Lemma~\ref{s07:ambient}, in
+\(\mathcal B_9\). In each case the point lies in some box of the model's cover. A comparison box
+contradicts the model inequality; an energy, central-energy, radial, two-point or weighted
+box contradicts Lemma~\ref{s07:middle} or Proposition~\ref{s07:twopoint-prop} (with
+Proposition~\ref{s07:weighted-prop}); a reflection box contradicts the orientation \(a\le b\)
+chosen by reversal. Hence no such configuration exists.
+\end{proof}
+
+\noindent\textit{The verified version.} The Lean proof checks every box of Table~S, with the
+following differences in form, none of which changes a statement.
+\begin{itemize}
+\item \emph{Corner certificates.} Each corner margin is a kernel-checked certificate in
+natural-number arithmetic: \(5{,}615\) certificates for the eight integer models and
+\(14{,}466\) for the ninth, \(20{,}081\) in all. They use a \(512\)-point grid for every model
+(the paper uses \(256\) points for degree six), coefficient rounding at scale \(2^{40}\) and
+root and phase allowance \(2^{-37}\). In the ninth model the irrational factors
+\(a^{\pm8u}\), \(b^{\pm8u}\) are enclosed by dyadic rationals at scale \(2^{64}\), checked by
+exact comparisons of integer powers.
+\item \emph{Interpolation.} The box allowance is the combined form of the paper's vertex-row
+estimate with a fixed row (\(D=0\) in that estimate), summed over coordinates before the
+Euclidean root. By Minkowski's inequality it is at most the per-coordinate allowance of
+\cite[eq.~(8.5)]{HHKK}, so every box accepted there is accepted here.
+\item \emph{Prunes.} The radial, two-point and weighted boxes test only the ceiling conditions
+stated above and then apply the three fixed exclusions by monotonicity of \(B\), instead of
+recomputing \(B\) at each box.
+\item \emph{Covers.} Instead of the volume argument of \cite[Section~8.2]{HHKK}, each table
+is organized as a recursive binary partition of its ambient box; each of the \(3{,}014\)
+split nodes (\(1{,}387\) for the eight integer models, \(1{,}627\) for the ninth) is a theorem
+checked by an exact subset test on rational endpoints.
+\end{itemize}
+
+\begin{leanremark}\raggedright
+Boxes: \lean{SurrogateSBox.Three.boxCheck_sound4}, \lean{SurrogateSBox.Two.boxCheck_sound8},
+\lean{SurrogateSBox9.boxCheck_sound16}, with the generated modules
+\texttt{Certificates/SurrogateSNat\_*}, \texttt{SurrogateS9Nat\_*} (corners) and
+\texttt{SurrogateSBoxes\_*} (boxes). Prunes: \lean{PeakPrune.energy_of_ceilings},
+\lean{PeakPrune.central_energy}, \lean{PeakPrune.radial}, \lean{PeakPrune.twoPoint},
+\lean{PeakPrune.weighted}, using \lean{PeakRadial.radial_exclusion_19},
+\lean{PeakRadial.ordinary_exclusion_roots} and \lean{PeakWeighted.weighted_box_exclusion}.
+Covers: \lean{PeakCover.split}, \lean{PeakCover.cover_three}, \lean{PeakCover.cover_two},
+\lean{Erdos513.cover_nine}. Assembly: \lean{PeakCover.no_coincident_peak},
+\lean{PeakCover.peakExclusion_of_covers}.
+\end{leanremark}
