@@ -1,0 +1,132 @@
+[run_lake] cwd=/home/ubuntu/erdos513/lean
+[run_lake] /home/ubuntu/.elan/bin/lake env lean Erdos513/ContinuationAxioms.lean
+Erdos513.ArithmeticLocalizationA5.exists_model {w : Erdos513.CurvatureProfiles.Curvatures} {R C : ℝ} (hR : 0 < R)
+  (hR1 : R < 1) (hw : Erdos513.CurvatureProfiles.boundedBy w R)
+  (hcap : ∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile w k θ‖ ≤ C) (hC : C ≤ Erdos513.ArithmeticA5.cap) :
+  ∃ v,
+    (v = w ∨ v = Erdos513.CurvatureConjugate.conjugate w) ∧
+      Erdos513.CurvatureProfiles.boundedBy v Erdos513.ArithmeticA5.radius ∧
+        (∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile v k θ‖ ≤ C) ∧
+          ∀ (j : ℤ), 3 / 20 < ‖v j‖ ∧ ∃ t ∈ Set.Ico (3 / 5) (19 / 25), v j = ↑‖v j‖ * Erdos513.ArithmeticRows.chi t ^ 2
+Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons
+  (harith : Erdos513.IncreasingGapReduction.ArithmeticTestComparison) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+  (a : Erdos513.MixedTransport.Knots f) (hcofinal : Filter.Tendsto a.radius Filter.atTop Filter.atTop) (K : ℕ)
+  (hpeak : Erdos513.NoLatePeak a.gap K) (hflat : Erdos513.NoLateFlatDrop a.gap K)
+  (hrise : Erdos513.NoLateRiseFlat a.gap K) {C : ℝ} (hC : C < 85459 / 50000) (hC3 : C ^ 2 < 3)
+  (hcap : ∀ (j : ℕ), Mt51a.maxModulus f (a.radius j) ≤ C * Mt51a.maxTerm f (a.radius j)) :
+  ∃ w,
+    Erdos513.CurvatureProfiles.boundedBy w √(C ^ 2 - 2) ∧
+      ∀ (k : ℤ) (x : ℝ), ‖Erdos513.CurvatureProfiles.profile w k x‖ ≤ C
+Erdos513.StrictCapKnots.exists_knots_of_liminf_gt {f : ℂ → ℂ} (hf : Mt51a.IsTranscendentalEntire f) {A : ℝ} (hA : 0 < A)
+  (hA3 : A < √3) (h : A⁻¹ < Erdos513.Analytic.lowerRatio f) :
+  ∃ C,
+    0 < C ∧
+      C < A ∧
+        C ^ 2 < 3 ∧
+          ∃ a,
+            Filter.Tendsto a.radius Filter.atTop Filter.atTop ∧
+              ∀ (j : ℕ), Mt51a.maxModulus f (a.radius j) ≤ C * Mt51a.maxTerm f (a.radius j)
+Erdos513.ArithmeticLocalizationA8.exists_model {w : Erdos513.CurvatureProfiles.Curvatures} {R C : ℝ} (hR : 0 < R)
+  (hR1 : R < 1) (hw : Erdos513.CurvatureProfiles.boundedBy w R)
+  (hcap : ∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile w k θ‖ ≤ C) (hC : C ≤ Erdos513.ArithmeticA6.cap) :
+  ∃ v,
+    (v = w ∨ v = Erdos513.CurvatureConjugate.conjugate w) ∧
+      Erdos513.CurvatureProfiles.boundedBy v (31 / 100) ∧
+        (∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile v k θ‖ ≤ C) ∧
+          ∀ (j : ℤ),
+            19 / 100 < ‖v j‖ ∧
+              ‖v j‖ < 31 / 100 ∧ ∃ t ∈ Set.Ioo (31 / 50) (18 / 25), v j = ↑‖v j‖ * Erdos513.ArithmeticRows.chi t ^ 2
+Erdos513.ArithmeticLocalizationA11.exists_model {w : Erdos513.CurvatureProfiles.Curvatures} {R C : ℝ} (hR : 0 < R)
+  (hR1 : R < 1) (hw : Erdos513.CurvatureProfiles.boundedBy w R)
+  (hcap : ∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile w k θ‖ ≤ C) (hC : C ≤ Erdos513.ArithmeticWindow.cap) :
+  ∃ v,
+    (v = w ∨ v = Erdos513.CurvatureConjugate.conjugate w) ∧
+      Erdos513.CurvatureProfiles.boundedBy v (77 / 250) ∧
+        (∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile v k θ‖ ≤ C) ∧
+          ∀ (j : ℤ),
+            57 / 250 < ‖v j‖ ∧
+              ‖v j‖ < 77 / 250 ∧ ∃ t ∈ Set.Ioo (633 / 1000) (87 / 125), v j = ↑‖v j‖ * Erdos513.ArithmeticRows.chi t ^ 2
+'Erdos513.Certificates.ArithmeticA5.exists_rows_lower_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedSeparatedCertificate.separated_integral_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ArithmeticSectorSupport.norm_le_linearMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticA5Virtual.norm_virtualSymmetric_two_corrected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ArithmeticA5Series.norm_virtual_sub_polynomial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticA5Analytic.rowLower_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA5.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedTaylorTruncation.eventually_strict_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedPlateauLength.reversed_plateau_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedPlateauLength.knot_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedPlateauLength.reciprocal_nonsummable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedGapReductionVerified.increasing_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedGapReductionVerified.eventually_constant_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.StrictCapKnots.exists_eventual_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.StrictCapKnots.exists_knots_of_liminf_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.SurrogateIntegerSamples.graphCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.SurrogateIntegerSamples.extraCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.SurrogateIntegerSamples.apCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticA6Analytic.rowLower_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA6.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA7.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA8.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.CurvatureCorrectedVirtual.norm_virtualSymmetric_le_corrected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.CurvatureVirtualTail.norm_virtual_sub_truncation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ArithmeticWindowBridge.rowLower_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA9.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA10.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationA11.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticPairRows.corrected_row_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticPairTail.norm_circle_sub_truncation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticChiDerivatives.norm_phaseSecond_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos513.ArithmeticLocalizationK.bilateral_cap_ge {q t y C R : ℝ} {w : Erdos513.CurvatureProfiles.Curvatures}
+  (hbox : Erdos513.Target.parameterBox q t y) (hcritical : Erdos513.Target.criticalEquations q t y) (hR : 0 < R)
+  (hR1 : R < 1) (hw : Erdos513.CurvatureProfiles.boundedBy w R)
+  (hcap : ∀ (k : ℤ) (θ : ℝ), ‖Erdos513.CurvatureProfiles.profile w k θ‖ ≤ C) (hC : C ≤ Erdos513.ArithmeticPair.cap) :
+  Erdos513.Theta.activeNorm q t ≤ C
+'Erdos513.Certificates.ArithmeticKData.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticPairBridge.rowLower_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationK.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ArithmeticLocalizationK.bilateral_cap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.MixedArithmeticComparisonCore.comparison_of_ball_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.ThreeKnotDuality.actual_margin_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.ThreeKnotAnchors.norm_pivot_of_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos513.FinalAssembly.sharp_of_exclusions : Erdos513.PeakExclusion →
+  Erdos513.DropExclusion → Erdos513.RiseFlatExclusion → Erdos513.Target.SharpMaximumTermTheorem
+Erdos513.riseFlat_of_drop : Erdos513.DropExclusion → Erdos513.RiseFlatExclusion
+'Erdos513.MixedArithmeticComparison.arithmetic_test_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.FinalAssembly.sharp_of_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.riseFlat_of_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.LocalKnots.exists_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.LocalKnotsDuality.attenuated_margin_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.SurrogateDCornerFast.FastData.margin_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos513.dropExclusion : Erdos513.DropExclusion
+Erdos513.FinalAssembly.sharp_of_peakExclusion : Erdos513.PeakExclusion → Erdos513.Target.SharpMaximumTermTheorem
+'Erdos513.DropModelMargin.drop_margin_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.SurrogateBox.boxCheck_sound8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.SurrogateDCornerNat.NatData.margin_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.SurrogateDCover.order2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.SurrogateDCover.orders3to5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.SurrogateDCover.order6up.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.dropExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.FinalAssembly.riseFlatExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.FinalAssembly.sharp_of_peakExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+[run_lake] exit=0
+AXIOMS_EXIT=0

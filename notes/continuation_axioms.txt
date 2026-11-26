@@ -115,5 +115,18 @@ Erdos513.riseFlat_of_drop : Erdos513.DropExclusion → Erdos513.RiseFlatExclusio
 'Erdos513.Certificates.SurrogateDCornerFast.FastData.margin_lower' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+Erdos513.dropExclusion : Erdos513.DropExclusion
+Erdos513.FinalAssembly.sharp_of_peakExclusion : Erdos513.PeakExclusion → Erdos513.Target.SharpMaximumTermTheorem
+'Erdos513.DropModelMargin.drop_margin_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.SurrogateBox.boxCheck_sound8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.SurrogateDCornerNat.NatData.margin_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos513.Certificates.SurrogateDCover.order2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.SurrogateDCover.orders3to5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.Certificates.SurrogateDCover.order6up.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.dropExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.FinalAssembly.riseFlatExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos513.FinalAssembly.sharp_of_peakExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 [run_lake] exit=0
 AXIOMS_EXIT=0

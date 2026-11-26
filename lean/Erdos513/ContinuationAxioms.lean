@@ -18,6 +18,7 @@ import Erdos513.FinalAssembly
 import Erdos513.LocalKnotsReversal
 import Erdos513.LocalKnotsDuality
 import Erdos513.Certificates.SurrogateDCornerFast
+import Erdos513.FinalAssemblyDrop
 
 #check Erdos513.ArithmeticLocalizationA5.exists_model
 #check Erdos513.MixedGapReductionVerified.bilateral_of_gap_comparisons
@@ -76,3 +77,16 @@ import Erdos513.Certificates.SurrogateDCornerFast
 #print axioms Erdos513.LocalKnots.exists_reversed
 #print axioms Erdos513.LocalKnotsDuality.attenuated_margin_nonpos
 #print axioms Erdos513.Certificates.SurrogateDCornerFast.FastData.margin_lower
+
+-- 26 November 2026: Section 10 closed. Only the Section 9 peak exclusion remains.
+#check @Erdos513.dropExclusion
+#check @Erdos513.FinalAssembly.sharp_of_peakExclusion
+#print axioms Erdos513.DropModelMargin.drop_margin_nonpos
+#print axioms Erdos513.SurrogateBox.boxCheck_sound8
+#print axioms Erdos513.Certificates.SurrogateDCornerNat.NatData.margin_lower
+#print axioms Erdos513.Certificates.SurrogateDCover.order2.cover
+#print axioms Erdos513.Certificates.SurrogateDCover.orders3to5.cover
+#print axioms Erdos513.Certificates.SurrogateDCover.order6up.cover
+#print axioms Erdos513.dropExclusion
+#print axioms Erdos513.FinalAssembly.riseFlatExclusion
+#print axioms Erdos513.FinalAssembly.sharp_of_peakExclusion

@@ -114,3 +114,5 @@ import Erdos513.LocalKnotsReversalSymmetry
 import Erdos513.LocalKnotsReversalCoefficients
 import Erdos513.PeakWeightedIdentity
 import Erdos513.FinalAssembly
+import Erdos513.DropExclusionProof
+import Erdos513.FinalAssemblyDrop
